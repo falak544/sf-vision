@@ -47,6 +47,48 @@
       overflow-x: hidden;
     }
 
+    /* شريط تقدم العرض التقديمي أعلى الصفحة */
+    .presentation-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      z-index: 2000;
+      transition: width 0.15s ease-out;
+      box-shadow: 0 0 10px rgba(229, 179, 56, 0.8);
+    }
+
+    /* مؤشر تنقل جانبي للشرائح (مثل البرزنتيشن) */
+    .slide-dots {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 1050;
+    }
+
+    .slide-dots a {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(229, 179, 56, 0.35);
+      border: 1.5px solid var(--gold-primary);
+      transition: all 0.3s ease;
+      display: block;
+    }
+
+    .slide-dots a.active,
+    .slide-dots a:hover {
+      background: var(--gold-primary);
+      transform: scale(1.35);
+      box-shadow: 0 0 10px rgba(229, 179, 56, 0.8);
+    }
+
     /* خلفية الجسيمات */
     #particles-js {
       position: fixed;
@@ -156,7 +198,7 @@
     header {
       background: linear-gradient(180deg, rgba(20, 20, 24, 0.96), rgba(32, 30, 26, 0.94));
       color: #fff;
-      padding: 28px 20px 36px;
+      padding: 32px 20px 42px;
       text-align: center;
       border-bottom: 2px solid rgba(229, 179, 56, 0.35);
       border-radius: 0 0 28px 28px;
@@ -182,11 +224,11 @@
       object-fit: cover;
       border-radius: 0;
       display: block;
-      transition: transform 0.5s ease;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .logo-banner-wrap:hover img {
-      transform: scale(1.02);
+      transform: scale(1.03);
     }
 
     header h1.company-name {
@@ -213,25 +255,31 @@
       font-size: 1.05rem;
     }
 
-    /* الحاويات العامة للأقسام */
+    /* الحاويات العامة للأقسام كشرائح عرض تقديمي */
     .main-wrapper {
       max-width: 1120px;
-      margin: 35px auto;
-      padding: 0 18px;
+      margin: 38px auto;
+      padding: 0 22px;
     }
 
     .section-card {
       background: rgba(255, 252, 245, 0.96);
       border: 1px solid rgba(229, 179, 56, 0.35);
-      border-radius: 22px;
-      padding: 32px 26px;
-      margin-bottom: 34px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+      border-radius: 24px;
+      padding: 36px 28px;
+      margin-bottom: 42px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    .section-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(159, 105, 7, 0.18);
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
     .section-header h2 {
@@ -246,7 +294,7 @@
     }
 
     .section-header p {
-      margin: 8px auto 0;
+      margin: 10px auto 0;
       color: var(--text-muted);
       max-width: 650px;
       font-size: 1rem;
@@ -272,11 +320,11 @@
       height: 250px;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s ease;
+      transition: transform 0.6s ease;
     }
 
     .swiper-slide:hover img {
-      transform: scale(1.06);
+      transform: scale(1.07);
     }
 
     .swiper-button-next,
@@ -300,7 +348,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 14px;
-      margin: 26px 0 10px;
+      margin: 26px 0 6px;
     }
 
     .profile-button {
@@ -319,49 +367,48 @@
     }
 
     .profile-button:hover {
-      transform: translateY(-3px);
+      transform: translateY(-3px) scale(1.03);
       box-shadow: 0 12px 24px rgba(159, 105, 7, 0.45);
     }
 
-    /* 1. لائحة العملاء (تظهر أولاً قبل الخدمات) */
+    /* 1. لائحة العملاء */
     .clients-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 16px;
     }
 
-    @keyframes floatPulse {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-
     .client-item {
       background: linear-gradient(145deg, #fffdf7, #fdf2d2);
       border: 1px solid rgba(229, 179, 56, 0.45);
       border-radius: 16px;
-      padding: 18px 14px;
+      padding: 20px 14px;
       text-align: center;
       font-weight: 700;
       color: #4a3512;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-      animation: floatPulse 4s ease-in-out infinite;
-      transition: all 0.3s ease;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .client-item:hover {
       border-color: var(--gold-dark);
-      box-shadow: 0 10px 20px rgba(159, 105, 7, 0.18);
-      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(159, 105, 7, 0.2);
+      transform: translateY(-6px) scale(1.03);
     }
 
     .client-item i {
       display: block;
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       color: var(--gold-dark);
       margin-bottom: 8px;
+      transition: transform 0.35s ease;
     }
 
-    /* 2. قائمة الخدمات بالطول (عمودياً) */
+    .client-item:hover i {
+      transform: scale(1.18) rotate(-5deg);
+    }
+
+    /* 2. قائمة الخدمات بالطول */
     .services-vertical-list {
       display: flex;
       flex-direction: column;
@@ -384,14 +431,14 @@
       font-size: 1.12rem;
       font-weight: 700;
       color: #4d3611;
-      transition: all 0.28s ease;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .service-row-btn:hover {
       background: #fdf0c8;
       border-color: var(--gold-dark);
-      transform: translateX(-4px);
-      box-shadow: 0 8px 18px rgba(159, 105, 7, 0.16);
+      transform: translateX(-8px) scale(1.01);
+      box-shadow: 0 10px 22px rgba(159, 105, 7, 0.18);
     }
 
     .service-row-right {
@@ -411,6 +458,11 @@
       justify-content: center;
       font-size: 1.2rem;
       flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .service-row-btn:hover .service-icon-badge {
+      transform: rotate(8deg) scale(1.08);
     }
 
     .service-open-tag {
@@ -452,6 +504,12 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
       position: relative;
       text-align: right;
+      animation: modalZoomIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalZoomIn {
+      from { opacity: 0; transform: scale(0.92) translateY(15px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .modal-close-btn {
@@ -545,12 +603,12 @@
       flex-direction: column;
       justify-content: space-between;
       text-align: right;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
     .article-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 24px rgba(159, 105, 7, 0.16);
+      transform: translateY(-7px);
+      box-shadow: 0 14px 28px rgba(159, 105, 7, 0.18);
     }
 
     .article-card img {
@@ -558,6 +616,11 @@
       height: 170px;
       object-fit: cover;
       display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .article-card:hover img {
+      transform: scale(1.05);
     }
 
     .article-body {
@@ -588,51 +651,49 @@
       color: var(--text-muted);
     }
 
-    /* الفوتر وأيقونات السوشل ميديا المحدثة */
+    /* الفوتر وأيقونات السوشل ميديا البسيطة */
     footer.site-footer {
       background: linear-gradient(180deg, #16161a, #0e0e11);
       color: #f3ede0;
-      padding: 34px 20px 24px;
+      padding: 30px 20px 24px;
       margin-top: 40px;
-      border-top: 2px solid rgba(229, 179, 56, 0.4);
+      border-top: 1px solid rgba(229, 179, 56, 0.3);
       text-align: center;
     }
 
-    .social-links-modern {
+    .social-links-simple {
       display: flex;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 18px;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
     }
 
-    .social-pill {
+    .social-links-simple a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 179, 56, 0.45);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold-light);
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 10px 18px;
-      border-radius: 14px;
-      color: #fff;
+      justify-content: center;
+      font-size: 1.15rem;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: all 0.25s ease;
     }
 
-    .social-pill.facebook { background: linear-gradient(135deg, #1877f2, #0d52b3); }
-    .social-pill.instagram { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
-    .social-pill.tiktok { background: linear-gradient(135deg, #25f4ee, #111111, #fe2c55); }
-
-    .social-pill:hover {
-      transform: translateY(-4px) scale(1.03);
-      box-shadow: 0 10px 22px rgba(229, 179, 56, 0.25);
+    .social-links-simple a:hover {
+      background: var(--gold-primary);
+      color: #121214;
+      transform: translateY(-3px);
     }
 
     .copyright-text {
       margin: 0;
-      font-size: 0.95rem;
-      color: #d6cbb2;
+      font-size: 0.92rem;
+      color: #bfb59e;
     }
 
     /* زر واتساب ثابت */
@@ -640,17 +701,17 @@
       position: fixed;
       bottom: 20px;
       left: 20px;
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #1ebe5d, #128c42);
+      background: #1ebe5d;
       color: #fff;
-      font-size: 28px;
+      font-size: 27px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
       z-index: 1050;
       transition: transform 0.25s ease;
     }
@@ -660,6 +721,10 @@
     }
 
     @media (max-width: 768px) {
+      .slide-dots {
+        display: none;
+      }
+
       .section-card {
         padding: 24px 16px;
       }
@@ -677,6 +742,18 @@
 </head>
 
 <body>
+  <!-- شريط التقدم العلوي للعرض التقديمي -->
+  <div class="presentation-progress" id="progressBar"></div>
+
+  <!-- نقاط التنقل السريع بين الشرائح -->
+  <div class="slide-dots" aria-label="التنقل بين الأقسام">
+    <a href="#top-slide" title="البداية" class="active"></a>
+    <a href="#showcase-slide" title="أعمالنا"></a>
+    <a href="#clients-section" title="العملاء"></a>
+    <a href="#services-section" title="الخدمات"></a>
+    <a href="#articles-section" title="المقالات"></a>
+  </div>
+
   <div id="particles-js"></div>
 
   <!-- زر القائمة الجانبية -->
@@ -686,7 +763,7 @@
     <span></span>
   </button>
 
-  <!-- القائمة الجانبية (بدون كلمة رجوع) -->
+  <!-- القائمة الجانبية -->
   <nav class="side-nav" id="sideNav" role="navigation" aria-hidden="true">
     <ul>
       <li><a href="index.html">الرئيسية</a></li>
@@ -701,22 +778,22 @@
   </nav>
   <div class="overlay" id="overlay"></div>
 
-  <!-- رأس الصفحة مع اللوغو المستطيل العريض -->
-  <header>
-    <div class="logo-banner-wrap" data-aos="fade-down">
+  <!-- الشريحة 1: رأس الصفحة مع اللوغو المستطيل العريض -->
+  <header id="top-slide">
+    <div class="logo-banner-wrap" data-aos="zoom-in" data-aos-duration="900">
       <a href="index.html" aria-label="العودة إلى الصفحة الرئيسية">
         <img src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار S&F Smart Advertising">
       </a>
     </div>
 
-    <h1 class="company-name" data-aos="fade-up">S&amp;F SMART ADVERTISING</h1>
-    <h2 class="tagline" data-aos="fade-up" data-aos-delay="100">وكالتك الذكية للتميز الرقمي</h2>
-    <p class="sub-tagline" data-aos="fade-up" data-aos-delay="150">معك من الفكرة حتى الانتشار — تسويقك يبدأ من هنا</p>
+    <h1 class="company-name" data-aos="fade-up" data-aos-delay="100">S&amp;F SMART ADVERTISING</h1>
+    <h2 class="tagline" data-aos="fade-up" data-aos-delay="200">وكالتك الذكية للتميز الرقمي</h2>
+    <p class="sub-tagline" data-aos="fade-up" data-aos-delay="300">معك من الفكرة حتى الانتشار — تسويقك يبدأ من هنا</p>
   </header>
 
   <main class="main-wrapper">
-    <!-- سلايدر الصور المتحركة -->
-    <section class="section-card" data-aos="fade-up">
+    <!-- الشريحة 2: سلايدر الصور المتحركة -->
+    <section id="showcase-slide" class="section-card" data-aos="fade-up" data-aos-duration="850">
       <div class="swiper">
         <div class="swiper-wrapper">
           <div class="swiper-slide"><img src="https://i.imgur.com/DAkdEbF.jpeg" alt="عرض إعلاني 1"></div>
@@ -730,38 +807,38 @@
         <div class="swiper-button-prev"></div>
       </div>
 
-      <div class="button-group">
+      <div class="button-group" data-aos="zoom-in" data-aos-delay="150">
         <a href="book.html" class="profile-button"><i class="fas fa-book-open"></i> الملف التعريفي</a>
         <a href="start.html" class="profile-button"><i class="fas fa-rocket"></i> ابدأ رحلتك الرقمية</a>
       </div>
     </section>
 
-    <!-- أولاً: لائحة العملاء -->
-    <section id="clients-section" class="section-card" data-aos="fade-up">
+    <!-- الشريحة 3: أولاً لائحة العملاء -->
+    <section id="clients-section" class="section-card" data-aos="fade-left" data-aos-duration="850">
       <div class="section-header">
         <h2>لائحة عملائنا</h2>
         <p>علامات تجارية ومشاريع نفخر بشراكتنا معها وصناعة حضور رقمي مميز لها</p>
       </div>
 
       <div class="clients-grid">
-        <div class="client-item"><i class="fas fa-gem"></i> عميل 1 — علامة تجارية</div>
-        <div class="client-item"><i class="fas fa-store"></i> عميل 2 — متجر إلكتروني</div>
-        <div class="client-item"><i class="fas fa-utensils"></i> عميل 3 — مطعم وكافيه</div>
-        <div class="client-item"><i class="fas fa-building"></i> عميل 4 — شركة خدمات</div>
-        <div class="client-item"><i class="fas fa-stethoscope"></i> عميل 5 — مركز طبي</div>
-        <div class="client-item"><i class="fas fa-graduation-cap"></i> عميل 6 — منصة تعليمية</div>
+        <div class="client-item" data-aos="zoom-in" data-aos-delay="50"><i class="fas fa-gem"></i> عميل 1 — علامة تجارية</div>
+        <div class="client-item" data-aos="zoom-in" data-aos-delay="120"><i class="fas fa-store"></i> عميل 2 — متجر إلكتروني</div>
+        <div class="client-item" data-aos="zoom-in" data-aos-delay="190"><i class="fas fa-utensils"></i> عميل 3 — مطعم وكافيه</div>
+        <div class="client-item" data-aos="zoom-in" data-aos-delay="260"><i class="fas fa-building"></i> عميل 4 — شركة خدمات</div>
+        <div class="client-item" data-aos="zoom-in" data-aos-delay="330"><i class="fas fa-stethoscope"></i> عميل 5 — مركز طبي</div>
+        <div class="client-item" data-aos="zoom-in" data-aos-delay="400"><i class="fas fa-graduation-cap"></i> عميل 6 — منصة تعليمية</div>
       </div>
     </section>
 
-    <!-- ثانياً: الخدمات مرتبة بالطول + تفاعلية عند الضغط -->
-    <section id="services-section" class="section-card" data-aos="fade-up">
+    <!-- الشريحة 4: ثانياً الخدمات مرتبة بالطول + تفاعلية عند الضغط -->
+    <section id="services-section" class="section-card" data-aos="fade-right" data-aos-duration="850">
       <div class="section-header">
         <h2>خدماتنا</h2>
         <p>اضغط على أي خدمة لاستعراض تفاصيل ما نقدمه ونماذج من أعمالنا فيها</p>
       </div>
 
       <div class="services-vertical-list">
-        <button type="button" class="service-row-btn" data-service="graphic">
+        <button type="button" class="service-row-btn" data-service="graphic" data-aos="fade-up" data-aos-delay="50">
           <span class="service-row-right">
             <span class="service-icon-badge"><i class="fas fa-palette"></i></span>
             <span>جرافيك ديزاين والهوية البصرية</span>
@@ -769,7 +846,7 @@
           <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
-        <button type="button" class="service-row-btn" data-service="web">
+        <button type="button" class="service-row-btn" data-service="web" data-aos="fade-up" data-aos-delay="100">
           <span class="service-row-right">
             <span class="service-icon-badge"><i class="fas fa-laptop-code"></i></span>
             <span>تصميم وتطوير المواقع الإلكترونية</span>
@@ -777,7 +854,7 @@
           <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
-        <button type="button" class="service-row-btn" data-service="social">
+        <button type="button" class="service-row-btn" data-service="social" data-aos="fade-up" data-aos-delay="150">
           <span class="service-row-right">
             <span class="service-icon-badge"><i class="fas fa-hashtag"></i></span>
             <span>إدارة حسابات التواصل الاجتماعي</span>
@@ -785,7 +862,7 @@
           <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
-        <button type="button" class="service-row-btn" data-service="video">
+        <button type="button" class="service-row-btn" data-service="video" data-aos="fade-up" data-aos-delay="200">
           <span class="service-row-right">
             <span class="service-icon-badge"><i class="fas fa-video"></i></span>
             <span>تصوير وإنتاج الفيديو الاحترافي</span>
@@ -793,7 +870,7 @@
           <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
-        <button type="button" class="service-row-btn" data-service="ads">
+        <button type="button" class="service-row-btn" data-service="ads" data-aos="fade-up" data-aos-delay="250">
           <span class="service-row-right">
             <span class="service-icon-badge"><i class="fas fa-bullhorn"></i></span>
             <span>إدارة الحملات الإعلانية الممولة</span>
@@ -801,7 +878,7 @@
           <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
-        <button type="button" class="service-row-btn" data-service="content">
+        <button type="button" class="service-row-btn" data-service="content" data-aos="fade-up" data-aos-delay="300">
           <span class="service-row-right">
             <span class="service-icon-badge"><i class="fas fa-pen-nib"></i></span>
             <span>كتابة المحتوى والمقالات</span>
@@ -809,7 +886,7 @@
           <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
-        <button type="button" class="service-row-btn" data-service="consulting">
+        <button type="button" class="service-row-btn" data-service="consulting" data-aos="fade-up" data-aos-delay="350">
           <span class="service-row-right">
             <span class="service-icon-badge"><i class="fas fa-chalkboard-teacher"></i></span>
             <span>التدريب والاستشارات التسويقية</span>
@@ -817,7 +894,7 @@
           <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
-        <button type="button" class="service-row-btn" data-service="seo">
+        <button type="button" class="service-row-btn" data-service="seo" data-aos="fade-up" data-aos-delay="400">
           <span class="service-row-right">
             <span class="service-icon-badge"><i class="fas fa-search-plus"></i></span>
             <span>تحسين محركات البحث (SEO)</span>
@@ -827,15 +904,15 @@
       </div>
     </section>
 
-    <!-- قسم المقالات -->
-    <section id="articles-section" class="section-card" data-aos="fade-up">
+    <!-- الشريحة 5: قسم المقالات -->
+    <section id="articles-section" class="section-card" data-aos="zoom-in-up" data-aos-duration="850">
       <div class="section-header">
         <h2>مقالات وأفكار رقمية</h2>
         <p>مقالات عملية حول بناء الهوية التجارية، التسويق الرقمي، وصناعة المحتوى المؤثر</p>
       </div>
 
       <div class="articles-grid">
-        <article class="article-card">
+        <article class="article-card" data-aos="flip-right" data-aos-delay="100">
           <img src="https://i.imgur.com/DAkdEbF.jpeg" alt="مقال الهوية البصرية">
           <div class="article-body">
             <span class="article-tag">الهوية البصرية</span>
@@ -844,7 +921,7 @@
           </div>
         </article>
 
-        <article class="article-card">
+        <article class="article-card" data-aos="flip-right" data-aos-delay="220">
           <img src="https://i.imgur.com/6w2gyv5.jpeg" alt="مقال الحملات الإعلانية">
           <div class="article-body">
             <span class="article-tag">التسويق الرقمي</span>
@@ -853,7 +930,7 @@
           </div>
         </article>
 
-        <article class="article-card">
+        <article class="article-card" data-aos="flip-right" data-aos-delay="340">
           <img src="https://i.imgur.com/jTApt2A.jpeg" alt="مقال صناعة المحتوى">
           <div class="article-body">
             <span class="article-tag">صناعة المحتوى</span>
@@ -881,17 +958,17 @@
     </div>
   </div>
 
-  <!-- الفوتر وأيقونات السوشل ميديا -->
-  <footer class="site-footer">
-    <div class="social-links-modern">
-      <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener" class="social-pill facebook">
-        <i class="fab fa-facebook-f"></i><span>فيسبوك</span>
+  <!-- الفوتر وأيقونات السوشل ميديا البسيطة -->
+  <footer class="site-footer" data-aos="fade-up">
+    <div class="social-links-simple">
+      <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener" aria-label="فيسبوك">
+        <i class="fab fa-facebook-f"></i>
       </a>
-      <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener" class="social-pill instagram">
-        <i class="fab fa-instagram"></i><span>إنستغرام</span>
+      <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener" aria-label="إنستغرام">
+        <i class="fab fa-instagram"></i>
       </a>
-      <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener" class="social-pill tiktok">
-        <i class="fab fa-tiktok"></i><span>تيك توك</span>
+      <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener" aria-label="تيك توك">
+        <i class="fab fa-tiktok"></i>
       </a>
     </div>
     <p class="copyright-text">© 2026 جميع الحقوق محفوظة لـ S&amp;F Smart Advertising</p>
@@ -908,7 +985,38 @@
   <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 
   <script>
-    AOS.init({ duration: 800, once: true });
+    // تفعيل حركات البرزنتيشن التفاعلية مع كل تمرير للأعلى أو الأسفل
+    AOS.init({
+      duration: 850,
+      once: false,
+      mirror: true,
+      offset: 70
+    });
+
+    // تحديث شريط التقدم ونقاط الشرائح أثناء التمرير
+    const progressBar = document.getElementById('progressBar');
+    const slideDots = document.querySelectorAll('.slide-dots a');
+    const slideSections = ['top-slide', 'showcase-slide', 'clients-section', 'services-section', 'articles-section']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + '%';
+
+      let currentId = 'top-slide';
+      slideSections.forEach(sec => {
+        if (scrollTop >= sec.offsetTop - 220) {
+          currentId = sec.id;
+        }
+      });
+
+      slideDots.forEach(dot => {
+        dot.classList.toggle('active', dot.getAttribute('href') === '#' + currentId);
+      });
+    });
 
     new Swiper('.swiper', {
       loop: true,
