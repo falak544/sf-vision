@@ -287,49 +287,15 @@
       box-shadow: 0 12px 24px rgba(159, 105, 7, 0.45);
     }
 
-    .clients-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 16px;
-    }
-
-    @keyframes floatPulse {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-
-    .client-item {
-      background: linear-gradient(145deg, #fffdf7, #fdf2d2);
-      border: 1px solid rgba(229, 179, 56, 0.45);
-      border-radius: 16px;
-      padding: 18px 14px;
-      text-align: center;
-      font-weight: 700;
-      color: #4a3512;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-      animation: floatPulse 4s ease-in-out infinite;
-      transition: all 0.3s ease;
-    }
-
-    .client-item:hover {
-      border-color: var(--gold-dark);
-      box-shadow: 0 10px 20px rgba(159, 105, 7, 0.18);
-      transform: translateY(-4px) scale(1.02);
-    }
-
-    .client-item i {
-      display: block;
-      font-size: 1.6rem;
-      color: var(--gold-dark);
-      margin-bottom: 8px;
-    }
-
+    /* لائحة العملاء التفاعلية بالطول بنفس أسلوب الخدمات */
+    .clients-vertical-list,
     .services-vertical-list {
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
+    .client-row-btn,
     .service-row-btn {
       width: 100%;
       display: flex;
@@ -339,16 +305,17 @@
       background: #fff9e8;
       border: 1.5px solid rgba(229, 179, 56, 0.5);
       border-radius: 16px;
-      padding: 18px 22px;
+      padding: 16px 22px;
       cursor: pointer;
       text-align: right;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: #4d3611;
       transition: all 0.28s ease;
     }
 
+    .client-row-btn:hover,
     .service-row-btn:hover {
       background: #fdf0c8;
       border-color: var(--gold-dark);
@@ -356,7 +323,38 @@
       box-shadow: 0 8px 18px rgba(159, 105, 7, 0.16);
     }
 
-    .service-row-right { display: flex; align-items: center; gap: 14px; }
+    .client-row-right,
+    .service-row-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .client-logo-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid rgba(229, 179, 56, 0.5);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .client-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .client-handle {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      direction: ltr;
+    }
 
     .service-icon-badge {
       width: 44px;
@@ -371,7 +369,7 @@
       flex-shrink: 0;
     }
 
-    .service-open-tag {
+    .item-open-tag {
       font-size: 0.9rem;
       font-weight: 700;
       color: var(--gold-dark);
@@ -381,7 +379,8 @@
       white-space: nowrap;
     }
 
-    .service-modal {
+    /* نافذة التفاصيل (للخدمات والعملاء) */
+    .detail-modal {
       position: fixed;
       inset: 0;
       background: rgba(10, 10, 12, 0.78);
@@ -392,9 +391,9 @@
       z-index: 1200;
     }
 
-    .service-modal.open { display: flex; }
+    .detail-modal.open { display: flex; }
 
-    .service-modal-box {
+    .detail-modal-box {
       background: #fffdf8;
       color: var(--text-dark);
       width: 100%;
@@ -426,19 +425,37 @@
       justify-content: center;
     }
 
-    .modal-service-title {
-      margin: 0 0 10px;
+    .modal-header-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .modal-client-logo {
+      width: 66px;
+      height: 66px;
+      border-radius: 14px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid rgba(229, 179, 56, 0.55);
+      padding: 6px;
+      display: none;
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       color: var(--gold-dark);
     }
 
-    .modal-service-desc { margin: 0 0 18px; color: var(--text-muted); }
+    .modal-desc { margin: 0 0 18px; color: var(--text-muted); }
 
     .modal-sub-list {
       list-style: none;
       padding: 0;
-      margin: 0 0 24px;
+      margin: 0 0 20px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
@@ -450,6 +467,26 @@
       border-radius: 12px;
       font-weight: 600;
       color: #4d3611;
+    }
+
+    .modal-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .modal-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
     }
 
     .modal-portfolio-grid {
@@ -602,8 +639,9 @@
 
     @media (max-width: 768px) {
       .section-card { padding: 24px 16px; }
+      .client-row-btn,
       .service-row-btn { flex-direction: column; align-items: flex-start; }
-      .service-open-tag { align-self: flex-end; }
+      .item-open-tag { align-self: flex-end; }
     }
   </style>
 </head>
@@ -664,22 +702,50 @@
       </div>
     </section>
 
+    <!-- أولاً: لائحة العملاء التفاعلية بالطول -->
     <section id="clients-section" class="section-card" data-aos="fade-up">
       <div class="section-header">
         <h2>لائحة عملائنا</h2>
-        <p>علامات تجارية ومشاريع نفخر بشراكتنا معها وصناعة حضور رقمي مميز لها</p>
+        <p>اضغط على أي عميل لعرض تفاصيل العمل الذي نفذناه له ورابط صفحته</p>
       </div>
 
-      <div class="clients-grid">
-        <div class="client-item"><i class="fas fa-gem"></i> عميل 1 — علامة تجارية</div>
-        <div class="client-item"><i class="fas fa-store"></i> عميل 2 — متجر إلكتروني</div>
-        <div class="client-item"><i class="fas fa-utensils"></i> عميل 3 — مطعم وكافيه</div>
-        <div class="client-item"><i class="fas fa-building"></i> عميل 4 — شركة خدمات</div>
-        <div class="client-item"><i class="fas fa-stethoscope"></i> عميل 5 — مركز طبي</div>
-        <div class="client-item"><i class="fas fa-graduation-cap"></i> عميل 6 — منصة تعليمية</div>
+      <div class="clients-vertical-list">
+        <button type="button" class="client-row-btn" data-client="studio_originals">
+          <span class="client-row-right">
+            <img class="client-logo-thumb" src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار Studio Originals">
+            <span class="client-meta">
+              <span>Studio Originals</span>
+              <span class="client-handle">@m_studio_originals</span>
+            </span>
+          </span>
+          <span class="item-open-tag">تفاصيل العمل والصفحة <i class="fas fa-arrow-left"></i></span>
+        </button>
+
+        <button type="button" class="client-row-btn" data-client="power_icon">
+          <span class="client-row-right">
+            <img class="client-logo-thumb" src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار Power Icon">
+            <span class="client-meta">
+              <span>Power Icon</span>
+              <span class="client-handle">@powericon.ps</span>
+            </span>
+          </span>
+          <span class="item-open-tag">تفاصيل العمل والصفحة <i class="fas fa-arrow-left"></i></span>
+        </button>
+
+        <button type="button" class="client-row-btn" data-client="muhlers_mach">
+          <span class="client-row-right">
+            <img class="client-logo-thumb" src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار MUHLERS MACH">
+            <span class="client-meta">
+              <span>MUHLERS MACH</span>
+              <span class="client-handle">@muhlers_mach</span>
+            </span>
+          </span>
+          <span class="item-open-tag">تفاصيل العمل والصفحة <i class="fas fa-arrow-left"></i></span>
+        </button>
       </div>
     </section>
 
+    <!-- ثانياً: الخدمات التفاعلية بالطول -->
     <section id="services-section" class="section-card" data-aos="fade-up">
       <div class="section-header">
         <h2>خدماتنا</h2>
@@ -692,7 +758,7 @@
             <span class="service-icon-badge"><i class="fas fa-palette"></i></span>
             <span>جرافيك ديزاين والهوية البصرية</span>
           </span>
-          <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="web">
@@ -700,7 +766,7 @@
             <span class="service-icon-badge"><i class="fas fa-laptop-code"></i></span>
             <span>تصميم وتطوير المواقع الإلكترونية</span>
           </span>
-          <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="social">
@@ -708,7 +774,7 @@
             <span class="service-icon-badge"><i class="fas fa-hashtag"></i></span>
             <span>إدارة حسابات التواصل الاجتماعي</span>
           </span>
-          <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="video">
@@ -716,7 +782,7 @@
             <span class="service-icon-badge"><i class="fas fa-video"></i></span>
             <span>تصوير وإنتاج الفيديو الاحترافي</span>
           </span>
-          <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="ads">
@@ -724,7 +790,7 @@
             <span class="service-icon-badge"><i class="fas fa-bullhorn"></i></span>
             <span>إدارة الحملات الإعلانية الممولة</span>
           </span>
-          <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="content">
@@ -732,7 +798,7 @@
             <span class="service-icon-badge"><i class="fas fa-pen-nib"></i></span>
             <span>كتابة المحتوى والمقالات</span>
           </span>
-          <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="consulting">
@@ -740,7 +806,7 @@
             <span class="service-icon-badge"><i class="fas fa-chalkboard-teacher"></i></span>
             <span>التدريب والاستشارات التسويقية</span>
           </span>
-          <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="seo">
@@ -748,7 +814,7 @@
             <span class="service-icon-badge"><i class="fas fa-search-plus"></i></span>
             <span>تحسين محركات البحث (SEO)</span>
           </span>
-          <span class="service-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
         </button>
       </div>
     </section>
@@ -790,17 +856,25 @@
     </section>
   </main>
 
-  <div class="service-modal" id="serviceModal" aria-hidden="true" role="dialog">
-    <div class="service-modal-box">
+  <!-- نافذة موحدة لتفاصيل الخدمة أو العميل -->
+  <div class="detail-modal" id="detailModal" aria-hidden="true" role="dialog">
+    <div class="detail-modal-box">
       <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="إغلاق النافذة">
         <i class="fas fa-times"></i>
       </button>
-      <h3 class="modal-service-title" id="modalTitle"></h3>
-      <p class="modal-service-desc" id="modalDesc"></p>
 
+      <div class="modal-header-row">
+        <img id="modalClientLogo" class="modal-client-logo" src="" alt="">
+        <div>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-desc" id="modalDesc" style="margin:0;"></p>
+        </div>
+      </div>
+
+      <div class="modal-actions-row" id="modalLinks"></div>
       <ul class="modal-sub-list" id="modalFeatures"></ul>
 
-      <h4 style="margin: 0 0 12px; font-family: 'Cairo', sans-serif; color: #4a3512;">نماذج من أعمالنا</h4>
+      <h4 id="modalGalleryTitle" style="margin: 0 0 12px; font-family: 'Cairo', sans-serif; color: #4a3512;">نماذج من أعمالنا</h4>
       <div class="modal-portfolio-grid" id="modalPortfolio"></div>
     </div>
   </div>
@@ -865,6 +939,62 @@
     menuToggle.addEventListener('click', () => setNavState(!sideNav.classList.contains('open')));
     overlay.addEventListener('click', () => setNavState(false));
     document.querySelectorAll('.side-nav a').forEach(a => a.addEventListener('click', () => setNavState(false)));
+
+    // بيانات العملاء الثلاثة (يمكنك تحديث logo و links و works حسب ملفاتك)
+    const clientsData = {
+      studio_originals: {
+        title: 'Studio Originals',
+        desc: 'مصمم معماري وتصميم داخلي متكامل — مشاريع سكنية وتجارية، رندرات 3D واقعية وتنفيذ في إسطنبول.',
+        logo: 'https://i.imgur.com/cUrzJJq.jpeg',
+        links: [
+          { label: 'صفحة إنستغرام (@m_studio_originals)', url: 'https://www.instagram.com/m_studio_originals/', icon: 'fab fa-instagram' }
+        ],
+        features: [
+          'إبراز المشاريع المعمارية والتصميم الداخلي',
+          'عرض أعمال الرندرات ثلاثية الأبعاد (3D) وقبل/بعد',
+          'تنظيم المحتوى البصري للهوية الرقمية'
+        ],
+        works: [
+          { img: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'إبراز مشاريع التصميم الداخلي' },
+          { img: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'تنظيم المحتوى البصري للصفحة' }
+        ]
+      },
+      power_icon: {
+        title: 'Power Icon',
+        desc: 'شركة توريدات بدائل طاقة، مولدات كهربائية، بطاريات، أجهزة UPS، أنظمة طاقة شمسية، صيانة وتمديدات كهربائية.',
+        logo: 'https://i.imgur.com/cUrzJJq.jpeg',
+        links: [
+          { label: 'صفحة إنستغرام (@powericon.ps)', url: 'https://www.instagram.com/powericon.ps/', icon: 'fab fa-instagram' }
+        ],
+        features: [
+          'تصميم محتوى توعوي وإعلاني لحلول الطاقة والبدائل',
+          'إبراز خدمات الصيانة والتمديدات الكهربائية',
+          'تعزيز الظهور الرقمي للعلامة التجارية'
+        ],
+        works: [
+          { img: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'تصاميم حملات بدائل الطاقة' },
+          { img: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'محتوى توعوي وإعلاني' }
+        ]
+      },
+      muhlers_mach: {
+        title: 'MUHLERS MACH',
+        desc: 'متخصصون في صناعة الماكينات الغذائية وماكينات التعبئة والتصميم حسب الطلب.',
+        logo: 'https://i.imgur.com/cUrzJJq.jpeg',
+        links: [
+          { label: 'صفحة إنستغرام (@muhlers_mach)', url: 'https://www.instagram.com/muhlers_mach/', icon: 'fab fa-instagram' },
+          { label: 'الموقع الإلكتروني (muhlersmach.com)', url: 'https://muhlersmach.com', icon: 'fas fa-globe' }
+        ],
+        features: [
+          'عرض الماكينات الغذائية وماكينات التعبئة بأسلوب واضح',
+          'إبراز ميزة التصميم حسب الطلب وجودة الإنتاج',
+          'تقديم المحتوى الصناعي والترويجي'
+        ],
+        works: [
+          { img: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'عرض الماكينات والمعدات الصناعية' },
+          { img: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'تصاميم ترويجية للمنتجات' }
+        ]
+      }
+    };
 
     const servicesData = {
       graphic: {
@@ -941,42 +1071,73 @@
       }
     };
 
-    const serviceModal = document.getElementById('serviceModal');
+    const detailModal = document.getElementById('detailModal');
     const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalClientLogo = document.getElementById('modalClientLogo');
     const modalTitle = document.getElementById('modalTitle');
     const modalDesc = document.getElementById('modalDesc');
+    const modalLinks = document.getElementById('modalLinks');
     const modalFeatures = document.getElementById('modalFeatures');
+    const modalGalleryTitle = document.getElementById('modalGalleryTitle');
     const modalPortfolio = document.getElementById('modalPortfolio');
+
+    function openDetailModal(item, isClient) {
+      modalTitle.textContent = item.title;
+      modalDesc.textContent = item.desc;
+
+      if (isClient && item.logo) {
+        modalClientLogo.src = item.logo;
+        modalClientLogo.alt = item.title;
+        modalClientLogo.style.display = 'block';
+      } else {
+        modalClientLogo.style.display = 'none';
+      }
+
+      if (isClient && Array.isArray(item.links) && item.links.length > 0) {
+        modalLinks.innerHTML = item.links.map(l => `
+          <a class="modal-link-btn" href="${l.url}" target="_blank" rel="noopener">
+            <i class="${l.icon}"></i><span>${l.label}</span>
+          </a>
+        `).join('');
+      } else {
+        modalLinks.innerHTML = '';
+      }
+
+      modalGalleryTitle.textContent = isClient ? 'لقطات من العمل مع العميل' : 'نماذج من أعمالنا';
+      modalFeatures.innerHTML = item.features.map(f => `<li><i class="fas fa-check-circle" style="color:#9f6907;margin-left:6px;"></i>${f}</li>`).join('');
+      modalPortfolio.innerHTML = item.works.map(w => `
+        <div class="portfolio-sample-card">
+          <img src="${w.img}" alt="${w.caption}">
+          <div class="sample-caption">${w.caption}</div>
+        </div>
+      `).join('');
+
+      detailModal.classList.add('open');
+      detailModal.setAttribute('aria-hidden', 'false');
+    }
+
+    document.querySelectorAll('.client-row-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-client');
+        if (clientsData[key]) openDetailModal(clientsData[key], true);
+      });
+    });
 
     document.querySelectorAll('.service-row-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-service');
-        const data = servicesData[key];
-        if (!data) return;
-
-        modalTitle.textContent = data.title;
-        modalDesc.textContent = data.desc;
-        modalFeatures.innerHTML = data.features.map(f => `<li><i class="fas fa-check-circle" style="color:#9f6907;margin-left:6px;"></i>${f}</li>`).join('');
-        modalPortfolio.innerHTML = data.works.map(w => `
-          <div class="portfolio-sample-card">
-            <img src="${w.img}" alt="${w.caption}">
-            <div class="sample-caption">${w.caption}</div>
-          </div>
-        `).join('');
-
-        serviceModal.classList.add('open');
-        serviceModal.setAttribute('aria-hidden', 'false');
+        if (servicesData[key]) openDetailModal(servicesData[key], false);
       });
     });
 
-    function closeServiceModal() {
-      serviceModal.classList.remove('open');
-      serviceModal.setAttribute('aria-hidden', 'true');
+    function closeDetailModal() {
+      detailModal.classList.remove('open');
+      detailModal.setAttribute('aria-hidden', 'true');
     }
 
-    closeModalBtn.addEventListener('click', closeServiceModal);
-    serviceModal.addEventListener('click', e => {
-      if (e.target === serviceModal) closeServiceModal();
+    closeModalBtn.addEventListener('click', closeDetailModal);
+    detailModal.addEventListener('click', e => {
+      if (e.target === detailModal) closeDetailModal();
     });
 
     if (window.particlesJS) {
