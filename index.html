@@ -16,17 +16,14 @@
       --gold-primary: #e5b338;
       --gold-light: #f6dc8b;
       --gold-dark: #9f6907;
-      --dark-bg: #0c0c0f;
+      --dark-bg: #0e0e11;
       --cream-bg: #fffaf0;
       --text-dark: #25221e;
       --text-muted: #5f584e;
     }
 
     * { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      scroll-snap-type: y proximity;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Tajawal', 'Cairo', sans-serif;
@@ -35,155 +32,96 @@
       color: var(--text-dark);
       margin: 0;
       padding: 0;
-      line-height: 1.8;
+      line-height: 1.75;
       overflow-x: hidden;
     }
 
-    /* انتقال تفاعلي عند الانتقال إلى صفحة ثانية */
+    /* انتقال سريع وخفيف بين الصفحات */
     .page-transition-curtain {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, #241c0b 0%, #0b0b0e 75%);
-      border-top: 3px solid var(--gold-primary);
-      border-bottom: 3px solid var(--gold-primary);
+      background: #121216;
       z-index: 3000;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
       opacity: 0;
       pointer-events: none;
-      transform: scale(1.06);
-      transition: opacity 0.36s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.22s ease;
     }
 
     .page-transition-curtain.active {
       opacity: 1;
       pointer-events: auto;
-      transform: scale(1);
-    }
-
-    .transition-badge-ring {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      border: 3px solid rgba(229, 179, 56, 0.25);
-      border-top-color: var(--gold-light);
-      animation: spinRing 0.75s linear infinite;
     }
 
     .transition-label {
       font-family: 'Cairo', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--gold-light);
-      letter-spacing: 0.5px;
     }
 
-    @keyframes spinRing {
-      to { transform: rotate(360deg); }
-    }
-
-    /* شريط تقدم العرض التقديمي أعلى الشاشة */
+    /* شريط تقدم العرض */
     .presentation-progress {
       position: fixed;
       top: 0;
       right: 0;
-      height: 4px;
+      height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary), var(--gold-light));
-      box-shadow: 0 0 12px rgba(229, 179, 56, 0.8);
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
       z-index: 2000;
-      transition: width 0.12s ease-out;
+      transition: width 0.08s linear;
     }
 
-    /* نقاط التنقل بين الشرائح */
+    /* نقاط التنقل السريع */
     .slide-dots-nav {
       position: fixed;
-      right: 18px;
+      right: 16px;
       top: 50%;
       transform: translateY(-50%);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       z-index: 1080;
-      background: rgba(18, 18, 22, 0.72);
-      padding: 10px 7px;
+      background: rgba(18, 18, 22, 0.85);
+      padding: 9px 6px;
       border-radius: 999px;
-      border: 1px solid rgba(229, 179, 56, 0.35);
-      backdrop-filter: blur(6px);
+      border: 1px solid rgba(229, 179, 56, 0.3);
     }
 
     .slide-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.35);
       border: none;
       cursor: pointer;
       padding: 0;
-      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      position: relative;
+      transition: all 0.2s ease;
     }
 
     .slide-dot.active {
       background: var(--gold-primary);
-      height: 26px;
+      height: 22px;
       border-radius: 999px;
-      box-shadow: 0 0 10px rgba(229, 179, 56, 0.85);
-    }
-
-    .slide-dot::after {
-      content: attr(data-label);
-      position: absolute;
-      right: 22px;
-      top: 50%;
-      transform: translateY(-50%) translateX(6px);
-      background: rgba(18, 18, 22, 0.94);
-      color: var(--gold-light);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(229, 179, 56, 0.35);
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-    }
-
-    .slide-dot:hover::after {
-      opacity: 1;
-      transform: translateY(-50%) translateX(0);
-    }
-
-    #particles-js {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background-color: #0b0b0e;
-      z-index: -1;
     }
 
     .menu-toggle {
       position: fixed;
-      top: 20px;
-      left: 20px;
-      width: 44px;
-      height: 38px;
+      top: 18px;
+      left: 18px;
+      width: 42px;
+      height: 36px;
       cursor: pointer;
       z-index: 1102;
       display: flex;
       flex-direction: column;
       justify-content: space-around;
       padding: 6px;
-      background: rgba(20, 20, 24, 0.88);
+      background: rgba(20, 20, 24, 0.92);
       border: 1px solid rgba(229, 179, 56, 0.45);
-      border-radius: 12px;
-      transition: all 0.3s ease;
+      border-radius: 10px;
     }
 
     .menu-toggle span {
@@ -192,7 +130,7 @@
       width: 100%;
       background-color: var(--gold-light);
       border-radius: 3px;
-      transition: all 0.3s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
     .menu-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
@@ -204,13 +142,12 @@
       top: 0;
       left: 0;
       height: 100vh;
-      width: 280px;
-      background: rgba(16, 16, 20, 0.97);
+      width: 270px;
+      background: #141418;
       border-right: 1px solid rgba(229, 179, 56, 0.3);
-      box-shadow: 6px 0 25px rgba(0, 0, 0, 0.75);
-      padding-top: 80px;
+      padding-top: 76px;
       transform: translateX(-100%);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.25s ease;
       z-index: 1100;
     }
 
@@ -220,16 +157,15 @@
     .side-nav ul li a {
       color: #f6f4ef;
       text-decoration: none;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      padding: 14px 28px;
+      padding: 13px 24px;
       display: block;
-      border-right: 4px solid transparent;
-      transition: all 0.25s ease;
+      border-right: 3px solid transparent;
     }
 
     .side-nav ul li a:hover {
-      background-color: rgba(159, 105, 7, 0.25);
+      background-color: rgba(159, 105, 7, 0.22);
       border-right-color: var(--gold-primary);
       color: var(--gold-light);
     }
@@ -237,68 +173,42 @@
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.58);
+      background: rgba(0, 0, 0, 0.55);
       display: none;
       z-index: 1099;
     }
 
     .overlay.active { display: block; }
 
-    /* كفر متحرك + اللوغو الدائري الكبير */
+    /* كفر + اللوغو الدائري الكبير */
     header.hero-cover {
       position: relative;
       width: 100%;
-      min-height: 450px;
-      padding: 46px 20px 50px;
+      min-height: 420px;
+      padding: 42px 20px;
       text-align: center;
       color: #fff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-bottom: 2px solid rgba(229, 179, 56, 0.45);
-      border-radius: 0 0 32px 32px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
-      overflow: hidden;
-      scroll-snap-align: start;
-    }
-
-    .cover-bg-layer {
-      position: absolute;
-      inset: 0;
       background-image:
-        linear-gradient(180deg, rgba(10, 10, 14, 0.74) 0%, rgba(16, 15, 19, 0.88) 100%),
+        linear-gradient(180deg, rgba(12, 12, 16, 0.76) 0%, rgba(16, 15, 20, 0.9) 100%),
         url('https://i.imgur.com/DAkdEbF.jpeg');
       background-size: cover;
       background-position: center;
-      animation: coverKenBurns 18s ease-in-out infinite alternate;
-      z-index: 0;
-    }
-
-    @keyframes coverKenBurns {
-      0% { transform: scale(1) translate(0, 0); }
-      100% { transform: scale(1.1) translate(-1.5%, -1.5%); }
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 780px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      border-bottom: 2px solid rgba(229, 179, 56, 0.45);
+      border-radius: 0 0 28px 28px;
     }
 
     .circular-logo-frame {
-      width: 185px;
-      height: 185px;
+      width: 180px;
+      height: 180px;
       border-radius: 50%;
-      padding: 6px;
+      padding: 5px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold-dark), var(--gold-primary));
-      box-shadow: 0 0 38px rgba(229, 179, 56, 0.52), 0 12px 28px rgba(0, 0, 0, 0.68);
-      margin-bottom: 20px;
-      animation: logoIntro 1s cubic-bezier(0.22, 1, 0.36, 1) forwards, logoFloat 5s ease-in-out 1s infinite;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      margin-bottom: 18px;
     }
 
     .circular-logo-frame img {
@@ -310,217 +220,155 @@
       display: block;
     }
 
-    @keyframes logoIntro {
-      0% { opacity: 0; transform: scale(0.75) translateY(18px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    @keyframes logoFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
     header h1.company-name {
       font-family: 'Cairo', sans-serif;
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
-      letter-spacing: 2.5px;
+      font-size: clamp(1.7rem, 3.8vw, 2.65rem);
+      letter-spacing: 2px;
       font-weight: 800;
       margin: 0 0 6px;
       color: var(--gold-light);
-      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
-      animation: slideReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
     }
 
     header h2.tagline {
       margin: 2px 0 8px;
       font-weight: 700;
-      font-size: clamp(1.1rem, 2.3vw, 1.45rem);
+      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
       color: #ffffff;
-      animation: slideReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
     }
 
     header p.sub-tagline {
       margin: 0 auto 18px;
-      max-width: 640px;
-      color: #f0dfb4;
-      font-size: 1.02rem;
-      animation: slideReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
-    }
-
-    @keyframes slideReveal {
-      0% { opacity: 0; transform: translateY(22px); filter: blur(4px); }
-      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+      max-width: 620px;
+      color: #efe0b8;
+      font-size: 1rem;
     }
 
     .autoplay-presentation-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(20, 20, 25, 0.82);
+      background: #1b1b20;
       color: var(--gold-light);
       border: 1px solid rgba(229, 179, 56, 0.55);
-      padding: 9px 20px;
+      padding: 8px 18px;
       border-radius: 999px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      backdrop-filter: blur(4px);
-      transition: all 0.3s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .autoplay-presentation-btn:hover,
-    .autoplay-presentation-btn.playing {
+    .autoplay-presentation-btn.playing,
+    .autoplay-presentation-btn:hover {
       background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
       color: #fff;
-      box-shadow: 0 0 18px rgba(229, 179, 56, 0.55);
     }
 
     .main-wrapper {
       max-width: 1120px;
-      margin: 34px auto;
-      padding: 0 18px;
+      margin: 28px auto;
+      padding: 0 16px;
     }
 
+    /* شرائح العرض التقديمي سريعة الاستجابة */
     .presentation-slide {
-      background: rgba(255, 252, 245, 0.97);
-      border: 1px solid rgba(229, 179, 56, 0.38);
-      border-radius: 26px;
-      padding: 34px 26px;
-      margin-bottom: 38px;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.25);
-      scroll-snap-align: start;
+      background: #fffcf5;
+      border: 1px solid rgba(229, 179, 56, 0.35);
+      border-radius: 22px;
+      padding: 28px 22px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
       opacity: 0;
-      transform: translateY(45px) scale(0.96);
-      filter: blur(4px);
-      transition:
-        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-      position: relative;
-      overflow: hidden;
+      transform: translateY(20px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .presentation-slide.in-view {
       opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0);
+      transform: translateY(0);
     }
 
-    .presentation-slide::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-      opacity: 0.75;
-    }
-
-    .section-header { text-align: center; margin-bottom: 26px; }
+    .section-header { text-align: center; margin-bottom: 22px; }
 
     .section-header h2 {
       display: inline-block;
       margin: 0;
       font-family: 'Cairo', sans-serif;
-      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-size: clamp(1.4rem, 2.8vw, 1.9rem);
       font-weight: 800;
       color: var(--gold-dark);
-      padding-bottom: 8px;
+      padding-bottom: 6px;
       border-bottom: 3px solid var(--gold-primary);
     }
 
     .section-header p {
       margin: 8px auto 0;
       color: var(--text-muted);
-      max-width: 650px;
-      font-size: 1rem;
+      max-width: 640px;
+      font-size: 0.98rem;
     }
 
     .swiper {
       width: 100%;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
-      padding-bottom: 8px;
     }
 
     .swiper-slide {
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
       background: #1a1a1d;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
     .swiper-slide img {
       width: 100%;
-      height: 245px;
+      height: 235px;
       object-fit: cover;
       display: block;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .swiper-slide:hover img { transform: scale(1.07); }
 
     .swiper-button-next,
     .swiper-button-prev {
       color: var(--gold-light);
-      background: rgba(18, 18, 21, 0.78);
-      width: 40px;
-      height: 40px;
+      background: rgba(18, 18, 21, 0.75);
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
     }
 
     .swiper-button-next::after,
-    .swiper-button-prev::after {
-      font-size: 17px;
-      font-weight: bold;
-    }
+    .swiper-button-prev::after { font-size: 16px; }
 
     .button-group {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px;
-      margin: 26px 0 4px;
+      gap: 12px;
+      margin: 22px 0 4px;
     }
 
     .profile-button {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
       background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
       color: #fff;
-      padding: 12px 26px;
-      font-size: 1.02rem;
+      padding: 11px 24px;
+      font-size: 1rem;
       font-weight: 700;
       border-radius: 999px;
       text-decoration: none;
-      box-shadow: 0 8px 18px rgba(159, 105, 7, 0.32);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.2s ease;
     }
 
-    .profile-button:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 12px 24px rgba(159, 105, 7, 0.45);
-    }
-
-    .minimal-icon {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.85;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      flex-shrink: 0;
-    }
+    .profile-button:hover { transform: translateY(-2px); }
 
     .clients-vertical-list,
     .services-vertical-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .client-row-btn,
@@ -529,26 +377,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       background: #fff9e8;
-      border: 1.5px solid rgba(229, 179, 56, 0.48);
-      border-radius: 16px;
-      padding: 15px 20px;
+      border: 1.5px solid rgba(229, 179, 56, 0.45);
+      border-radius: 14px;
+      padding: 14px 18px;
       cursor: pointer;
       text-align: right;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: #4d3611;
-      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .client-row-btn:hover,
     .service-row-btn:hover {
       background: #fdf0c8;
       border-color: var(--gold-dark);
-      transform: translateX(-6px) scale(1.005);
-      box-shadow: 0 10px 22px rgba(159, 105, 7, 0.18);
     }
 
     .client-row-right,
@@ -561,69 +407,55 @@
     .client-logo-large-badge {
       width: 68px;
       height: 68px;
-      border-radius: 16px;
-      background: rgba(229, 179, 56, 0.14);
+      border-radius: 14px;
+      background: #fdf2d2;
       border: 1.5px solid rgba(229, 179, 56, 0.55);
       color: var(--gold-dark);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
       flex-shrink: 0;
-      transition: transform 0.3s ease;
-    }
-
-    .client-logo-large-badge .minimal-icon {
-      width: 34px;
-      height: 34px;
-    }
-
-    .client-row-btn:hover .client-logo-large-badge {
-      transform: scale(1.06);
     }
 
     .client-meta {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 3px;
+      gap: 2px;
     }
 
     .client-focus-line {
       font-family: 'Tajawal', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #7c5106;
     }
 
-    .service-minimal-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(159, 105, 7, 0.12);
-      border: 1px solid rgba(159, 105, 7, 0.32);
+    .service-dot-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #fdf0c8;
+      border: 1px solid rgba(159, 105, 7, 0.35);
       color: var(--gold-dark);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
       flex-shrink: 0;
-      transition: all 0.3s ease;
-    }
-
-    .service-row-btn:hover .service-minimal-badge {
-      background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
-      color: #fff;
-      transform: scale(1.07);
     }
 
     .item-open-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--gold-dark);
       background: rgba(229, 179, 56, 0.2);
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -631,13 +463,12 @@
     .detail-modal {
       position: fixed;
       inset: 0;
-      background: rgba(10, 10, 12, 0.8);
+      background: rgba(10, 10, 12, 0.76);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       z-index: 1200;
-      backdrop-filter: blur(4px);
     }
 
     .detail-modal.open { display: flex; }
@@ -646,21 +477,14 @@
       background: #fffdf8;
       color: var(--text-dark);
       width: 100%;
-      max-width: 800px;
+      max-width: 780px;
       max-height: 88vh;
       overflow-y: auto;
-      border-radius: 24px;
-      padding: 28px 24px;
+      border-radius: 20px;
+      padding: 24px 20px;
       border: 2px solid var(--gold-primary);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       position: relative;
       text-align: right;
-      animation: modalZoomIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes modalZoomIn {
-      0% { opacity: 0; transform: scale(0.92) translateY(16px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .modal-close-btn {
@@ -670,42 +494,42 @@
       background: #1c1c20;
       color: var(--gold-light);
       border: 1px solid var(--gold-primary);
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
+      font-size: 1rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .modal-header-row {
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 12px;
     }
 
     .modal-client-logo-box {
-      width: 92px;
-      height: 92px;
-      border-radius: 20px;
-      border: 1.5px solid rgba(229, 179, 56, 0.65);
-      background: rgba(229, 179, 56, 0.14);
+      width: 88px;
+      height: 88px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(229, 179, 56, 0.6);
+      background: #fdf2d2;
       color: var(--gold-dark);
       display: none;
       align-items: center;
       justify-content: center;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
       flex-shrink: 0;
     }
 
     .modal-client-logo-box.visible { display: flex; }
-    .modal-client-logo-box .minimal-icon { width: 46px; height: 46px; }
 
     .modal-title {
-      margin: 0 0 6px;
+      margin: 0 0 4px;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       color: var(--gold-dark);
     }
 
@@ -714,204 +538,165 @@
     .modal-sub-list {
       list-style: none;
       padding: 0;
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
 
     .modal-sub-list li {
       background: #fdf3d7;
-      padding: 10px 14px;
-      border-radius: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
       font-weight: 600;
       color: #4d3611;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .modal-actions-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .modal-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      display: inline-block;
       background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
       color: #fff;
       text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 12px;
+      padding: 9px 16px;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .modal-portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
     }
 
     .portfolio-sample-card {
       background: #fff;
       border: 1px solid rgba(229, 179, 56, 0.4);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
     }
 
     .portfolio-sample-card img {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .portfolio-sample-card .sample-caption {
-      padding: 10px 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #3c2b0e;
-    }
-
-    .articles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 20px;
-    }
-
-    .article-card {
-      background: #fff;
-      border: 1px solid rgba(229, 179, 56, 0.4);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: right;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .article-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 14px 26px rgba(159, 105, 7, 0.18);
-    }
-
-    .article-card img {
       width: 100%;
       height: 170px;
       object-fit: cover;
       display: block;
     }
 
-    .article-body { padding: 18px; }
+    .portfolio-sample-card .sample-caption {
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #3c2b0e;
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .article-card {
+      background: #fff;
+      border: 1px solid rgba(229, 179, 56, 0.38);
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: right;
+    }
+
+    .article-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .article-body { padding: 16px; }
 
     .article-tag {
       display: inline-block;
-      background: rgba(229, 179, 56, 0.22);
+      background: rgba(229, 179, 56, 0.2);
       color: var(--gold-dark);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 2px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .article-body h3 {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: #2b2112;
     }
 
     .article-body p {
       margin: 0;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
     }
 
-    /* فوتر بأيقونات سوشل ميديا عادية وبسيطة جداً */
+    /* فوتر بسيط جداً بروابط نصية صافية */
     footer.site-footer {
-      background: linear-gradient(180deg, #16161a, #0e0e11);
+      background: #121216;
       color: #f3ede0;
-      padding: 34px 20px 24px;
-      margin-top: 40px;
-      border-top: 2px solid rgba(229, 179, 56, 0.4);
+      padding: 28px 18px 22px;
+      margin-top: 32px;
+      border-top: 2px solid rgba(229, 179, 56, 0.35);
       text-align: center;
     }
 
-    .plain-social-links {
+    .simple-text-social {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 18px;
+      margin-bottom: 14px;
     }
 
-    .plain-social-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 8px;
-      background: #202026;
-      border: 1px solid #3c3c46;
-      color: #f5f0e4;
+    .simple-text-social a {
+      color: var(--gold-light);
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .plain-social-link:hover {
-      background: #2b2b34;
-      border-color: var(--gold-primary);
-      color: var(--gold-light);
-    }
-
-    .plain-tag {
       font-family: 'Cairo', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.98rem;
     }
 
-    .copyright-text { margin: 0; font-size: 0.95rem; color: #d6cbb2; }
+    .simple-text-social a:hover {
+      text-decoration: underline;
+      color: #fff;
+    }
+
+    .copyright-text { margin: 0; font-size: 0.92rem; color: #cfc4ac; }
 
     .whatsapp-float {
       position: fixed;
-      bottom: 20px;
-      left: 20px;
-      padding: 0 16px;
-      height: 46px;
+      bottom: 18px;
+      left: 18px;
+      padding: 8px 16px;
       border-radius: 999px;
       background: #198744;
       color: #fff;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       text-decoration: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
       z-index: 1050;
-      transition: transform 0.25s ease;
     }
 
-    .whatsapp-float:hover { transform: scale(1.06); }
-
     @media (max-width: 768px) {
-      header.hero-cover { min-height: 380px; padding: 36px 14px; }
+      header.hero-cover { min-height: 360px; padding: 34px 14px; }
       .circular-logo-frame { width: 145px; height: 145px; }
-      .slide-dots-nav { right: 8px; padding: 8px 5px; }
-      .presentation-slide { padding: 24px 16px; }
+      .slide-dots-nav { right: 8px; }
+      .presentation-slide { padding: 22px 15px; }
       .client-row-btn,
       .service-row-btn { flex-direction: column; align-items: flex-start; }
       .item-open-tag { align-self: flex-end; }
@@ -920,21 +705,18 @@
 </head>
 
 <body>
-  <!-- طبقة الانتقال التفاعلي بين الصفحات -->
   <div class="page-transition-curtain" id="pageTransitionCurtain" aria-hidden="true">
-    <div class="transition-badge-ring"></div>
     <div class="transition-label" id="transitionLabel">جاري فتح الصفحة...</div>
   </div>
 
   <div class="presentation-progress" id="presentationProgress"></div>
-  <div id="particles-js"></div>
 
   <nav class="slide-dots-nav" aria-label="تنقل الشرائح">
-    <button type="button" class="slide-dot active" data-target="slide-hero" data-label="البداية"></button>
-    <button type="button" class="slide-dot" data-target="slide-showcase" data-label="المعرض"></button>
-    <button type="button" class="slide-dot" data-target="clients-section" data-label="العملاء"></button>
-    <button type="button" class="slide-dot" data-target="services-section" data-label="الخدمات"></button>
-    <button type="button" class="slide-dot" data-target="articles-section" data-label="المقالات"></button>
+    <button type="button" class="slide-dot active" data-target="slide-hero" title="البداية"></button>
+    <button type="button" class="slide-dot" data-target="slide-showcase" title="المعرض"></button>
+    <button type="button" class="slide-dot" data-target="clients-section" title="العملاء"></button>
+    <button type="button" class="slide-dot" data-target="services-section" title="الخدمات"></button>
+    <button type="button" class="slide-dot" data-target="articles-section" title="المقالات"></button>
   </nav>
 
   <button class="menu-toggle" aria-label="فتح وإغلاق القائمة الجانبية" aria-expanded="false" aria-controls="sideNav" id="menuToggle" type="button">
@@ -958,34 +740,31 @@
   <div class="overlay" id="overlay"></div>
 
   <header id="slide-hero" class="hero-cover" data-slide-section>
-    <div class="cover-bg-layer"></div>
-    <div class="hero-inner">
-      <div class="circular-logo-frame">
-        <a href="index.html" aria-label="العودة إلى الصفحة الرئيسية">
-          <img src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار S&F Smart Advertising">
-        </a>
-      </div>
-
-      <h1 class="company-name">S&amp;F SMART ADVERTISING</h1>
-      <h2 class="tagline">وكالتك الذكية للتميز الرقمي</h2>
-      <p class="sub-tagline">معك من الفكرة حتى الانتشار — تسويقك يبدأ من هنا</p>
-
-      <button type="button" class="autoplay-presentation-btn" id="autoplaySlidesBtn">
-        <span>تشغيل العرض التلقائي للشرائح</span>
-      </button>
+    <div class="circular-logo-frame">
+      <a href="index.html" aria-label="العودة إلى الصفحة الرئيسية">
+        <img src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار S&F Smart Advertising">
+      </a>
     </div>
+
+    <h1 class="company-name">S&amp;F SMART ADVERTISING</h1>
+    <h2 class="tagline">وكالتك الذكية للتميز الرقمي</h2>
+    <p class="sub-tagline">معك من الفكرة حتى الانتشار — تسويقك يبدأ من هنا</p>
+
+    <button type="button" class="autoplay-presentation-btn" id="autoplaySlidesBtn">
+      <span>تشغيل العرض التلقائي للشرائح</span>
+    </button>
   </header>
 
   <main class="main-wrapper">
     <section id="slide-showcase" class="presentation-slide" data-slide-section>
       <div class="swiper">
         <div class="swiper-wrapper">
-          <div class="swiper-slide"><img src="139265.jpg" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="تصميم داخلي Studio Originals"></div>
-          <div class="swiper-slide"><img src="208369.jpg" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="حملة Power Icon"></div>
-          <div class="swiper-slide"><img src="209333.jpg" onerror="this.src='https://i.imgur.com/jTApt2A.jpeg'" alt="ماكينات MUHLERS MACH"></div>
-          <div class="swiper-slide"><img src="139270.jpg" onerror="this.src='https://i.imgur.com/Dt4s9TS.jpeg'" alt="ديكور داخلي Studio Originals"></div>
-          <div class="swiper-slide"><img src="208468.jpg" onerror="this.src='https://i.imgur.com/8z2RgVo.jpeg'" alt="توريد مولدات Power Icon"></div>
-          <div class="swiper-slide"><img src="139271.jpg" onerror="this.src='https://i.imgur.com/8vDUooz.jpeg'" alt="مساحات عصرية Studio Originals"></div>
+          <div class="swiper-slide"><img src="139265.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="تصميم داخلي Studio Originals"></div>
+          <div class="swiper-slide"><img src="208369.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="حملة Power Icon"></div>
+          <div class="swiper-slide"><img src="209333.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/jTApt2A.jpeg'" alt="ماكينات MUHLERS MACH"></div>
+          <div class="swiper-slide"><img src="139270.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/Dt4s9TS.jpeg'" alt="ديكور داخلي Studio Originals"></div>
+          <div class="swiper-slide"><img src="208468.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/8z2RgVo.jpeg'" alt="توريد مولدات Power Icon"></div>
+          <div class="swiper-slide"><img src="139271.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/8vDUooz.jpeg'" alt="مساحات عصرية Studio Originals"></div>
         </div>
         <div class="swiper-button-next"></div>
         <div class="swiper-button-prev"></div>
@@ -1006,9 +785,7 @@
       <div class="clients-vertical-list">
         <button type="button" class="client-row-btn" data-client="studio_originals">
           <span class="client-row-right">
-            <span class="client-logo-large-badge">
-              <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><circle cx="12" cy="14" r="2.5"/></svg>
-            </span>
+            <span class="client-logo-large-badge">SO</span>
             <span class="client-meta">
               <span>Studio Originals</span>
               <span class="client-focus-line">إنستغرام وفيسبوك — تركيز أكبر على إنستغرام</span>
@@ -1019,9 +796,7 @@
 
         <button type="button" class="client-row-btn" data-client="power_icon">
           <span class="client-row-right">
-            <span class="client-logo-large-badge">
-              <svg class="minimal-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </span>
+            <span class="client-logo-large-badge">PI</span>
             <span class="client-meta">
               <span>Power Icon</span>
               <span class="client-focus-line">فيسبوك وإنستغرام — إدارة مشتركة مع تركيز أكبر على فيسبوك</span>
@@ -1032,9 +807,7 @@
 
         <button type="button" class="client-row-btn" data-client="muhlers_mach">
           <span class="client-row-right">
-            <span class="client-logo-large-badge">
-              <svg class="minimal-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            </span>
+            <span class="client-logo-large-badge">MM</span>
             <span class="client-meta">
               <span>MUHLERS MACH</span>
               <span class="client-focus-line">فيسبوك وإنستغرام (تركيز أكبر على فيسبوك) + تصميم الموقع الإلكتروني</span>
@@ -1054,9 +827,7 @@
       <div class="services-vertical-list">
         <button type="button" class="service-row-btn" data-service="graphic">
           <span class="service-row-right">
-            <span class="service-minimal-badge">
-              <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
-            </span>
+            <span class="service-dot-badge">01</span>
             <span>جرافيك ديزاين والهوية البصرية</span>
           </span>
           <span class="item-open-tag">استعراض الخدمة</span>
@@ -1064,9 +835,7 @@
 
         <button type="button" class="service-row-btn" data-service="web">
           <span class="service-row-right">
-            <span class="service-minimal-badge">
-              <svg class="minimal-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
-            </span>
+            <span class="service-dot-badge">02</span>
             <span>تصميم وتطوير المواقع الإلكترونية</span>
           </span>
           <span class="item-open-tag">استعراض الخدمة</span>
@@ -1074,9 +843,7 @@
 
         <button type="button" class="service-row-btn" data-service="social">
           <span class="service-row-right">
-            <span class="service-minimal-badge">
-              <svg class="minimal-icon" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            </span>
+            <span class="service-dot-badge">03</span>
             <span>إدارة حسابات التواصل الاجتماعي</span>
           </span>
           <span class="item-open-tag">استعراض الخدمة</span>
@@ -1084,9 +851,7 @@
 
         <button type="button" class="service-row-btn" data-service="video">
           <span class="service-row-right">
-            <span class="service-minimal-badge">
-              <svg class="minimal-icon" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            </span>
+            <span class="service-dot-badge">04</span>
             <span>تصوير وإنتاج الفيديو الاحترافي</span>
           </span>
           <span class="item-open-tag">استعراض الخدمة</span>
@@ -1094,9 +859,7 @@
 
         <button type="button" class="service-row-btn" data-service="ads">
           <span class="service-row-right">
-            <span class="service-minimal-badge">
-              <svg class="minimal-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
-            </span>
+            <span class="service-dot-badge">05</span>
             <span>إدارة الحملات الإعلانية الممولة</span>
           </span>
           <span class="item-open-tag">استعراض الخدمة</span>
@@ -1104,9 +867,7 @@
 
         <button type="button" class="service-row-btn" data-service="content">
           <span class="service-row-right">
-            <span class="service-minimal-badge">
-              <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
-            </span>
+            <span class="service-dot-badge">06</span>
             <span>كتابة المحتوى والمقالات</span>
           </span>
           <span class="item-open-tag">استعراض الخدمة</span>
@@ -1114,9 +875,7 @@
 
         <button type="button" class="service-row-btn" data-service="consulting">
           <span class="service-row-right">
-            <span class="service-minimal-badge">
-              <svg class="minimal-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            </span>
+            <span class="service-dot-badge">07</span>
             <span>التدريب والاستشارات التسويقية</span>
           </span>
           <span class="item-open-tag">استعراض الخدمة</span>
@@ -1124,9 +883,7 @@
 
         <button type="button" class="service-row-btn" data-service="seo">
           <span class="service-row-right">
-            <span class="service-minimal-badge">
-              <svg class="minimal-icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-            </span>
+            <span class="service-dot-badge">08</span>
             <span>تحسين محركات البحث (SEO)</span>
           </span>
           <span class="item-open-tag">استعراض الخدمة</span>
@@ -1142,7 +899,7 @@
 
       <div class="articles-grid">
         <article class="article-card">
-          <img src="139265.jpg" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="مقال الهوية البصرية">
+          <img src="139265.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="مقال الهوية البصرية">
           <div class="article-body">
             <span class="article-tag">الهوية البصرية</span>
             <h3>كيف تبني هوية بصرية لا تُنسى لعلامتك التجارية؟</h3>
@@ -1151,7 +908,7 @@
         </article>
 
         <article class="article-card">
-          <img src="208370.jpg" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="مقال الحملات الإعلانية">
+          <img src="208370.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="مقال الحملات الإعلانية">
           <div class="article-body">
             <span class="article-tag">التسويق الرقمي</span>
             <h3>أسرار نجاح الحملات الإعلانية وتحويل المشاهدات إلى عملاء</h3>
@@ -1160,7 +917,7 @@
         </article>
 
         <article class="article-card">
-          <img src="209333.jpg" onerror="this.src='https://i.imgur.com/jTApt2A.jpeg'" alt="مقال صناعة المحتوى">
+          <img src="209333.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/jTApt2A.jpeg'" alt="مقال صناعة المحتوى">
           <div class="article-body">
             <span class="article-tag">صناعة المحتوى</span>
             <h3>لماذا يتفوق الفيديو القصير والمحتوى التفاعلي في جذب الجمهور؟</h3>
@@ -1191,40 +948,27 @@
     </div>
   </div>
 
-  <!-- فوتر بأيقونات سوشل ميديا عادية جداً -->
+  <!-- روابط سوشل ميديا بسيطة جداً -->
   <footer class="site-footer">
-    <div class="plain-social-links">
-      <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener" class="plain-social-link">
-        <span class="plain-tag">FB</span>
-        <span>فيسبوك</span>
-      </a>
-      <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener" class="plain-social-link">
-        <span class="plain-tag">IG</span>
-        <span>إنستغرام</span>
-      </a>
-      <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener" class="plain-social-link">
-        <span class="plain-tag">TT</span>
-        <span>تيك توك</span>
-      </a>
+    <div class="simple-text-social">
+      <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener">فيسبوك</a>
+      <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener">إنستغرام</a>
+      <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener">تيك توك</a>
     </div>
     <p class="copyright-text">© 2026 جميع الحقوق محفوظة لـ S&amp;F Smart Advertising</p>
   </footer>
 
-  <a href="https://wa.me/+905340389162" target="_blank" rel="noopener" class="whatsapp-float" aria-label="تواصل عبر واتساب">
-    واتساب
-  </a>
+  <a href="https://wa.me/+905340389162" target="_blank" rel="noopener" class="whatsapp-float">واتساب</a>
 
   <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-
   <script>
     new Swiper('.swiper', {
       loop: true,
-      spaceBetween: 16,
+      spaceBetween: 14,
       slidesPerView: 1,
-      speed: 850,
+      speed: 550,
       autoplay: {
-        delay: 2500,
+        delay: 2600,
         disableOnInteraction: false,
         pauseOnMouseEnter: true
       },
@@ -1254,7 +998,6 @@
     overlay.addEventListener('click', () => setNavState(false));
     document.querySelectorAll('.side-nav a').forEach(a => a.addEventListener('click', () => setNavState(false)));
 
-    // انتقال تفاعلي عند فتح أي صفحة ثانية
     const curtain = document.getElementById('pageTransitionCurtain');
     const transitionLabel = document.getElementById('transitionLabel');
 
@@ -1267,7 +1010,7 @@
         curtain.classList.add('active');
         setTimeout(() => {
           window.location.href = href;
-        }, 420);
+        }, 240);
       });
     });
 
@@ -1275,7 +1018,6 @@
       curtain.classList.remove('active');
     });
 
-    // حركة الشرائح + شريط التقدم + نقاط التنقل
     const slideSections = Array.from(document.querySelectorAll('[data-slide-section]'));
     const slideDots = Array.from(document.querySelectorAll('.slide-dot'));
     const progressBar = document.getElementById('presentationProgress');
@@ -1290,7 +1032,7 @@
           });
         }
       });
-    }, { threshold: 0.25 });
+    }, { threshold: 0.15 });
 
     slideSections.forEach(sec => sectionObserver.observe(sec));
 
@@ -1329,14 +1071,14 @@
       presentationTimer = setInterval(() => {
         currentSlideIdx = (currentSlideIdx + 1) % slideSections.length;
         slideSections[currentSlideIdx].scrollIntoView({ behavior: 'smooth' });
-      }, 4200);
+      }, 4000);
     });
 
     const clientsData = {
       studio_originals: {
         title: 'Studio Originals',
+        shortCode: 'SO',
         desc: 'مصمم معماري وتصميم داخلي متكامل في إسطنبول — نعمل على إنستغرام وفيسبوك مع تركيز أكبر على إنستغرام لإبراز المشاريع والرندرات والتصاميم الداخلية.',
-        iconSvg: '<svg class="minimal-icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><circle cx="12" cy="14" r="2.5"/></svg>',
         links: [
           { label: 'إنستغرام: @m_studio_originals (التركيز الأكبر)', url: 'https://www.instagram.com/m_studio_originals/' },
           { label: 'فيسبوك: Studio Originals', url: 'https://www.facebook.com/' }
@@ -1354,8 +1096,8 @@
       },
       power_icon: {
         title: 'Power Icon',
+        shortCode: 'PI',
         desc: 'شركة توريدات بدائل طاقة ومولدات وأنظمة طاقة شمسية — مستلمون إدارة الصفحة والعمل على فيسبوك وإنستغرام معاً مع تركيز أكبر على فيسبوك.',
-        iconSvg: '<svg class="minimal-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
         links: [
           { label: 'فيسبوك: Power Icon (التركيز الأكبر)', url: 'https://www.facebook.com/' },
           { label: 'إنستغرام: @powericon.ps', url: 'https://www.instagram.com/powericon.ps/' }
@@ -1373,8 +1115,8 @@
       },
       muhlers_mach: {
         title: 'MUHLERS MACH',
+        shortCode: 'MM',
         desc: 'متخصصون في صناعة الماكينات الغذائية وماكينات التعبئة والتصميم حسب الطلب — نعمل على فيسبوك وإنستغرام بتركيز أكبر على فيسبوك بالإضافة إلى تصميم الموقع الإلكتروني الخاص بهم.',
-        iconSvg: '<svg class="minimal-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
         links: [
           { label: 'فيسبوك: MUHLERS MACH (التركيز الأكبر)', url: 'https://www.facebook.com/' },
           { label: 'إنستغرام: @muhlers_mach', url: 'https://www.instagram.com/muhlers_mach/' },
@@ -1480,29 +1222,27 @@
       modalTitle.textContent = item.title;
       modalDesc.textContent = item.desc;
 
-      if (isClient && item.iconSvg) {
-        modalClientLogoBox.innerHTML = item.iconSvg;
+      if (isClient && item.shortCode) {
+        modalClientLogoBox.textContent = item.shortCode;
         modalClientLogoBox.classList.add('visible');
       } else {
-        modalClientLogoBox.innerHTML = '';
+        modalClientLogoBox.textContent = '';
         modalClientLogoBox.classList.remove('visible');
       }
 
       if (isClient && Array.isArray(item.links) && item.links.length > 0) {
         modalLinks.innerHTML = item.links.map(l => `
-          <a class="modal-link-btn" href="${l.url}" target="_blank" rel="noopener">
-            <span>${l.label}</span>
-          </a>
+          <a class="modal-link-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>
         `).join('');
       } else {
         modalLinks.innerHTML = '';
       }
 
       modalGalleryTitle.textContent = isClient ? 'صور من العمل المنفذ للعميل' : 'نماذج من أعمالنا';
-      modalFeatures.innerHTML = item.features.map(f => `<li><span>•</span><span>${f}</span></li>`).join('');
+      modalFeatures.innerHTML = item.features.map(f => `<li>• ${f}</li>`).join('');
       modalPortfolio.innerHTML = item.works.map(w => `
         <div class="portfolio-sample-card">
-          <img src="${w.img}" onerror="this.src='${w.fallback || w.img}'" alt="${w.caption}">
+          <img src="${w.img}" loading="lazy" onerror="this.src='${w.fallback || w.img}'" alt="${w.caption}">
           <div class="sample-caption">${w.caption}</div>
         </div>
       `).join('');
@@ -1534,25 +1274,6 @@
     detailModal.addEventListener('click', e => {
       if (e.target === detailModal) closeDetailModal();
     });
-
-    if (window.particlesJS) {
-      particlesJS('particles-js', {
-        particles: {
-          number: { value: 65, density: { enable: true, value_area: 800 } },
-          color: { value: '#e5b338' },
-          shape: { type: 'circle' },
-          opacity: { value: 0.45 },
-          size: { value: 3.5, random: true },
-          line_linked: { enable: true, distance: 145, color: '#e5b338', opacity: 0.3, width: 1 },
-          move: { enable: true, speed: 1.8, out_mode: 'out' }
-        },
-        interactivity: {
-          events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' } },
-          modes: { repulse: { distance: 90 }, push: { particles_nb: 3 } }
-        },
-        retina_detect: true
-      });
-    }
   </script>
 </body>
 </html>
