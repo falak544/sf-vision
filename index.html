@@ -125,58 +125,68 @@
 
     .overlay.active { display: block; }
 
-    header {
-      background: linear-gradient(180deg, rgba(20, 20, 24, 0.96), rgba(32, 30, 26, 0.94));
-      color: #fff;
-      padding: 20px 16px 26px;
-      text-align: center;
-      border-bottom: 2px solid rgba(229, 179, 56, 0.35);
-      border-radius: 0 0 28px 28px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    /* اللوغو يغطي كامل الهيدر بوضوح عالٍ */
+    header.full-logo-header {
       position: relative;
-      z-index: 10;
-    }
-
-    .logo-banner-wrap {
       width: 100%;
-      max-width: 780px;
-      margin: 0 auto 10px;
-      padding: 4px 12px;
-      background: transparent;
+      min-height: 290px;
+      padding: 46px 20px;
+      text-align: center;
+      color: #fff;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      background-color: #141418;
+      background-image:
+        linear-gradient(180deg, rgba(14, 14, 18, 0.74) 0%, rgba(18, 17, 20, 0.84) 100%),
+        url('https://i.imgur.com/cUrzJJq.jpeg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      border-bottom: 2px solid rgba(229, 179, 56, 0.45);
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      z-index: 10;
+      overflow: hidden;
     }
 
-    .logo-banner-svg {
+    .header-content-box {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
       width: 100%;
-      max-width: 680px;
-      height: 76px;
-      display: block;
+      padding: 18px 24px;
+      border-radius: 20px;
+      background: rgba(15, 15, 18, 0.58);
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(229, 179, 56, 0.32);
     }
 
     header h1.company-name {
       font-family: 'Cairo', sans-serif;
-      font-size: clamp(1.55rem, 3.5vw, 2.45rem);
+      font-size: clamp(1.75rem, 4vw, 2.8rem);
       letter-spacing: 2.5px;
       font-weight: 800;
-      margin: 4px 0;
+      margin: 0 0 6px;
       color: var(--gold-light);
-      text-shadow: 0 2px 16px rgba(229, 179, 56, 0.35);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
     }
 
     header h2.tagline {
       margin: 4px 0 8px;
       font-weight: 700;
-      font-size: clamp(1.05rem, 2.2vw, 1.38rem);
-      color: #fff;
+      font-size: clamp(1.1rem, 2.3vw, 1.45rem);
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
     }
 
     header p.sub-tagline {
-      margin: 4px auto;
+      margin: 4px auto 0;
       max-width: 650px;
-      color: #e6d7b2;
-      font-size: 1rem;
+      color: #f3e6c4;
+      font-size: 1.02rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
     }
 
     .main-wrapper {
@@ -645,7 +655,8 @@
     .whatsapp-float:hover { transform: scale(1.1); }
 
     @media (max-width: 768px) {
-      .logo-banner-svg { height: 56px; }
+      header.full-logo-header { min-height: 230px; padding: 34px 14px; }
+      .header-content-box { padding: 14px 16px; }
       .section-card { padding: 24px 16px; }
       .client-row-btn,
       .service-row-btn { flex-direction: column; align-items: flex-start; }
@@ -677,23 +688,12 @@
   </nav>
   <div class="overlay" id="overlay"></div>
 
-  <header>
-    <div class="logo-banner-wrap" data-aos="fade-down">
-      <a href="index.html" aria-label="العودة إلى الصفحة الرئيسية">
-        <svg class="logo-banner-svg" viewBox="0 0 680 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S&F Smart Advertising Logo">
-          <rect x="2" y="2" width="676" height="76" rx="14" fill="none" stroke="#e5b338" stroke-opacity="0.45" stroke-width="1.5"/>
-          <path d="M52 20 C34 20, 26 28, 26 36 C26 44, 48 44, 48 52 C48 59, 38 62, 24 60" fill="none" stroke="#f6dc8b" stroke-width="4" stroke-linecap="round"/>
-          <path d="M72 22 L106 22 M84 22 L84 60 M84 40 L102 40" fill="none" stroke="#e5b338" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="128" y1="16" x2="128" y2="64" stroke="#e5b338" stroke-opacity="0.4" stroke-width="1.5"/>
-          <text x="150" y="45" fill="#f6dc8b" font-family="Cairo, sans-serif" font-size="25" font-weight="800" letter-spacing="3">S&amp;F SMART ADVERTISING</text>
-          <text x="152" y="65" fill="#d9c696" font-family="Tajawal, sans-serif" font-size="13" font-weight="700">وكالتك الذكية للتميز الرقمي</text>
-        </svg>
-      </a>
+  <header class="full-logo-header">
+    <div class="header-content-box" data-aos="fade-up">
+      <h1 class="company-name">S&amp;F SMART ADVERTISING</h1>
+      <h2 class="tagline">وكالتك الذكية للتميز الرقمي</h2>
+      <p class="sub-tagline">معك من الفكرة حتى الانتشار — تسويقك يبدأ من هنا</p>
     </div>
-
-    <h1 class="company-name" data-aos="fade-up">S&amp;F SMART ADVERTISING</h1>
-    <h2 class="tagline" data-aos="fade-up" data-aos-delay="100">وكالتك الذكية للتميز الرقمي</h2>
-    <p class="sub-tagline" data-aos="fade-up" data-aos-delay="150">معك من الفكرة حتى الانتشار — تسويقك يبدأ من هنا</p>
   </header>
 
   <main class="main-wrapper">
