@@ -39,6 +39,52 @@
       overflow-x: hidden;
     }
 
+    /* انتقال تفاعلي عند الانتقال إلى صفحة ثانية */
+    .page-transition-curtain {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #241c0b 0%, #0b0b0e 75%);
+      border-top: 3px solid var(--gold-primary);
+      border-bottom: 3px solid var(--gold-primary);
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.06);
+      transition: opacity 0.36s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-transition-curtain.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .transition-badge-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 3px solid rgba(229, 179, 56, 0.25);
+      border-top-color: var(--gold-light);
+      animation: spinRing 0.75s linear infinite;
+    }
+
+    .transition-label {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
     /* شريط تقدم العرض التقديمي أعلى الشاشة */
     .presentation-progress {
       position: fixed;
@@ -52,7 +98,7 @@
       transition: width 0.12s ease-out;
     }
 
-    /* نقاط التنقل بين الشرائح (Presentation Slide Dots) */
+    /* نقاط التنقل بين الشرائح */
     .slide-dots-nav {
       position: fixed;
       right: 18px;
@@ -198,12 +244,12 @@
 
     .overlay.active { display: block; }
 
-    /* كفر احترافي متحرك (Ken Burns Video-like Cover) + اللوغو الدائري */
+    /* كفر متحرك + اللوغو الدائري الكبير */
     header.hero-cover {
       position: relative;
       width: 100%;
-      min-height: 420px;
-      padding: 44px 20px 48px;
+      min-height: 450px;
+      padding: 46px 20px 50px;
       text-align: center;
       color: #fff;
       display: flex;
@@ -221,7 +267,7 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(180deg, rgba(10, 10, 14, 0.72) 0%, rgba(16, 15, 19, 0.88) 100%),
+        linear-gradient(180deg, rgba(10, 10, 14, 0.74) 0%, rgba(16, 15, 19, 0.88) 100%),
         url('https://i.imgur.com/DAkdEbF.jpeg');
       background-size: cover;
       background-position: center;
@@ -244,17 +290,15 @@
       align-items: center;
     }
 
-    /* اللوغو الدائري الأصلي بحركة عرض تقديمي */
     .circular-logo-frame {
-      width: 152px;
-      height: 152px;
+      width: 185px;
+      height: 185px;
       border-radius: 50%;
-      padding: 5px;
+      padding: 6px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold-dark), var(--gold-primary));
-      box-shadow: 0 0 32px rgba(229, 179, 56, 0.48), 0 10px 26px rgba(0, 0, 0, 0.65);
-      margin-bottom: 18px;
+      box-shadow: 0 0 38px rgba(229, 179, 56, 0.52), 0 12px 28px rgba(0, 0, 0, 0.68);
+      margin-bottom: 20px;
       animation: logoIntro 1s cubic-bezier(0.22, 1, 0.36, 1) forwards, logoFloat 5s ease-in-out 1s infinite;
-      position: relative;
     }
 
     .circular-logo-frame img {
@@ -278,7 +322,7 @@
 
     header h1.company-name {
       font-family: 'Cairo', sans-serif;
-      font-size: clamp(1.7rem, 3.8vw, 2.7rem);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
       letter-spacing: 2.5px;
       font-weight: 800;
       margin: 0 0 6px;
@@ -298,7 +342,7 @@
     header p.sub-tagline {
       margin: 0 auto 18px;
       max-width: 640px;
-      color: #f0dfB4;
+      color: #f0dfb4;
       font-size: 1.02rem;
       animation: slideReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
     }
@@ -312,13 +356,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(20, 20, 25, 0.78);
+      background: rgba(20, 20, 25, 0.82);
       color: var(--gold-light);
       border: 1px solid rgba(229, 179, 56, 0.55);
-      padding: 8px 18px;
+      padding: 9px 20px;
       border-radius: 999px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(4px);
@@ -338,7 +382,6 @@
       padding: 0 18px;
     }
 
-    /* شرائح العرض التقديمي (Presentation Slide Cards) */
     .presentation-slide {
       background: rgba(255, 252, 245, 0.97);
       border: 1px solid rgba(229, 179, 56, 0.38);
@@ -462,10 +505,9 @@
       box-shadow: 0 12px 24px rgba(159, 105, 7, 0.45);
     }
 
-    /* الأيقونات البسيطة الجديدة (Minimal SVG Icons) */
     .minimal-icon {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.85;
@@ -516,12 +558,12 @@
       gap: 14px;
     }
 
-    .client-minimal-badge {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
+    .client-logo-large-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
       background: rgba(229, 179, 56, 0.14);
-      border: 1px solid rgba(229, 179, 56, 0.45);
+      border: 1.5px solid rgba(229, 179, 56, 0.55);
       color: var(--gold-dark);
       display: flex;
       align-items: center;
@@ -530,22 +572,27 @@
       transition: transform 0.3s ease;
     }
 
-    .client-row-btn:hover .client-minimal-badge {
-      transform: rotate(-4deg) scale(1.06);
+    .client-logo-large-badge .minimal-icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    .client-row-btn:hover .client-logo-large-badge {
+      transform: scale(1.06);
     }
 
     .client-meta {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 2px;
+      gap: 3px;
     }
 
-    .client-handle {
+    .client-focus-line {
       font-family: 'Tajawal', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #7c5106;
     }
 
     .service-minimal-badge {
@@ -599,7 +646,7 @@
       background: #fffdf8;
       color: var(--text-dark);
       width: 100%;
-      max-width: 780px;
+      max-width: 800px;
       max-height: 88vh;
       overflow-y: auto;
       border-radius: 24px;
@@ -635,16 +682,16 @@
     .modal-header-row {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 12px;
+      gap: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-client-logo-box {
-      width: 60px;
-      height: 60px;
-      border-radius: 16px;
-      border: 1px solid rgba(229, 179, 56, 0.55);
-      background: rgba(229, 179, 56, 0.12);
+      width: 92px;
+      height: 92px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(229, 179, 56, 0.65);
+      background: rgba(229, 179, 56, 0.14);
       color: var(--gold-dark);
       display: none;
       align-items: center;
@@ -653,11 +700,12 @@
     }
 
     .modal-client-logo-box.visible { display: flex; }
+    .modal-client-logo-box .minimal-icon { width: 46px; height: 46px; }
 
     .modal-title {
       margin: 0 0 6px;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       color: var(--gold-dark);
     }
 
@@ -788,6 +836,7 @@
       color: var(--text-muted);
     }
 
+    /* فوتر بأيقونات سوشل ميديا عادية وبسيطة جداً */
     footer.site-footer {
       background: linear-gradient(180deg, #16161a, #0e0e11);
       color: #f3ede0;
@@ -797,35 +846,40 @@
       text-align: center;
     }
 
-    .social-links-modern {
+    .plain-social-links {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 18px;
     }
 
-    .social-pill {
+    .plain-social-link {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 10px 18px;
-      border-radius: 14px;
-      color: #fff;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #202026;
+      border: 1px solid #3c3c46;
+      color: #f5f0e4;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.95rem;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .social-pill.facebook { background: linear-gradient(135deg, #1877f2, #0d52b3); }
-    .social-pill.instagram { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
-    .social-pill.tiktok { background: linear-gradient(135deg, #25f4ee, #111111, #fe2c55); }
+    .plain-social-link:hover {
+      background: #2b2b34;
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
 
-    .social-pill:hover {
-      transform: translateY(-4px) scale(1.03);
-      box-shadow: 0 10px 22px rgba(229, 179, 56, 0.25);
+    .plain-tag {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold-light);
     }
 
     .copyright-text { margin: 0; font-size: 0.95rem; color: #d6cbb2; }
@@ -834,25 +888,28 @@
       position: fixed;
       bottom: 20px;
       left: 20px;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #1ebe5d, #128c42);
+      padding: 0 16px;
+      height: 46px;
+      border-radius: 999px;
+      background: #198744;
       color: #fff;
-      display: flex;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
       z-index: 1050;
       transition: transform 0.25s ease;
     }
 
-    .whatsapp-float:hover { transform: scale(1.1); }
+    .whatsapp-float:hover { transform: scale(1.06); }
 
     @media (max-width: 768px) {
-      header.hero-cover { min-height: 360px; padding: 36px 14px; }
-      .circular-logo-frame { width: 124px; height: 124px; }
+      header.hero-cover { min-height: 380px; padding: 36px 14px; }
+      .circular-logo-frame { width: 145px; height: 145px; }
       .slide-dots-nav { right: 8px; padding: 8px 5px; }
       .presentation-slide { padding: 24px 16px; }
       .client-row-btn,
@@ -863,10 +920,15 @@
 </head>
 
 <body>
+  <!-- طبقة الانتقال التفاعلي بين الصفحات -->
+  <div class="page-transition-curtain" id="pageTransitionCurtain" aria-hidden="true">
+    <div class="transition-badge-ring"></div>
+    <div class="transition-label" id="transitionLabel">جاري فتح الصفحة...</div>
+  </div>
+
   <div class="presentation-progress" id="presentationProgress"></div>
   <div id="particles-js"></div>
 
-  <!-- نقاط التنقل السريع بين الشرائح كعرض تقديمي -->
   <nav class="slide-dots-nav" aria-label="تنقل الشرائح">
     <button type="button" class="slide-dot active" data-target="slide-hero" data-label="البداية"></button>
     <button type="button" class="slide-dot" data-target="slide-showcase" data-label="المعرض"></button>
@@ -887,15 +949,14 @@
       <li><a href="#clients-section">لائحة العملاء</a></li>
       <li><a href="#services-section">خدماتنا</a></li>
       <li><a href="#articles-section">المقالات</a></li>
-      <li><a href="services.html">صفحة الخدمات</a></li>
-      <li><a href="portfolio.html">أعمالنا</a></li>
-      <li><a href="about.html">من نحن</a></li>
-      <li><a href="contact.html">تواصل معنا</a></li>
+      <li><a href="services.html" data-page-transition="صفحة الخدمات">صفحة الخدمات</a></li>
+      <li><a href="portfolio.html" data-page-transition="أعمالنا">أعمالنا</a></li>
+      <li><a href="about.html" data-page-transition="من نحن">من نحن</a></li>
+      <li><a href="contact.html" data-page-transition="تواصل معنا">تواصل معنا</a></li>
     </ul>
   </nav>
   <div class="overlay" id="overlay"></div>
 
-  <!-- الشريحة 1: الكفر المتحرك + اللوغو الدائري -->
   <header id="slide-hero" class="hero-cover" data-slide-section>
     <div class="cover-bg-layer"></div>
     <div class="hero-inner">
@@ -910,14 +971,12 @@
       <p class="sub-tagline">معك من الفكرة حتى الانتشار — تسويقك يبدأ من هنا</p>
 
       <button type="button" class="autoplay-presentation-btn" id="autoplaySlidesBtn">
-        <svg class="minimal-icon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
         <span>تشغيل العرض التلقائي للشرائح</span>
       </button>
     </div>
   </header>
 
   <main class="main-wrapper">
-    <!-- الشريحة 2: معرض الأعمال المتحرك -->
     <section id="slide-showcase" class="presentation-slide" data-slide-section>
       <div class="swiper">
         <div class="swiper-wrapper">
@@ -933,76 +992,59 @@
       </div>
 
       <div class="button-group">
-        <a href="book.html" class="profile-button">
-          <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span>الملف التعريفي</span>
-        </a>
-        <a href="start.html" class="profile-button">
-          <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          <span>ابدأ رحلتك الرقمية</span>
-        </a>
+        <a href="book.html" class="profile-button" data-page-transition="الملف التعريفي">الملف التعريفي</a>
+        <a href="start.html" class="profile-button" data-page-transition="ابدأ رحلتك الرقمية">ابدأ رحلتك الرقمية</a>
       </div>
     </section>
 
-    <!-- الشريحة 3: لائحة العملاء -->
     <section id="clients-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
         <h2>لائحة عملائنا</h2>
-        <p>اضغط على أي عميل لعرض تفاصيل العمل الذي نفذناه له وصوره وصفحته</p>
+        <p>اضغط على أي عميل لعرض تفاصيل العمل الذي نفذناه له وصوره وصفحاته</p>
       </div>
 
       <div class="clients-vertical-list">
         <button type="button" class="client-row-btn" data-client="studio_originals">
           <span class="client-row-right">
-            <span class="client-minimal-badge">
+            <span class="client-logo-large-badge">
               <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><circle cx="12" cy="14" r="2.5"/></svg>
             </span>
             <span class="client-meta">
               <span>Studio Originals</span>
-              <span class="client-handle">@m_studio_originals • تركيز على إنستغرام</span>
+              <span class="client-focus-line">إنستغرام وفيسبوك — تركيز أكبر على إنستغرام</span>
             </span>
           </span>
-          <span class="item-open-tag">
-            <span>تفاصيل العمل</span>
-            <svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          </span>
+          <span class="item-open-tag">صفحة العميل وتفاصيله</span>
         </button>
 
         <button type="button" class="client-row-btn" data-client="power_icon">
           <span class="client-row-right">
-            <span class="client-minimal-badge">
+            <span class="client-logo-large-badge">
               <svg class="minimal-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </span>
             <span class="client-meta">
               <span>Power Icon</span>
-              <span class="client-handle">@powericon.ps • إدارة فيسبوك وإنستغرام</span>
+              <span class="client-focus-line">فيسبوك وإنستغرام — إدارة مشتركة مع تركيز أكبر على فيسبوك</span>
             </span>
           </span>
-          <span class="item-open-tag">
-            <span>تفاصيل العمل</span>
-            <svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          </span>
+          <span class="item-open-tag">صفحة العميل وتفاصيله</span>
         </button>
 
         <button type="button" class="client-row-btn" data-client="muhlers_mach">
           <span class="client-row-right">
-            <span class="client-minimal-badge">
+            <span class="client-logo-large-badge">
               <svg class="minimal-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             </span>
             <span class="client-meta">
               <span>MUHLERS MACH</span>
-              <span class="client-handle">@muhlers_mach • فيسبوك وإنستغرام + تصميم الموقع</span>
+              <span class="client-focus-line">فيسبوك وإنستغرام (تركيز أكبر على فيسبوك) + تصميم الموقع الإلكتروني</span>
             </span>
           </span>
-          <span class="item-open-tag">
-            <span>تفاصيل العمل</span>
-            <svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          </span>
+          <span class="item-open-tag">صفحة العميل وتفاصيله</span>
         </button>
       </div>
     </section>
 
-    <!-- الشريحة 4: خدماتنا بأيقونات بسيطة جديدة -->
     <section id="services-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
         <h2>خدماتنا</h2>
@@ -1013,11 +1055,11 @@
         <button type="button" class="service-row-btn" data-service="graphic">
           <span class="service-row-right">
             <span class="service-minimal-badge">
-              <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+              <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
             </span>
             <span>جرافيك ديزاين والهوية البصرية</span>
           </span>
-          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
+          <span class="item-open-tag">استعراض الخدمة</span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="web">
@@ -1027,7 +1069,7 @@
             </span>
             <span>تصميم وتطوير المواقع الإلكترونية</span>
           </span>
-          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
+          <span class="item-open-tag">استعراض الخدمة</span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="social">
@@ -1037,7 +1079,7 @@
             </span>
             <span>إدارة حسابات التواصل الاجتماعي</span>
           </span>
-          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
+          <span class="item-open-tag">استعراض الخدمة</span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="video">
@@ -1047,7 +1089,7 @@
             </span>
             <span>تصوير وإنتاج الفيديو الاحترافي</span>
           </span>
-          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
+          <span class="item-open-tag">استعراض الخدمة</span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="ads">
@@ -1057,7 +1099,7 @@
             </span>
             <span>إدارة الحملات الإعلانية الممولة</span>
           </span>
-          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
+          <span class="item-open-tag">استعراض الخدمة</span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="content">
@@ -1067,7 +1109,7 @@
             </span>
             <span>كتابة المحتوى والمقالات</span>
           </span>
-          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
+          <span class="item-open-tag">استعراض الخدمة</span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="consulting">
@@ -1077,7 +1119,7 @@
             </span>
             <span>التدريب والاستشارات التسويقية</span>
           </span>
-          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
+          <span class="item-open-tag">استعراض الخدمة</span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="seo">
@@ -1087,12 +1129,11 @@
             </span>
             <span>تحسين محركات البحث (SEO)</span>
           </span>
-          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
+          <span class="item-open-tag">استعراض الخدمة</span>
         </button>
       </div>
     </section>
 
-    <!-- الشريحة 5: المقالات -->
     <section id="articles-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
         <h2>مقالات وأفكار رقمية</h2>
@@ -1132,9 +1173,7 @@
 
   <div class="detail-modal" id="detailModal" aria-hidden="true" role="dialog">
     <div class="detail-modal-box">
-      <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="إغلاق النافذة">
-        <svg class="minimal-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
+      <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="إغلاق النافذة">✕</button>
 
       <div class="modal-header-row">
         <div id="modalClientLogoBox" class="modal-client-logo-box"></div>
@@ -1152,18 +1191,19 @@
     </div>
   </div>
 
+  <!-- فوتر بأيقونات سوشل ميديا عادية جداً -->
   <footer class="site-footer">
-    <div class="social-links-modern">
-      <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener" class="social-pill facebook">
-        <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    <div class="plain-social-links">
+      <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener" class="plain-social-link">
+        <span class="plain-tag">FB</span>
         <span>فيسبوك</span>
       </a>
-      <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener" class="social-pill instagram">
-        <svg class="minimal-icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener" class="plain-social-link">
+        <span class="plain-tag">IG</span>
         <span>إنستغرام</span>
       </a>
-      <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener" class="social-pill tiktok">
-        <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+      <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener" class="plain-social-link">
+        <span class="plain-tag">TT</span>
         <span>تيك توك</span>
       </a>
     </div>
@@ -1171,14 +1211,13 @@
   </footer>
 
   <a href="https://wa.me/+905340389162" target="_blank" rel="noopener" class="whatsapp-float" aria-label="تواصل عبر واتساب">
-    <svg class="minimal-icon" style="width:26px;height:26px;" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    واتساب
   </a>
 
   <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 
   <script>
-    // سلايدر الصور بحركة انسيابية تشبه العرض التقديمي
     new Swiper('.swiper', {
       loop: true,
       spaceBetween: 16,
@@ -1215,7 +1254,28 @@
     overlay.addEventListener('click', () => setNavState(false));
     document.querySelectorAll('.side-nav a').forEach(a => a.addEventListener('click', () => setNavState(false)));
 
-    // حركة الشرائح السينمائية + شريط التقدم + نقاط التنقل
+    // انتقال تفاعلي عند فتح أي صفحة ثانية
+    const curtain = document.getElementById('pageTransitionCurtain');
+    const transitionLabel = document.getElementById('transitionLabel');
+
+    document.querySelectorAll('a[data-page-transition]').forEach(link => {
+      link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || link.target === '_blank') return;
+        e.preventDefault();
+        transitionLabel.textContent = `جاري الانتقال إلى ${link.getAttribute('data-page-transition')}...`;
+        curtain.classList.add('active');
+        setTimeout(() => {
+          window.location.href = href;
+        }, 420);
+      });
+    });
+
+    window.addEventListener('pageshow', () => {
+      curtain.classList.remove('active');
+    });
+
+    // حركة الشرائح + شريط التقدم + نقاط التنقل
     const slideSections = Array.from(document.querySelectorAll('[data-slide-section]'));
     const slideDots = Array.from(document.querySelectorAll('.slide-dot'));
     const progressBar = document.getElementById('presentationProgress');
@@ -1248,7 +1308,6 @@
       progressBar.style.width = pct + '%';
     }, { passive: true });
 
-    // زر تشغيل العرض التلقائي بين الشرائح كأنه فيديو تقديمي
     const autoplayBtn = document.getElementById('autoplaySlidesBtn');
     let presentationTimer = null;
     let currentSlideIdx = 0;
@@ -1273,21 +1332,18 @@
       }, 4200);
     });
 
-    const checkSvg = '<svg class="minimal-icon" style="width:17px;height:17px;color:#9f6907;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
-    const instaSvg = '<svg class="minimal-icon" style="width:17px;height:17px;" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg>';
-    const globeSvg = '<svg class="minimal-icon" style="width:17px;height:17px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
-
     const clientsData = {
       studio_originals: {
         title: 'Studio Originals',
-        desc: 'مصمم معماري وتصميم داخلي متكامل في إسطنبول — نركز في عملنا معه بشكل أساسي على إنستغرام لإبراز المشاريع والرندرات والتصاميم الداخلية.',
-        iconSvg: '<svg class="minimal-icon" style="width:28px;height:28px;" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><circle cx="12" cy="14" r="2.5"/></svg>',
+        desc: 'مصمم معماري وتصميم داخلي متكامل في إسطنبول — نعمل على إنستغرام وفيسبوك مع تركيز أكبر على إنستغرام لإبراز المشاريع والرندرات والتصاميم الداخلية.',
+        iconSvg: '<svg class="minimal-icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><circle cx="12" cy="14" r="2.5"/></svg>',
         links: [
-          { label: 'صفحة إنستغرام (@m_studio_originals)', url: 'https://www.instagram.com/m_studio_originals/', icon: instaSvg }
+          { label: 'إنستغرام: @m_studio_originals (التركيز الأكبر)', url: 'https://www.instagram.com/m_studio_originals/' },
+          { label: 'فيسبوك: Studio Originals', url: 'https://www.facebook.com/' }
         ],
         features: [
-          'تركيز أساسي على إنستغرام لإبراز الهوية المعمارية',
-          'عرض المشاريع السكنية والتجارية وتصاميم 3D',
+          'المنصات: إنستغرام وفيسبوك (تركيز أكبر على إنستغرام)',
+          'إبراز المشاريع السكنية والتجارية وتصاميم 3D',
           'تنسيق المحتوى البصري وإبراز تفاصيل الديكور'
         ],
         works: [
@@ -1298,14 +1354,15 @@
       },
       power_icon: {
         title: 'Power Icon',
-        desc: 'شركة توريدات بدائل طاقة ومولدات وأنظمة طاقة شمسية — مستلمون إدارة الصفحة مع تركيز أكبر على فيسبوك مقارنة بإنستغرام والعمل على المنصتين معاً.',
-        iconSvg: '<svg class="minimal-icon" style="width:28px;height:28px;" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+        desc: 'شركة توريدات بدائل طاقة ومولدات وأنظمة طاقة شمسية — مستلمون إدارة الصفحة والعمل على فيسبوك وإنستغرام معاً مع تركيز أكبر على فيسبوك.',
+        iconSvg: '<svg class="minimal-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
         links: [
-          { label: 'صفحة إنستغرام (@powericon.ps)', url: 'https://www.instagram.com/powericon.ps/', icon: instaSvg }
+          { label: 'فيسبوك: Power Icon (التركيز الأكبر)', url: 'https://www.facebook.com/' },
+          { label: 'إنستغرام: @powericon.ps', url: 'https://www.instagram.com/powericon.ps/' }
         ],
         features: [
-          'استلام إدارة الصفحة والعمل على فيسبوك وإنستغرام معاً',
-          'تركيز أكبر على فيسبوك للوصول والتفاعل مع الجمهور',
+          'المنصات: فيسبوك وإنستغرام معاً (تركيز أكبر على فيسبوك)',
+          'استلام إدارة الصفحة ومتابعة المحتوى والجمهور',
           'تصميم محتوى التوريد والتركيب وخدمات ما بعد البيع'
         ],
         works: [
@@ -1316,15 +1373,16 @@
       },
       muhlers_mach: {
         title: 'MUHLERS MACH',
-        desc: 'متخصصون في صناعة الماكينات الغذائية وماكينات التعبئة والتصميم حسب الطلب — عملنا يركز بشكل أكبر على فيسبوك مع حضور على إنستغرام وفيسبوك، بالإضافة إلى تصميم الموقع الإلكتروني الخاص بهم.',
-        iconSvg: '<svg class="minimal-icon" style="width:28px;height:28px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+        desc: 'متخصصون في صناعة الماكينات الغذائية وماكينات التعبئة والتصميم حسب الطلب — نعمل على فيسبوك وإنستغرام بتركيز أكبر على فيسبوك بالإضافة إلى تصميم الموقع الإلكتروني الخاص بهم.',
+        iconSvg: '<svg class="minimal-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
         links: [
-          { label: 'صفحة إنستغرام (@muhlers_mach)', url: 'https://www.instagram.com/muhlers_mach/', icon: instaSvg },
-          { label: 'الموقع الإلكتروني (muhlersmach.com)', url: 'https://muhlersmach.com', icon: globeSvg }
+          { label: 'فيسبوك: MUHLERS MACH (التركيز الأكبر)', url: 'https://www.facebook.com/' },
+          { label: 'إنستغرام: @muhlers_mach', url: 'https://www.instagram.com/muhlers_mach/' },
+          { label: 'الموقع الإلكتروني: muhlersmach.com', url: 'https://muhlersmach.com' }
         ],
         features: [
+          'فيسبوك وإنستغرام مع تركيز أكبر على فيسبوك',
           'تصميم الموقع الإلكتروني الخاص بالعلامة التجارية',
-          'إدارة ونشر المحتوى على إنستغرام وفيسبوك بتركيز أكبر على فيسبوك',
           'إبراز ماكينات التعبئة والتغليف والصناعات الغذائية'
         ],
         works: [
@@ -1433,7 +1491,7 @@
       if (isClient && Array.isArray(item.links) && item.links.length > 0) {
         modalLinks.innerHTML = item.links.map(l => `
           <a class="modal-link-btn" href="${l.url}" target="_blank" rel="noopener">
-            ${l.icon}<span>${l.label}</span>
+            <span>${l.label}</span>
           </a>
         `).join('');
       } else {
@@ -1441,7 +1499,7 @@
       }
 
       modalGalleryTitle.textContent = isClient ? 'صور من العمل المنفذ للعميل' : 'نماذج من أعمالنا';
-      modalFeatures.innerHTML = item.features.map(f => `<li>${checkSvg}<span>${f}</span></li>`).join('');
+      modalFeatures.innerHTML = item.features.map(f => `<li><span>•</span><span>${f}</span></li>`).join('');
       modalPortfolio.innerHTML = item.works.map(w => `
         <div class="portfolio-sample-card">
           <img src="${w.img}" onerror="this.src='${w.fallback || w.img}'" alt="${w.caption}">
