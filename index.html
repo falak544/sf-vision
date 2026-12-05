@@ -8,9 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
   <link rel="shortcut icon" href="https://i.imgur.com/cUrzJJq.jpeg" type="image/jpeg">
 
@@ -19,19 +16,22 @@
       --gold-primary: #e5b338;
       --gold-light: #f6dc8b;
       --gold-dark: #9f6907;
-      --dark-bg: #121214;
+      --dark-bg: #0c0c0f;
       --cream-bg: #fffaf0;
       --text-dark: #25221e;
       --text-muted: #5f584e;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+    }
 
     body {
       font-family: 'Tajawal', 'Cairo', sans-serif;
       font-size: 17px;
-      background-color: var(--cream-bg);
+      background-color: var(--dark-bg);
       color: var(--text-dark);
       margin: 0;
       padding: 0;
@@ -39,12 +39,86 @@
       overflow-x: hidden;
     }
 
+    /* شريط تقدم العرض التقديمي أعلى الشاشة */
+    .presentation-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary), var(--gold-light));
+      box-shadow: 0 0 12px rgba(229, 179, 56, 0.8);
+      z-index: 2000;
+      transition: width 0.12s ease-out;
+    }
+
+    /* نقاط التنقل بين الشرائح (Presentation Slide Dots) */
+    .slide-dots-nav {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 1080;
+      background: rgba(18, 18, 22, 0.72);
+      padding: 10px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 179, 56, 0.35);
+      backdrop-filter: blur(6px);
+    }
+
+    .slide-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .slide-dot.active {
+      background: var(--gold-primary);
+      height: 26px;
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(229, 179, 56, 0.85);
+    }
+
+    .slide-dot::after {
+      content: attr(data-label);
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: rgba(18, 18, 22, 0.94);
+      color: var(--gold-light);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(229, 179, 56, 0.35);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .slide-dot:hover::after {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
     #particles-js {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      background-color: #0d0d0f;
+      background-color: #0b0b0e;
       z-index: -1;
     }
 
@@ -60,15 +134,15 @@
       flex-direction: column;
       justify-content: space-around;
       padding: 6px;
-      background: rgba(24, 24, 27, 0.88);
+      background: rgba(20, 20, 24, 0.88);
       border: 1px solid rgba(229, 179, 56, 0.45);
-      border-radius: 10px;
+      border-radius: 12px;
       transition: all 0.3s ease;
     }
 
     .menu-toggle span {
       display: block;
-      height: 3px;
+      height: 2.5px;
       width: 100%;
       background-color: var(--gold-light);
       border-radius: 3px;
@@ -85,23 +159,22 @@
       left: 0;
       height: 100vh;
       width: 280px;
-      background: rgba(18, 18, 21, 0.97);
+      background: rgba(16, 16, 20, 0.97);
       border-right: 1px solid rgba(229, 179, 56, 0.3);
       box-shadow: 6px 0 25px rgba(0, 0, 0, 0.75);
       padding-top: 80px;
       transform: translateX(-100%);
-      transition: transform 0.32s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 1100;
     }
 
     .side-nav.open { transform: translateX(0); }
-
     .side-nav ul { list-style: none; padding: 0; margin: 0; }
 
     .side-nav ul li a {
       color: #f6f4ef;
       text-decoration: none;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       padding: 14px 28px;
       display: block;
@@ -118,93 +191,191 @@
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.58);
       display: none;
       z-index: 1099;
     }
 
     .overlay.active { display: block; }
 
-    /* اللوغو يغطي كامل الهيدر بوضوح عالٍ */
-    header.full-logo-header {
+    /* كفر احترافي متحرك (Ken Burns Video-like Cover) + اللوغو الدائري */
+    header.hero-cover {
       position: relative;
       width: 100%;
-      min-height: 290px;
-      padding: 46px 20px;
+      min-height: 420px;
+      padding: 44px 20px 48px;
       text-align: center;
       color: #fff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background-color: #141418;
-      background-image:
-        linear-gradient(180deg, rgba(14, 14, 18, 0.74) 0%, rgba(18, 17, 20, 0.84) 100%),
-        url('https://i.imgur.com/cUrzJJq.jpeg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
       border-bottom: 2px solid rgba(229, 179, 56, 0.45);
-      border-radius: 0 0 28px 28px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-      z-index: 10;
+      border-radius: 0 0 32px 32px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
       overflow: hidden;
+      scroll-snap-align: start;
     }
 
-    .header-content-box {
+    .cover-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(180deg, rgba(10, 10, 14, 0.72) 0%, rgba(16, 15, 19, 0.88) 100%),
+        url('https://i.imgur.com/DAkdEbF.jpeg');
+      background-size: cover;
+      background-position: center;
+      animation: coverKenBurns 18s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes coverKenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.1) translate(-1.5%, -1.5%); }
+    }
+
+    .hero-inner {
       position: relative;
       z-index: 2;
-      max-width: 820px;
+      max-width: 780px;
       width: 100%;
-      padding: 18px 24px;
-      border-radius: 20px;
-      background: rgba(15, 15, 18, 0.58);
-      backdrop-filter: blur(2px);
-      border: 1px solid rgba(229, 179, 56, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* اللوغو الدائري الأصلي بحركة عرض تقديمي */
+    .circular-logo-frame {
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark), var(--gold-primary));
+      box-shadow: 0 0 32px rgba(229, 179, 56, 0.48), 0 10px 26px rgba(0, 0, 0, 0.65);
+      margin-bottom: 18px;
+      animation: logoIntro 1s cubic-bezier(0.22, 1, 0.36, 1) forwards, logoFloat 5s ease-in-out 1s infinite;
+      position: relative;
+    }
+
+    .circular-logo-frame img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      display: block;
+    }
+
+    @keyframes logoIntro {
+      0% { opacity: 0; transform: scale(0.75) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
     header h1.company-name {
       font-family: 'Cairo', sans-serif;
-      font-size: clamp(1.75rem, 4vw, 2.8rem);
+      font-size: clamp(1.7rem, 3.8vw, 2.7rem);
       letter-spacing: 2.5px;
       font-weight: 800;
       margin: 0 0 6px;
       color: var(--gold-light);
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
+      animation: slideReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
     }
 
     header h2.tagline {
-      margin: 4px 0 8px;
+      margin: 2px 0 8px;
       font-weight: 700;
       font-size: clamp(1.1rem, 2.3vw, 1.45rem);
       color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      animation: slideReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
     }
 
     header p.sub-tagline {
-      margin: 4px auto 0;
-      max-width: 650px;
-      color: #f3e6c4;
+      margin: 0 auto 18px;
+      max-width: 640px;
+      color: #f0dfB4;
       font-size: 1.02rem;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      animation: slideReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+    }
+
+    @keyframes slideReveal {
+      0% { opacity: 0; transform: translateY(22px); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .autoplay-presentation-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(20, 20, 25, 0.78);
+      color: var(--gold-light);
+      border: 1px solid rgba(229, 179, 56, 0.55);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+    }
+
+    .autoplay-presentation-btn:hover,
+    .autoplay-presentation-btn.playing {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
+      color: #fff;
+      box-shadow: 0 0 18px rgba(229, 179, 56, 0.55);
     }
 
     .main-wrapper {
       max-width: 1120px;
-      margin: 30px auto;
+      margin: 34px auto;
       padding: 0 18px;
     }
 
-    .section-card {
-      background: rgba(255, 252, 245, 0.96);
-      border: 1px solid rgba(229, 179, 56, 0.35);
-      border-radius: 22px;
-      padding: 30px 24px;
-      margin-bottom: 30px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+    /* شرائح العرض التقديمي (Presentation Slide Cards) */
+    .presentation-slide {
+      background: rgba(255, 252, 245, 0.97);
+      border: 1px solid rgba(229, 179, 56, 0.38);
+      border-radius: 26px;
+      padding: 34px 26px;
+      margin-bottom: 38px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.25);
+      scroll-snap-align: start;
+      opacity: 0;
+      transform: translateY(45px) scale(0.96);
+      filter: blur(4px);
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
     }
 
-    .section-header { text-align: center; margin-bottom: 24px; }
+    .presentation-slide.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .presentation-slide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+      opacity: 0.75;
+    }
+
+    .section-header { text-align: center; margin-bottom: 26px; }
 
     .section-header h2 {
       display: inline-block;
@@ -240,18 +411,18 @@
 
     .swiper-slide img {
       width: 100%;
-      height: 240px;
+      height: 245px;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s ease;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .swiper-slide:hover img { transform: scale(1.06); }
+    .swiper-slide:hover img { transform: scale(1.07); }
 
     .swiper-button-next,
     .swiper-button-prev {
       color: var(--gold-light);
-      background: rgba(18, 18, 21, 0.75);
+      background: rgba(18, 18, 21, 0.78);
       width: 40px;
       height: 40px;
       border-radius: 50%;
@@ -268,7 +439,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 14px;
-      margin: 24px 0 6px;
+      margin: 26px 0 4px;
     }
 
     .profile-button {
@@ -283,12 +454,24 @@
       border-radius: 999px;
       text-decoration: none;
       box-shadow: 0 8px 18px rgba(159, 105, 7, 0.32);
-      transition: all 0.3s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .profile-button:hover {
-      transform: translateY(-3px);
+      transform: translateY(-3px) scale(1.02);
       box-shadow: 0 12px 24px rgba(159, 105, 7, 0.45);
+    }
+
+    /* الأيقونات البسيطة الجديدة (Minimal SVG Icons) */
+    .minimal-icon {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
     }
 
     .clients-vertical-list,
@@ -306,7 +489,7 @@
       justify-content: space-between;
       gap: 14px;
       background: #fff9e8;
-      border: 1.5px solid rgba(229, 179, 56, 0.5);
+      border: 1.5px solid rgba(229, 179, 56, 0.48);
       border-radius: 16px;
       padding: 15px 20px;
       cursor: pointer;
@@ -315,15 +498,15 @@
       font-size: 1.08rem;
       font-weight: 700;
       color: #4d3611;
-      transition: all 0.28s ease;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .client-row-btn:hover,
     .service-row-btn:hover {
       background: #fdf0c8;
       border-color: var(--gold-dark);
-      transform: translateX(-4px);
-      box-shadow: 0 8px 18px rgba(159, 105, 7, 0.16);
+      transform: translateX(-6px) scale(1.005);
+      box-shadow: 0 10px 22px rgba(159, 105, 7, 0.18);
     }
 
     .client-row-right,
@@ -333,22 +516,22 @@
       gap: 14px;
     }
 
-    .client-logo-badge {
-      width: 60px;
-      height: 60px;
+    .client-minimal-badge {
+      width: 52px;
+      height: 52px;
       border-radius: 14px;
-      background: transparent;
+      background: rgba(229, 179, 56, 0.14);
       border: 1px solid rgba(229, 179, 56, 0.45);
+      color: var(--gold-dark);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      overflow: hidden;
+      transition: transform 0.3s ease;
     }
 
-    .client-logo-badge svg {
-      width: 52px;
-      height: 52px;
+    .client-row-btn:hover .client-minimal-badge {
+      transform: rotate(-4deg) scale(1.06);
     }
 
     .client-meta {
@@ -363,23 +546,32 @@
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--text-muted);
-      direction: ltr;
     }
 
-    .service-icon-badge {
+    .service-minimal-badge {
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
-      color: #fff;
+      background: rgba(159, 105, 7, 0.12);
+      border: 1px solid rgba(159, 105, 7, 0.32);
+      color: var(--gold-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
       flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    .service-row-btn:hover .service-minimal-badge {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
+      color: #fff;
+      transform: scale(1.07);
     }
 
     .item-open-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.9rem;
       font-weight: 700;
       color: var(--gold-dark);
@@ -392,12 +584,13 @@
     .detail-modal {
       position: fixed;
       inset: 0;
-      background: rgba(10, 10, 12, 0.78);
+      background: rgba(10, 10, 12, 0.8);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 18px;
       z-index: 1200;
+      backdrop-filter: blur(4px);
     }
 
     .detail-modal.open { display: flex; }
@@ -409,12 +602,18 @@
       max-width: 780px;
       max-height: 88vh;
       overflow-y: auto;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 28px 24px;
       border: 2px solid var(--gold-primary);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       position: relative;
       text-align: right;
+      animation: modalZoomIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalZoomIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .modal-close-btn {
@@ -427,7 +626,6 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      font-size: 1.1rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -442,11 +640,12 @@
     }
 
     .modal-client-logo-box {
-      width: 72px;
-      height: 72px;
+      width: 60px;
+      height: 60px;
       border-radius: 16px;
       border: 1px solid rgba(229, 179, 56, 0.55);
-      background: transparent;
+      background: rgba(229, 179, 56, 0.12);
+      color: var(--gold-dark);
       display: none;
       align-items: center;
       justify-content: center;
@@ -455,15 +654,10 @@
 
     .modal-client-logo-box.visible { display: flex; }
 
-    .modal-client-logo-box svg {
-      width: 62px;
-      height: 62px;
-    }
-
     .modal-title {
       margin: 0 0 6px;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       color: var(--gold-dark);
     }
 
@@ -484,6 +678,9 @@
       border-radius: 12px;
       font-weight: 600;
       color: #4d3611;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .modal-actions-row {
@@ -550,12 +747,12 @@
       flex-direction: column;
       justify-content: space-between;
       text-align: right;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
 
     .article-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 24px rgba(159, 105, 7, 0.16);
+      transform: translateY(-6px);
+      box-shadow: 0 14px 26px rgba(159, 105, 7, 0.18);
     }
 
     .article-card img {
@@ -642,7 +839,6 @@
       border-radius: 50%;
       background: linear-gradient(135deg, #1ebe5d, #128c42);
       color: #fff;
-      font-size: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -655,9 +851,10 @@
     .whatsapp-float:hover { transform: scale(1.1); }
 
     @media (max-width: 768px) {
-      header.full-logo-header { min-height: 230px; padding: 34px 14px; }
-      .header-content-box { padding: 14px 16px; }
-      .section-card { padding: 24px 16px; }
+      header.hero-cover { min-height: 360px; padding: 36px 14px; }
+      .circular-logo-frame { width: 124px; height: 124px; }
+      .slide-dots-nav { right: 8px; padding: 8px 5px; }
+      .presentation-slide { padding: 24px 16px; }
       .client-row-btn,
       .service-row-btn { flex-direction: column; align-items: flex-start; }
       .item-open-tag { align-self: flex-end; }
@@ -666,7 +863,17 @@
 </head>
 
 <body>
+  <div class="presentation-progress" id="presentationProgress"></div>
   <div id="particles-js"></div>
+
+  <!-- نقاط التنقل السريع بين الشرائح كعرض تقديمي -->
+  <nav class="slide-dots-nav" aria-label="تنقل الشرائح">
+    <button type="button" class="slide-dot active" data-target="slide-hero" data-label="البداية"></button>
+    <button type="button" class="slide-dot" data-target="slide-showcase" data-label="المعرض"></button>
+    <button type="button" class="slide-dot" data-target="clients-section" data-label="العملاء"></button>
+    <button type="button" class="slide-dot" data-target="services-section" data-label="الخدمات"></button>
+    <button type="button" class="slide-dot" data-target="articles-section" data-label="المقالات"></button>
+  </nav>
 
   <button class="menu-toggle" aria-label="فتح وإغلاق القائمة الجانبية" aria-expanded="false" aria-controls="sideNav" id="menuToggle" type="button">
     <span></span>
@@ -688,16 +895,30 @@
   </nav>
   <div class="overlay" id="overlay"></div>
 
-  <header class="full-logo-header">
-    <div class="header-content-box" data-aos="fade-up">
+  <!-- الشريحة 1: الكفر المتحرك + اللوغو الدائري -->
+  <header id="slide-hero" class="hero-cover" data-slide-section>
+    <div class="cover-bg-layer"></div>
+    <div class="hero-inner">
+      <div class="circular-logo-frame">
+        <a href="index.html" aria-label="العودة إلى الصفحة الرئيسية">
+          <img src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار S&F Smart Advertising">
+        </a>
+      </div>
+
       <h1 class="company-name">S&amp;F SMART ADVERTISING</h1>
       <h2 class="tagline">وكالتك الذكية للتميز الرقمي</h2>
       <p class="sub-tagline">معك من الفكرة حتى الانتشار — تسويقك يبدأ من هنا</p>
+
+      <button type="button" class="autoplay-presentation-btn" id="autoplaySlidesBtn">
+        <svg class="minimal-icon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span>تشغيل العرض التلقائي للشرائح</span>
+      </button>
     </div>
   </header>
 
   <main class="main-wrapper">
-    <section class="section-card" data-aos="fade-up">
+    <!-- الشريحة 2: معرض الأعمال المتحرك -->
+    <section id="slide-showcase" class="presentation-slide" data-slide-section>
       <div class="swiper">
         <div class="swiper-wrapper">
           <div class="swiper-slide"><img src="139265.jpg" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="تصميم داخلي Studio Originals"></div>
@@ -712,12 +933,19 @@
       </div>
 
       <div class="button-group">
-        <a href="book.html" class="profile-button"><i class="fas fa-book-open"></i> الملف التعريفي</a>
-        <a href="start.html" class="profile-button"><i class="fas fa-rocket"></i> ابدأ رحلتك الرقمية</a>
+        <a href="book.html" class="profile-button">
+          <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>الملف التعريفي</span>
+        </a>
+        <a href="start.html" class="profile-button">
+          <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <span>ابدأ رحلتك الرقمية</span>
+        </a>
       </div>
     </section>
 
-    <section id="clients-section" class="section-card" data-aos="fade-up">
+    <!-- الشريحة 3: لائحة العملاء -->
+    <section id="clients-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
         <h2>لائحة عملائنا</h2>
         <p>اضغط على أي عميل لعرض تفاصيل العمل الذي نفذناه له وصوره وصفحته</p>
@@ -726,56 +954,56 @@
       <div class="clients-vertical-list">
         <button type="button" class="client-row-btn" data-client="studio_originals">
           <span class="client-row-right">
-            <span class="client-logo-badge">
-              <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8 28 L32 10 L56 28" fill="none" stroke="#195c63" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="32" cy="36" r="12" fill="none" stroke="#c89242" stroke-width="3"/>
-                <path d="M35 30 C29 30, 27 34, 32 36 C37 38, 35 42, 29 42" fill="none" stroke="#c89242" stroke-width="2.5" stroke-linecap="round"/>
-              </svg>
+            <span class="client-minimal-badge">
+              <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><circle cx="12" cy="14" r="2.5"/></svg>
             </span>
             <span class="client-meta">
               <span>Studio Originals</span>
               <span class="client-handle">@m_studio_originals • تركيز على إنستغرام</span>
             </span>
           </span>
-          <span class="item-open-tag">تفاصيل العمل والصفحة <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag">
+            <span>تفاصيل العمل</span>
+            <svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </span>
         </button>
 
         <button type="button" class="client-row-btn" data-client="power_icon">
           <span class="client-row-right">
-            <span class="client-logo-badge">
-              <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                <polygon points="34,8 16,36 30,36 26,56 48,26 33,26" fill="#f29f05"/>
-                <circle cx="44" cy="44" r="7" fill="none" stroke="#1b6ca8" stroke-width="2.5"/>
-              </svg>
+            <span class="client-minimal-badge">
+              <svg class="minimal-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </span>
             <span class="client-meta">
               <span>Power Icon</span>
               <span class="client-handle">@powericon.ps • إدارة فيسبوك وإنستغرام</span>
             </span>
           </span>
-          <span class="item-open-tag">تفاصيل العمل والصفحة <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag">
+            <span>تفاصيل العمل</span>
+            <svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </span>
         </button>
 
         <button type="button" class="client-row-btn" data-client="muhlers_mach">
           <span class="client-row-right">
-            <span class="client-logo-badge">
-              <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                <polygon points="32,8 52,20 52,44 32,56 12,44 12,20" fill="none" stroke="#b91c1c" stroke-width="4"/>
-                <path d="M20 26 H44 M20 38 H38 M28 20 V44" stroke="#374151" stroke-width="3.5" stroke-linecap="round"/>
-              </svg>
+            <span class="client-minimal-badge">
+              <svg class="minimal-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             </span>
             <span class="client-meta">
               <span>MUHLERS MACH</span>
               <span class="client-handle">@muhlers_mach • فيسبوك وإنستغرام + تصميم الموقع</span>
             </span>
           </span>
-          <span class="item-open-tag">تفاصيل العمل والصفحة <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag">
+            <span>تفاصيل العمل</span>
+            <svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </span>
         </button>
       </div>
     </section>
 
-    <section id="services-section" class="section-card" data-aos="fade-up">
+    <!-- الشريحة 4: خدماتنا بأيقونات بسيطة جديدة -->
+    <section id="services-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
         <h2>خدماتنا</h2>
         <p>اضغط على أي خدمة لاستعراض تفاصيل ما نقدمه ونماذج من أعمالنا فيها</p>
@@ -784,71 +1012,88 @@
       <div class="services-vertical-list">
         <button type="button" class="service-row-btn" data-service="graphic">
           <span class="service-row-right">
-            <span class="service-icon-badge"><i class="fas fa-palette"></i></span>
+            <span class="service-minimal-badge">
+              <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+            </span>
             <span>جرافيك ديزاين والهوية البصرية</span>
           </span>
-          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="web">
           <span class="service-row-right">
-            <span class="service-icon-badge"><i class="fas fa-laptop-code"></i></span>
+            <span class="service-minimal-badge">
+              <svg class="minimal-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+            </span>
             <span>تصميم وتطوير المواقع الإلكترونية</span>
           </span>
-          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="social">
           <span class="service-row-right">
-            <span class="service-icon-badge"><i class="fas fa-hashtag"></i></span>
+            <span class="service-minimal-badge">
+              <svg class="minimal-icon" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </span>
             <span>إدارة حسابات التواصل الاجتماعي</span>
           </span>
-          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="video">
           <span class="service-row-right">
-            <span class="service-icon-badge"><i class="fas fa-video"></i></span>
+            <span class="service-minimal-badge">
+              <svg class="minimal-icon" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            </span>
             <span>تصوير وإنتاج الفيديو الاحترافي</span>
           </span>
-          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="ads">
           <span class="service-row-right">
-            <span class="service-icon-badge"><i class="fas fa-bullhorn"></i></span>
+            <span class="service-minimal-badge">
+              <svg class="minimal-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+            </span>
             <span>إدارة الحملات الإعلانية الممولة</span>
           </span>
-          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="content">
           <span class="service-row-right">
-            <span class="service-icon-badge"><i class="fas fa-pen-nib"></i></span>
+            <span class="service-minimal-badge">
+              <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+            </span>
             <span>كتابة المحتوى والمقالات</span>
           </span>
-          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="consulting">
           <span class="service-row-right">
-            <span class="service-icon-badge"><i class="fas fa-chalkboard-teacher"></i></span>
+            <span class="service-minimal-badge">
+              <svg class="minimal-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </span>
             <span>التدريب والاستشارات التسويقية</span>
           </span>
-          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
         </button>
 
         <button type="button" class="service-row-btn" data-service="seo">
           <span class="service-row-right">
-            <span class="service-icon-badge"><i class="fas fa-search-plus"></i></span>
+            <span class="service-minimal-badge">
+              <svg class="minimal-icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </span>
             <span>تحسين محركات البحث (SEO)</span>
           </span>
-          <span class="item-open-tag">استعراض الخدمة والأعمال <i class="fas fa-arrow-left"></i></span>
+          <span class="item-open-tag"><span>استعراض</span><svg class="minimal-icon" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>
         </button>
       </div>
     </section>
 
-    <section id="articles-section" class="section-card" data-aos="fade-up">
+    <!-- الشريحة 5: المقالات -->
+    <section id="articles-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
         <h2>مقالات وأفكار رقمية</h2>
         <p>مقالات عملية حول بناء الهوية التجارية، التسويق الرقمي، وصناعة المحتوى المؤثر</p>
@@ -888,7 +1133,7 @@
   <div class="detail-modal" id="detailModal" aria-hidden="true" role="dialog">
     <div class="detail-modal-box">
       <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="إغلاق النافذة">
-        <i class="fas fa-times"></i>
+        <svg class="minimal-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
 
       <div class="modal-header-row">
@@ -910,35 +1155,37 @@
   <footer class="site-footer">
     <div class="social-links-modern">
       <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener" class="social-pill facebook">
-        <i class="fab fa-facebook-f"></i><span>فيسبوك</span>
+        <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        <span>فيسبوك</span>
       </a>
       <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener" class="social-pill instagram">
-        <i class="fab fa-instagram"></i><span>إنستغرام</span>
+        <svg class="minimal-icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <span>إنستغرام</span>
       </a>
       <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener" class="social-pill tiktok">
-        <i class="fab fa-tiktok"></i><span>تيك توك</span>
+        <svg class="minimal-icon" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        <span>تيك توك</span>
       </a>
     </div>
     <p class="copyright-text">© 2026 جميع الحقوق محفوظة لـ S&amp;F Smart Advertising</p>
   </footer>
 
   <a href="https://wa.me/+905340389162" target="_blank" rel="noopener" class="whatsapp-float" aria-label="تواصل عبر واتساب">
-    <i class="fab fa-whatsapp"></i>
+    <svg class="minimal-icon" style="width:26px;height:26px;" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
   </a>
 
   <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 
   <script>
-    AOS.init({ duration: 800, once: true });
-
+    // سلايدر الصور بحركة انسيابية تشبه العرض التقديمي
     new Swiper('.swiper', {
       loop: true,
       spaceBetween: 16,
       slidesPerView: 1,
+      speed: 850,
       autoplay: {
-        delay: 2400,
+        delay: 2500,
         disableOnInteraction: false,
         pauseOnMouseEnter: true
       },
@@ -968,18 +1215,75 @@
     overlay.addEventListener('click', () => setNavState(false));
     document.querySelectorAll('.side-nav a').forEach(a => a.addEventListener('click', () => setNavState(false)));
 
+    // حركة الشرائح السينمائية + شريط التقدم + نقاط التنقل
+    const slideSections = Array.from(document.querySelectorAll('[data-slide-section]'));
+    const slideDots = Array.from(document.querySelectorAll('.slide-dot'));
+    const progressBar = document.getElementById('presentationProgress');
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          const id = entry.target.id;
+          slideDots.forEach(dot => {
+            dot.classList.toggle('active', dot.getAttribute('data-target') === id);
+          });
+        }
+      });
+    }, { threshold: 0.25 });
+
+    slideSections.forEach(sec => sectionObserver.observe(sec));
+
+    slideDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const target = document.getElementById(dot.getAttribute('data-target'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    // زر تشغيل العرض التلقائي بين الشرائح كأنه فيديو تقديمي
+    const autoplayBtn = document.getElementById('autoplaySlidesBtn');
+    let presentationTimer = null;
+    let currentSlideIdx = 0;
+
+    autoplayBtn.addEventListener('click', () => {
+      if (presentationTimer) {
+        clearInterval(presentationTimer);
+        presentationTimer = null;
+        autoplayBtn.classList.remove('playing');
+        autoplayBtn.querySelector('span').textContent = 'تشغيل العرض التلقائي للشرائح';
+        return;
+      }
+
+      autoplayBtn.classList.add('playing');
+      autoplayBtn.querySelector('span').textContent = 'إيقاف العرض التلقائي';
+      currentSlideIdx = 1;
+      slideSections[currentSlideIdx].scrollIntoView({ behavior: 'smooth' });
+
+      presentationTimer = setInterval(() => {
+        currentSlideIdx = (currentSlideIdx + 1) % slideSections.length;
+        slideSections[currentSlideIdx].scrollIntoView({ behavior: 'smooth' });
+      }, 4200);
+    });
+
+    const checkSvg = '<svg class="minimal-icon" style="width:17px;height:17px;color:#9f6907;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+    const instaSvg = '<svg class="minimal-icon" style="width:17px;height:17px;" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg>';
+    const globeSvg = '<svg class="minimal-icon" style="width:17px;height:17px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+
     const clientsData = {
       studio_originals: {
         title: 'Studio Originals',
         desc: 'مصمم معماري وتصميم داخلي متكامل في إسطنبول — نركز في عملنا معه بشكل أساسي على إنستغرام لإبراز المشاريع والرندرات والتصاميم الداخلية.',
-        logoSvg: `
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <path d="M8 28 L32 10 L56 28" fill="none" stroke="#195c63" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="32" cy="36" r="12" fill="none" stroke="#c89242" stroke-width="3"/>
-            <path d="M35 30 C29 30, 27 34, 32 36 C37 38, 35 42, 29 42" fill="none" stroke="#c89242" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>`,
+        iconSvg: '<svg class="minimal-icon" style="width:28px;height:28px;" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><circle cx="12" cy="14" r="2.5"/></svg>',
         links: [
-          { label: 'صفحة إنستغرام (@m_studio_originals)', url: 'https://www.instagram.com/m_studio_originals/', icon: 'fab fa-instagram' }
+          { label: 'صفحة إنستغرام (@m_studio_originals)', url: 'https://www.instagram.com/m_studio_originals/', icon: instaSvg }
         ],
         features: [
           'تركيز أساسي على إنستغرام لإبراز الهوية المعمارية',
@@ -995,13 +1299,9 @@
       power_icon: {
         title: 'Power Icon',
         desc: 'شركة توريدات بدائل طاقة ومولدات وأنظمة طاقة شمسية — مستلمون إدارة الصفحة مع تركيز أكبر على فيسبوك مقارنة بإنستغرام والعمل على المنصتين معاً.',
-        logoSvg: `
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="34,8 16,36 30,36 26,56 48,26 33,26" fill="#f29f05"/>
-            <circle cx="44" cy="44" r="7" fill="none" stroke="#1b6ca8" stroke-width="2.5"/>
-          </svg>`,
+        iconSvg: '<svg class="minimal-icon" style="width:28px;height:28px;" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
         links: [
-          { label: 'صفحة إنستغرام (@powericon.ps)', url: 'https://www.instagram.com/powericon.ps/', icon: 'fab fa-instagram' }
+          { label: 'صفحة إنستغرام (@powericon.ps)', url: 'https://www.instagram.com/powericon.ps/', icon: instaSvg }
         ],
         features: [
           'استلام إدارة الصفحة والعمل على فيسبوك وإنستغرام معاً',
@@ -1017,14 +1317,10 @@
       muhlers_mach: {
         title: 'MUHLERS MACH',
         desc: 'متخصصون في صناعة الماكينات الغذائية وماكينات التعبئة والتصميم حسب الطلب — عملنا يركز بشكل أكبر على فيسبوك مع حضور على إنستغرام وفيسبوك، بالإضافة إلى تصميم الموقع الإلكتروني الخاص بهم.',
-        logoSvg: `
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="32,8 52,20 52,44 32,56 12,44 12,20" fill="none" stroke="#b91c1c" stroke-width="4"/>
-            <path d="M20 26 H44 M20 38 H38 M28 20 V44" stroke="#374151" stroke-width="3.5" stroke-linecap="round"/>
-          </svg>`,
+        iconSvg: '<svg class="minimal-icon" style="width:28px;height:28px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
         links: [
-          { label: 'صفحة إنستغرام (@muhlers_mach)', url: 'https://www.instagram.com/muhlers_mach/', icon: 'fab fa-instagram' },
-          { label: 'الموقع الإلكتروني (muhlersmach.com)', url: 'https://muhlersmach.com', icon: 'fas fa-globe' }
+          { label: 'صفحة إنستغرام (@muhlers_mach)', url: 'https://www.instagram.com/muhlers_mach/', icon: instaSvg },
+          { label: 'الموقع الإلكتروني (muhlersmach.com)', url: 'https://muhlersmach.com', icon: globeSvg }
         ],
         features: [
           'تصميم الموقع الإلكتروني الخاص بالعلامة التجارية',
@@ -1126,8 +1422,8 @@
       modalTitle.textContent = item.title;
       modalDesc.textContent = item.desc;
 
-      if (isClient && item.logoSvg) {
-        modalClientLogoBox.innerHTML = item.logoSvg;
+      if (isClient && item.iconSvg) {
+        modalClientLogoBox.innerHTML = item.iconSvg;
         modalClientLogoBox.classList.add('visible');
       } else {
         modalClientLogoBox.innerHTML = '';
@@ -1137,7 +1433,7 @@
       if (isClient && Array.isArray(item.links) && item.links.length > 0) {
         modalLinks.innerHTML = item.links.map(l => `
           <a class="modal-link-btn" href="${l.url}" target="_blank" rel="noopener">
-            <i class="${l.icon}"></i><span>${l.label}</span>
+            ${l.icon}<span>${l.label}</span>
           </a>
         `).join('');
       } else {
@@ -1145,7 +1441,7 @@
       }
 
       modalGalleryTitle.textContent = isClient ? 'صور من العمل المنفذ للعميل' : 'نماذج من أعمالنا';
-      modalFeatures.innerHTML = item.features.map(f => `<li><i class="fas fa-check-circle" style="color:#9f6907;margin-left:6px;"></i>${f}</li>`).join('');
+      modalFeatures.innerHTML = item.features.map(f => `<li>${checkSvg}<span>${f}</span></li>`).join('');
       modalPortfolio.innerHTML = item.works.map(w => `
         <div class="portfolio-sample-card">
           <img src="${w.img}" onerror="this.src='${w.fallback || w.img}'" alt="${w.caption}">
