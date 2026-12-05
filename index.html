@@ -128,7 +128,7 @@
     header {
       background: linear-gradient(180deg, rgba(20, 20, 24, 0.96), rgba(32, 30, 26, 0.94));
       color: #fff;
-      padding: 20px 16px 28px;
+      padding: 20px 16px 26px;
       text-align: center;
       border-bottom: 2px solid rgba(229, 179, 56, 0.35);
       border-radius: 0 0 28px 28px;
@@ -137,36 +137,30 @@
       z-index: 10;
     }
 
-    /* لوغو مستطيل متوازن الحجم بدون تضخم */
     .logo-banner-wrap {
       width: 100%;
-      max-width: 680px;
-      margin: 0 auto 14px;
-      padding: 10px 18px;
-      border-radius: 16px;
-      border: 1px solid rgba(229, 179, 56, 0.45);
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      max-width: 780px;
+      margin: 0 auto 10px;
+      padding: 4px 12px;
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .logo-banner-wrap img {
-      width: auto;
-      max-width: 100%;
-      height: 110px;
-      object-fit: contain;
+    .logo-banner-svg {
+      width: 100%;
+      max-width: 680px;
+      height: 76px;
       display: block;
-      border-radius: 8px;
     }
 
     header h1.company-name {
       font-family: 'Cairo', sans-serif;
-      font-size: clamp(1.6rem, 3.6vw, 2.55rem);
+      font-size: clamp(1.55rem, 3.5vw, 2.45rem);
       letter-spacing: 2.5px;
       font-weight: 800;
-      margin: 8px 0 4px;
+      margin: 4px 0;
       color: var(--gold-light);
       text-shadow: 0 2px 16px rgba(229, 179, 56, 0.35);
     }
@@ -174,7 +168,7 @@
     header h2.tagline {
       margin: 4px 0 8px;
       font-weight: 700;
-      font-size: clamp(1.08rem, 2.2vw, 1.4rem);
+      font-size: clamp(1.05rem, 2.2vw, 1.38rem);
       color: #fff;
     }
 
@@ -329,15 +323,22 @@
       gap: 14px;
     }
 
-    .client-logo-thumb {
-      width: 58px;
-      height: 58px;
-      border-radius: 12px;
-      object-fit: contain;
+    .client-logo-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
       background: transparent;
       border: 1px solid rgba(229, 179, 56, 0.45);
-      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .client-logo-badge svg {
+      width: 52px;
+      height: 52px;
     }
 
     .client-meta {
@@ -430,15 +431,23 @@
       margin-bottom: 12px;
     }
 
-    .modal-client-logo {
+    .modal-client-logo-box {
       width: 72px;
       height: 72px;
-      border-radius: 14px;
-      object-fit: contain;
-      background: transparent;
+      border-radius: 16px;
       border: 1px solid rgba(229, 179, 56, 0.55);
-      padding: 6px;
+      background: transparent;
       display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-client-logo-box.visible { display: flex; }
+
+    .modal-client-logo-box svg {
+      width: 62px;
+      height: 62px;
     }
 
     .modal-title {
@@ -503,7 +512,7 @@
 
     .portfolio-sample-card img {
       width: 100%;
-      height: 170px;
+      height: 175px;
       object-fit: cover;
       display: block;
     }
@@ -636,7 +645,7 @@
     .whatsapp-float:hover { transform: scale(1.1); }
 
     @media (max-width: 768px) {
-      .logo-banner-wrap img { height: 84px; }
+      .logo-banner-svg { height: 56px; }
       .section-card { padding: 24px 16px; }
       .client-row-btn,
       .service-row-btn { flex-direction: column; align-items: flex-start; }
@@ -671,7 +680,14 @@
   <header>
     <div class="logo-banner-wrap" data-aos="fade-down">
       <a href="index.html" aria-label="العودة إلى الصفحة الرئيسية">
-        <img src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار S&F Smart Advertising">
+        <svg class="logo-banner-svg" viewBox="0 0 680 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S&F Smart Advertising Logo">
+          <rect x="2" y="2" width="676" height="76" rx="14" fill="none" stroke="#e5b338" stroke-opacity="0.45" stroke-width="1.5"/>
+          <path d="M52 20 C34 20, 26 28, 26 36 C26 44, 48 44, 48 52 C48 59, 38 62, 24 60" fill="none" stroke="#f6dc8b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M72 22 L106 22 M84 22 L84 60 M84 40 L102 40" fill="none" stroke="#e5b338" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="128" y1="16" x2="128" y2="64" stroke="#e5b338" stroke-opacity="0.4" stroke-width="1.5"/>
+          <text x="150" y="45" fill="#f6dc8b" font-family="Cairo, sans-serif" font-size="25" font-weight="800" letter-spacing="3">S&amp;F SMART ADVERTISING</text>
+          <text x="152" y="65" fill="#d9c696" font-family="Tajawal, sans-serif" font-size="13" font-weight="700">وكالتك الذكية للتميز الرقمي</text>
+        </svg>
       </a>
     </div>
 
@@ -684,12 +700,12 @@
     <section class="section-card" data-aos="fade-up">
       <div class="swiper">
         <div class="swiper-wrapper">
-          <div class="swiper-slide"><img src="https://i.imgur.com/DAkdEbF.jpeg" alt="عرض إعلاني 1"></div>
-          <div class="swiper-slide"><img src="https://i.imgur.com/6w2gyv5.jpeg" alt="عرض إعلاني 2"></div>
-          <div class="swiper-slide"><img src="https://i.imgur.com/jTApt2A.jpeg" alt="عرض إعلاني 3"></div>
-          <div class="swiper-slide"><img src="https://i.imgur.com/Dt4s9TS.jpeg" alt="عرض إعلاني 4"></div>
-          <div class="swiper-slide"><img src="https://i.imgur.com/8z2RgVo.jpeg" alt="عرض إعلاني 5"></div>
-          <div class="swiper-slide"><img src="https://i.imgur.com/8vDUooz.jpeg" alt="عرض إعلاني 6"></div>
+          <div class="swiper-slide"><img src="139265.jpg" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="تصميم داخلي Studio Originals"></div>
+          <div class="swiper-slide"><img src="208369.jpg" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="حملة Power Icon"></div>
+          <div class="swiper-slide"><img src="209333.jpg" onerror="this.src='https://i.imgur.com/jTApt2A.jpeg'" alt="ماكينات MUHLERS MACH"></div>
+          <div class="swiper-slide"><img src="139270.jpg" onerror="this.src='https://i.imgur.com/Dt4s9TS.jpeg'" alt="ديكور داخلي Studio Originals"></div>
+          <div class="swiper-slide"><img src="208468.jpg" onerror="this.src='https://i.imgur.com/8z2RgVo.jpeg'" alt="توريد مولدات Power Icon"></div>
+          <div class="swiper-slide"><img src="139271.jpg" onerror="this.src='https://i.imgur.com/8vDUooz.jpeg'" alt="مساحات عصرية Studio Originals"></div>
         </div>
         <div class="swiper-button-next"></div>
         <div class="swiper-button-prev"></div>
@@ -701,7 +717,6 @@
       </div>
     </section>
 
-    <!-- أولاً: لائحة العملاء التفاعلية بالطول -->
     <section id="clients-section" class="section-card" data-aos="fade-up">
       <div class="section-header">
         <h2>لائحة عملائنا</h2>
@@ -711,10 +726,16 @@
       <div class="clients-vertical-list">
         <button type="button" class="client-row-btn" data-client="studio_originals">
           <span class="client-row-right">
-            <img class="client-logo-thumb" src="assets/clients/studio-originals-logo.png" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="شعار Studio Originals">
+            <span class="client-logo-badge">
+              <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 28 L32 10 L56 28" fill="none" stroke="#195c63" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="32" cy="36" r="12" fill="none" stroke="#c89242" stroke-width="3"/>
+                <path d="M35 30 C29 30, 27 34, 32 36 C37 38, 35 42, 29 42" fill="none" stroke="#c89242" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </span>
             <span class="client-meta">
               <span>Studio Originals</span>
-              <span class="client-handle">@m_studio_originals</span>
+              <span class="client-handle">@m_studio_originals • تركيز على إنستغرام</span>
             </span>
           </span>
           <span class="item-open-tag">تفاصيل العمل والصفحة <i class="fas fa-arrow-left"></i></span>
@@ -722,10 +743,15 @@
 
         <button type="button" class="client-row-btn" data-client="power_icon">
           <span class="client-row-right">
-            <img class="client-logo-thumb" src="assets/clients/power-icon-logo.png" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="شعار Power Icon">
+            <span class="client-logo-badge">
+              <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="34,8 16,36 30,36 26,56 48,26 33,26" fill="#f29f05"/>
+                <circle cx="44" cy="44" r="7" fill="none" stroke="#1b6ca8" stroke-width="2.5"/>
+              </svg>
+            </span>
             <span class="client-meta">
               <span>Power Icon</span>
-              <span class="client-handle">@powericon.ps</span>
+              <span class="client-handle">@powericon.ps • إدارة فيسبوك وإنستغرام</span>
             </span>
           </span>
           <span class="item-open-tag">تفاصيل العمل والصفحة <i class="fas fa-arrow-left"></i></span>
@@ -733,10 +759,15 @@
 
         <button type="button" class="client-row-btn" data-client="muhlers_mach">
           <span class="client-row-right">
-            <img class="client-logo-thumb" src="assets/clients/muhlers-mach-logo.png" onerror="this.src='https://i.imgur.com/jTApt2A.jpeg'" alt="شعار MUHLERS MACH">
+            <span class="client-logo-badge">
+              <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="32,8 52,20 52,44 32,56 12,44 12,20" fill="none" stroke="#b91c1c" stroke-width="4"/>
+                <path d="M20 26 H44 M20 38 H38 M28 20 V44" stroke="#374151" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </span>
             <span class="client-meta">
               <span>MUHLERS MACH</span>
-              <span class="client-handle">@muhlers_mach</span>
+              <span class="client-handle">@muhlers_mach • فيسبوك وإنستغرام + تصميم الموقع</span>
             </span>
           </span>
           <span class="item-open-tag">تفاصيل العمل والصفحة <i class="fas fa-arrow-left"></i></span>
@@ -744,7 +775,6 @@
       </div>
     </section>
 
-    <!-- ثانياً: الخدمات التفاعلية بالطول -->
     <section id="services-section" class="section-card" data-aos="fade-up">
       <div class="section-header">
         <h2>خدماتنا</h2>
@@ -826,7 +856,7 @@
 
       <div class="articles-grid">
         <article class="article-card">
-          <img src="https://i.imgur.com/DAkdEbF.jpeg" alt="مقال الهوية البصرية">
+          <img src="139265.jpg" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="مقال الهوية البصرية">
           <div class="article-body">
             <span class="article-tag">الهوية البصرية</span>
             <h3>كيف تبني هوية بصرية لا تُنسى لعلامتك التجارية؟</h3>
@@ -835,7 +865,7 @@
         </article>
 
         <article class="article-card">
-          <img src="https://i.imgur.com/6w2gyv5.jpeg" alt="مقال الحملات الإعلانية">
+          <img src="208370.jpg" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="مقال الحملات الإعلانية">
           <div class="article-body">
             <span class="article-tag">التسويق الرقمي</span>
             <h3>أسرار نجاح الحملات الإعلانية وتحويل المشاهدات إلى عملاء</h3>
@@ -844,7 +874,7 @@
         </article>
 
         <article class="article-card">
-          <img src="https://i.imgur.com/jTApt2A.jpeg" alt="مقال صناعة المحتوى">
+          <img src="209333.jpg" onerror="this.src='https://i.imgur.com/jTApt2A.jpeg'" alt="مقال صناعة المحتوى">
           <div class="article-body">
             <span class="article-tag">صناعة المحتوى</span>
             <h3>لماذا يتفوق الفيديو القصير والمحتوى التفاعلي في جذب الجمهور؟</h3>
@@ -862,7 +892,7 @@
       </button>
 
       <div class="modal-header-row">
-        <img id="modalClientLogo" class="modal-client-logo" src="" alt="">
+        <div id="modalClientLogoBox" class="modal-client-logo-box"></div>
         <div>
           <h3 class="modal-title" id="modalTitle"></h3>
           <p class="modal-desc" id="modalDesc"></p>
@@ -938,61 +968,71 @@
     overlay.addEventListener('click', () => setNavState(false));
     document.querySelectorAll('.side-nav a').forEach(a => a.addEventListener('click', () => setNavState(false)));
 
-    // صور مخصصة لكل عميل بدون تكرار نفس الصور بين العملاء
     const clientsData = {
       studio_originals: {
         title: 'Studio Originals',
-        desc: 'مصمم معماري وتصميم داخلي متكامل — مشاريع سكنية وتجارية، رندرات 3D واقعية وتنفيذ في إسطنبول.',
-        logo: 'assets/clients/studio-originals-logo.png',
-        fallbackLogo: 'https://i.imgur.com/DAkdEbF.jpeg',
+        desc: 'مصمم معماري وتصميم داخلي متكامل في إسطنبول — نركز في عملنا معه بشكل أساسي على إنستغرام لإبراز المشاريع والرندرات والتصاميم الداخلية.',
+        logoSvg: `
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 28 L32 10 L56 28" fill="none" stroke="#195c63" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="36" r="12" fill="none" stroke="#c89242" stroke-width="3"/>
+            <path d="M35 30 C29 30, 27 34, 32 36 C37 38, 35 42, 29 42" fill="none" stroke="#c89242" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`,
         links: [
           { label: 'صفحة إنستغرام (@m_studio_originals)', url: 'https://www.instagram.com/m_studio_originals/', icon: 'fab fa-instagram' }
         ],
         features: [
-          'إبراز المشاريع المعمارية والتصميم الداخلي',
-          'عرض أعمال الرندرات ثلاثية الأبعاد (3D) وقبل/بعد',
-          'تنظيم المحتوى البصري للهوية الرقمية'
+          'تركيز أساسي على إنستغرام لإبراز الهوية المعمارية',
+          'عرض المشاريع السكنية والتجارية وتصاميم 3D',
+          'تنسيق المحتوى البصري وإبراز تفاصيل الديكور'
         ],
         works: [
-          { img: 'assets/clients/studio-work-1.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تصميم داخلي حديث وغرف معيشة' },
-          { img: 'assets/clients/studio-work-2.jpg', fallback: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'مشاريع سكنية وتنفيذ معماري' }
+          { img: '139265.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تصاميم داخلية عصرية وفاخرة' },
+          { img: '139270.jpg', fallback: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'ديكورات داخلية وتجارية راقية' },
+          { img: '139271.jpg', fallback: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'تنسيق مساحات بأسلوب أنيق' }
         ]
       },
       power_icon: {
         title: 'Power Icon',
-        desc: 'شركة توريدات بدائل طاقة، مولدات كهربائية، بطاريات، أجهزة UPS، أنظمة طاقة شمسية، صيانة وتمديدات كهربائية.',
-        logo: 'assets/clients/power-icon-logo.png',
-        fallbackLogo: 'https://i.imgur.com/6w2gyv5.jpeg',
+        desc: 'شركة توريدات بدائل طاقة ومولدات وأنظمة طاقة شمسية — مستلمون إدارة الصفحة مع تركيز أكبر على فيسبوك مقارنة بإنستغرام والعمل على المنصتين معاً.',
+        logoSvg: `
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="34,8 16,36 30,36 26,56 48,26 33,26" fill="#f29f05"/>
+            <circle cx="44" cy="44" r="7" fill="none" stroke="#1b6ca8" stroke-width="2.5"/>
+          </svg>`,
         links: [
           { label: 'صفحة إنستغرام (@powericon.ps)', url: 'https://www.instagram.com/powericon.ps/', icon: 'fab fa-instagram' }
         ],
         features: [
-          'تصميم محتوى توعوي وإعلاني لحلول الطاقة والبدائل',
-          'إبراز خدمات الصيانة والتمديدات الكهربائية',
-          'تعزيز الظهور الرقمي للعلامة التجارية'
+          'استلام إدارة الصفحة والعمل على فيسبوك وإنستغرام معاً',
+          'تركيز أكبر على فيسبوك للوصول والتفاعل مع الجمهور',
+          'تصميم محتوى التوريد والتركيب وخدمات ما بعد البيع'
         ],
         works: [
-          { img: 'assets/clients/power-work-1.jpg', fallback: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'حملات بدائل الطاقة والبطاريات' },
-          { img: 'assets/clients/power-work-2.jpg', fallback: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'إعلانات أنظمة الطاقة والصيانة' }
+          { img: '208369.jpg', fallback: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'من باب المنشأة لأول تشغيل' },
+          { img: '208468.jpg', fallback: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'مواصفات المولدات وخدمات ما بعد البيع' },
+          { img: '208370.jpg', fallback: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'حلول الطاقة وقت انقطاع الكهرباء' }
         ]
       },
       muhlers_mach: {
         title: 'MUHLERS MACH',
-        desc: 'متخصصون في صناعة الماكينات الغذائية وماكينات التعبئة والتصميم حسب الطلب.',
-        logo: 'assets/clients/muhlers-mach-logo.png',
-        fallbackLogo: 'https://i.imgur.com/jTApt2A.jpeg',
+        desc: 'متخصصون في صناعة الماكينات الغذائية وماكينات التعبئة والتصميم حسب الطلب — عملنا يركز بشكل أكبر على فيسبوك مع حضور على إنستغرام وفيسبوك، بالإضافة إلى تصميم الموقع الإلكتروني الخاص بهم.',
+        logoSvg: `
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,8 52,20 52,44 32,56 12,44 12,20" fill="none" stroke="#b91c1c" stroke-width="4"/>
+            <path d="M20 26 H44 M20 38 H38 M28 20 V44" stroke="#374151" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>`,
         links: [
           { label: 'صفحة إنستغرام (@muhlers_mach)', url: 'https://www.instagram.com/muhlers_mach/', icon: 'fab fa-instagram' },
           { label: 'الموقع الإلكتروني (muhlersmach.com)', url: 'https://muhlersmach.com', icon: 'fas fa-globe' }
         ],
         features: [
-          'عرض الماكينات الغذائية وماكينات التعبئة بأسلوب واضح',
-          'إبراز ميزة التصميم حسب الطلب وجودة الإنتاج',
-          'تقديم المحتوى الصناعي والترويجي'
+          'تصميم الموقع الإلكتروني الخاص بالعلامة التجارية',
+          'إدارة ونشر المحتوى على إنستغرام وفيسبوك بتركيز أكبر على فيسبوك',
+          'إبراز ماكينات التعبئة والتغليف والصناعات الغذائية'
         ],
         works: [
-          { img: 'assets/clients/muhlers-work-1.jpg', fallback: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'ماكينات غذائية وتعبئة وتغليف' },
-          { img: 'assets/clients/muhlers-work-2.jpg', fallback: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'تصاميم تعريفية للمعدات الصناعية' }
+          { img: '209333.jpg', fallback: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'ماكينات التعبئة والتغليف والصناعات الغذائية' }
         ]
       }
     };
@@ -1003,8 +1043,8 @@
         desc: 'نصمم هويات بصرية متكاملة وتصاميم إعلانية تعكس شخصية علامتك التجارية وتلفت انتباه جمهورك.',
         features: ['تصميم الشعارات والهوية الكاملة', 'تصاميم السوشل ميديا والبنرات', 'مطبوعات ومنشورات تسويقية', 'دليل استخدام الهوية البصرية'],
         works: [
-          { img: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تصميم هوية إعلانية حديثة' },
-          { img: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'حملة بصرية متكاملة' }
+          { img: '139264.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تصميم شعار وهوية بصرية' },
+          { img: '139269.jpg', fallback: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'تصميم حملة بصرية متكاملة' }
         ]
       },
       web: {
@@ -1012,8 +1052,8 @@
         desc: 'نبني مواقع إلكترونية سريعة ومتجاوبة مع جميع الشاشات تبرز خدماتك وتحول الزوار إلى عملاء.',
         features: ['تصميم واجهات عصرية متجاوبة', 'سرعة تحميل عالية وأداء مستقر', 'صفحات تعريفية وهبوط تسويقية', 'ربط مباشر بوسائل التواصل'],
         works: [
-          { img: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'واجهة موقع تفاعلية' },
-          { img: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'تجربة عرض متكاملة' }
+          { img: '139272.jpg', fallback: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'عرض مشاريع وتفاصيل بصرية' },
+          { img: '208468.jpg', fallback: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'تنظيم المعلومات والعروض' }
         ]
       },
       social: {
@@ -1021,8 +1061,8 @@
         desc: 'ندير حساباتك باحترافية من خلال خطط محتوى شهرية، تصميم منشورات، ومتابعة التفاعل والجمهور.',
         features: ['جدولة ونشر المحتوى بانتظام', 'تصميم منشورات وقصص جذابة', 'الرد والتفاعل مع الجمهور', 'تقارير أداء شهرية'],
         works: [
-          { img: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'إدارة محتوى منصات التواصل' },
-          { img: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'سلسلة منشورات تفاعلية' }
+          { img: '139270.jpg', fallback: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'إدارة وتنسيق محتوى الحسابات' },
+          { img: '208369.jpg', fallback: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'منشورات تعريفية وترويجية' }
         ]
       },
       video: {
@@ -1030,8 +1070,8 @@
         desc: 'ننتج مقاطع فيديو ترويجية وتعريفية ومحتوى قصير يبرز تفاصيل منتجاتك بأسلوب جذاب.',
         features: ['فيديوهات Reels وTikTok قصيرة', 'إعلانات فيديو تعريفية', 'مونتاج وتأثيرات بصرية', 'إخراج يناسب كل منصة'],
         works: [
-          { img: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'إنتاج بصري وإعلاني' },
-          { img: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'مشهد ترويجي متكامل' }
+          { img: '208370.jpg', fallback: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'إنتاج محتوى إعلاني جذاب' },
+          { img: '209333.jpg', fallback: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'إبراز المنتجات والمعدات' }
         ]
       },
       ads: {
@@ -1039,8 +1079,8 @@
         desc: 'نطلق وندير حملات إعلانية مدروسة تستهدف الفئة المناسبة بأعلى كفاءة وأقل تكلفة ممكنة.',
         features: ['تحديد الشرائح والاهتمامات بدقة', 'اختبار وتحسين الإعلانات باستمرار', 'زيادة المبيعات والرسائل المباشرة', 'متابعة النتائج والأرقام'],
         works: [
-          { img: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'حملة وصول ومبيعات' },
-          { img: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تحسين أداء الإعلانات' }
+          { img: '208468.jpg', fallback: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'حملة عروض وتوريد مباشرة' },
+          { img: '139269.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'إعلانات جذب العملاء' }
         ]
       },
       content: {
@@ -1048,8 +1088,8 @@
         desc: 'نكتب نصوصاً تسويقية ومقالات واضحة ومقنعة تخاطب جمهورك وتبني قيمة حقيقية لعلامتك.',
         features: ['مقالات متخصصة ومدونات', 'نصوص إعلانية (Copywriting)', 'وصف خدمات ومنتجات جذاب', 'تحرير وتدقيق لغوي'],
         works: [
-          { img: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'محتوى تحريري وتسويقي' },
-          { img: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'رسائل محتوى موجهة' }
+          { img: '139271.jpg', fallback: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'صياغة رسائل محتوى واضحة' },
+          { img: '208370.jpg', fallback: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'نصوص إعلانية مقنعة' }
         ]
       },
       consulting: {
@@ -1057,8 +1097,8 @@
         desc: 'نقدم خططاً واستشارات عملية لمساعدتك على تنظيم حضورك الرقمي وتطوير استراتيجية النمو.',
         features: ['مراجعة الوضع التسويقي الحالي', 'بناء خطة نمو واضحة', 'جلسات توجيه وتدريب عملي', 'تحديد الأولويات والفرص'],
         works: [
-          { img: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'استراتيجية وخطة عمل' },
-          { img: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'جلسة تخطيط تسويقي' }
+          { img: '139265.jpg', fallback: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'تخطيط وتنظيم الهوية الرقمية' },
+          { img: '208369.jpg', fallback: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'بناء مسار عرض واضح' }
         ]
       },
       seo: {
@@ -1066,15 +1106,15 @@
         desc: 'نحسّن ظهور موقعك وصفحاتك في نتائج البحث لتصل إلى الباحثين عن خدماتك بشكل مستدام.',
         features: ['تحسين الكلمات المفتاحية والعناوين', 'تهيئة بنية الصفحات والسرعة', 'تحسين تجربة القراءة والوصول', 'متابعة تحسن الظهور'],
         works: [
-          { img: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'تهيئة صفحات للبحث' },
-          { img: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'تحسين الظهور الرقمي' }
+          { img: '209333.jpg', fallback: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'تحسين وضوح المحتوى والوصول' },
+          { img: '139272.jpg', fallback: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'تنظيم الصفحات والعناوين' }
         ]
       }
     };
 
     const detailModal = document.getElementById('detailModal');
     const closeModalBtn = document.getElementById('closeModalBtn');
-    const modalClientLogo = document.getElementById('modalClientLogo');
+    const modalClientLogoBox = document.getElementById('modalClientLogoBox');
     const modalTitle = document.getElementById('modalTitle');
     const modalDesc = document.getElementById('modalDesc');
     const modalLinks = document.getElementById('modalLinks');
@@ -1086,13 +1126,12 @@
       modalTitle.textContent = item.title;
       modalDesc.textContent = item.desc;
 
-      if (isClient && item.logo) {
-        modalClientLogo.src = item.logo;
-        modalClientLogo.onerror = () => { modalClientLogo.src = item.fallbackLogo || 'https://i.imgur.com/cUrzJJq.jpeg'; };
-        modalClientLogo.alt = item.title;
-        modalClientLogo.style.display = 'block';
+      if (isClient && item.logoSvg) {
+        modalClientLogoBox.innerHTML = item.logoSvg;
+        modalClientLogoBox.classList.add('visible');
       } else {
-        modalClientLogo.style.display = 'none';
+        modalClientLogoBox.innerHTML = '';
+        modalClientLogoBox.classList.remove('visible');
       }
 
       if (isClient && Array.isArray(item.links) && item.links.length > 0) {
@@ -1105,7 +1144,7 @@
         modalLinks.innerHTML = '';
       }
 
-      modalGalleryTitle.textContent = isClient ? 'لقطات من العمل مع العميل' : 'نماذج من أعمالنا';
+      modalGalleryTitle.textContent = isClient ? 'صور من العمل المنفذ للعميل' : 'نماذج من أعمالنا';
       modalFeatures.innerHTML = item.features.map(f => `<li><i class="fas fa-check-circle" style="color:#9f6907;margin-left:6px;"></i>${f}</li>`).join('');
       modalPortfolio.innerHTML = item.works.map(w => `
         <div class="portfolio-sample-card">
