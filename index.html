@@ -128,7 +128,7 @@
     header {
       background: linear-gradient(180deg, rgba(20, 20, 24, 0.96), rgba(32, 30, 26, 0.94));
       color: #fff;
-      padding: 24px 16px 34px;
+      padding: 20px 16px 28px;
       text-align: center;
       border-bottom: 2px solid rgba(229, 179, 56, 0.35);
       border-radius: 0 0 28px 28px;
@@ -137,44 +137,44 @@
       z-index: 10;
     }
 
+    /* لوغو مستطيل متوازن الحجم بدون تضخم */
     .logo-banner-wrap {
       width: 100%;
-      max-width: 1200px;
-      margin: 0 auto 20px;
-      border-radius: 18px;
-      overflow: hidden;
+      max-width: 680px;
+      margin: 0 auto 14px;
+      padding: 10px 18px;
+      border-radius: 16px;
       border: 1px solid rgba(229, 179, 56, 0.45);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-      background: #17171a;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .logo-banner-wrap img {
-      width: 100%;
+      width: auto;
       max-width: 100%;
-      height: auto;
-      max-height: none;
+      height: 110px;
       object-fit: contain;
-      border-radius: 0;
       display: block;
-      transition: transform 0.4s ease;
+      border-radius: 8px;
     }
-
-    .logo-banner-wrap:hover img { transform: scale(1.01); }
 
     header h1.company-name {
       font-family: 'Cairo', sans-serif;
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      letter-spacing: 3px;
+      font-size: clamp(1.6rem, 3.6vw, 2.55rem);
+      letter-spacing: 2.5px;
       font-weight: 800;
-      margin: 12px 0 6px;
+      margin: 8px 0 4px;
       color: var(--gold-light);
       text-shadow: 0 2px 16px rgba(229, 179, 56, 0.35);
     }
 
     header h2.tagline {
-      margin: 6px 0 10px;
+      margin: 4px 0 8px;
       font-weight: 700;
-      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      font-size: clamp(1.08rem, 2.2vw, 1.4rem);
       color: #fff;
     }
 
@@ -182,12 +182,12 @@
       margin: 4px auto;
       max-width: 650px;
       color: #e6d7b2;
-      font-size: 1.05rem;
+      font-size: 1rem;
     }
 
     .main-wrapper {
       max-width: 1120px;
-      margin: 35px auto;
+      margin: 30px auto;
       padding: 0 18px;
     }
 
@@ -195,12 +195,12 @@
       background: rgba(255, 252, 245, 0.96);
       border: 1px solid rgba(229, 179, 56, 0.35);
       border-radius: 22px;
-      padding: 32px 26px;
-      margin-bottom: 34px;
+      padding: 30px 24px;
+      margin-bottom: 30px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
     }
 
-    .section-header { text-align: center; margin-bottom: 26px; }
+    .section-header { text-align: center; margin-bottom: 24px; }
 
     .section-header h2 {
       display: inline-block;
@@ -236,7 +236,7 @@
 
     .swiper-slide img {
       width: 100%;
-      height: 250px;
+      height: 240px;
       object-fit: cover;
       display: block;
       transition: transform 0.5s ease;
@@ -264,7 +264,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 14px;
-      margin: 26px 0 10px;
+      margin: 24px 0 6px;
     }
 
     .profile-button {
@@ -273,8 +273,8 @@
       gap: 10px;
       background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
       color: #fff;
-      padding: 13px 28px;
-      font-size: 1.05rem;
+      padding: 12px 26px;
+      font-size: 1.02rem;
       font-weight: 700;
       border-radius: 999px;
       text-decoration: none;
@@ -287,7 +287,6 @@
       box-shadow: 0 12px 24px rgba(159, 105, 7, 0.45);
     }
 
-    /* لائحة العملاء التفاعلية بالطول بنفس أسلوب الخدمات */
     .clients-vertical-list,
     .services-vertical-list {
       display: flex;
@@ -305,11 +304,11 @@
       background: #fff9e8;
       border: 1.5px solid rgba(229, 179, 56, 0.5);
       border-radius: 16px;
-      padding: 16px 22px;
+      padding: 15px 20px;
       cursor: pointer;
       text-align: right;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: #4d3611;
       transition: all 0.28s ease;
@@ -331,12 +330,12 @@
     }
 
     .client-logo-thumb {
-      width: 54px;
-      height: 54px;
+      width: 58px;
+      height: 58px;
       border-radius: 12px;
       object-fit: contain;
-      background: #fff;
-      border: 1px solid rgba(229, 179, 56, 0.5);
+      background: transparent;
+      border: 1px solid rgba(229, 179, 56, 0.45);
       padding: 4px;
       flex-shrink: 0;
     }
@@ -379,7 +378,6 @@
       white-space: nowrap;
     }
 
-    /* نافذة التفاصيل (للخدمات والعملاء) */
     .detail-modal {
       position: fixed;
       inset: 0;
@@ -433,11 +431,11 @@
     }
 
     .modal-client-logo {
-      width: 66px;
-      height: 66px;
+      width: 72px;
+      height: 72px;
       border-radius: 14px;
       object-fit: contain;
-      background: #fff;
+      background: transparent;
       border: 1px solid rgba(229, 179, 56, 0.55);
       padding: 6px;
       display: none;
@@ -450,7 +448,7 @@
       color: var(--gold-dark);
     }
 
-    .modal-desc { margin: 0 0 18px; color: var(--text-muted); }
+    .modal-desc { margin: 0; color: var(--text-muted); }
 
     .modal-sub-list {
       list-style: none;
@@ -491,7 +489,7 @@
 
     .modal-portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 16px;
     }
 
@@ -505,7 +503,7 @@
 
     .portfolio-sample-card img {
       width: 100%;
-      height: 150px;
+      height: 170px;
       object-fit: cover;
       display: block;
     }
@@ -638,6 +636,7 @@
     .whatsapp-float:hover { transform: scale(1.1); }
 
     @media (max-width: 768px) {
+      .logo-banner-wrap img { height: 84px; }
       .section-card { padding: 24px 16px; }
       .client-row-btn,
       .service-row-btn { flex-direction: column; align-items: flex-start; }
@@ -706,13 +705,13 @@
     <section id="clients-section" class="section-card" data-aos="fade-up">
       <div class="section-header">
         <h2>لائحة عملائنا</h2>
-        <p>اضغط على أي عميل لعرض تفاصيل العمل الذي نفذناه له ورابط صفحته</p>
+        <p>اضغط على أي عميل لعرض تفاصيل العمل الذي نفذناه له وصوره وصفحته</p>
       </div>
 
       <div class="clients-vertical-list">
         <button type="button" class="client-row-btn" data-client="studio_originals">
           <span class="client-row-right">
-            <img class="client-logo-thumb" src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار Studio Originals">
+            <img class="client-logo-thumb" src="assets/clients/studio-originals-logo.png" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="شعار Studio Originals">
             <span class="client-meta">
               <span>Studio Originals</span>
               <span class="client-handle">@m_studio_originals</span>
@@ -723,7 +722,7 @@
 
         <button type="button" class="client-row-btn" data-client="power_icon">
           <span class="client-row-right">
-            <img class="client-logo-thumb" src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار Power Icon">
+            <img class="client-logo-thumb" src="assets/clients/power-icon-logo.png" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="شعار Power Icon">
             <span class="client-meta">
               <span>Power Icon</span>
               <span class="client-handle">@powericon.ps</span>
@@ -734,7 +733,7 @@
 
         <button type="button" class="client-row-btn" data-client="muhlers_mach">
           <span class="client-row-right">
-            <img class="client-logo-thumb" src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار MUHLERS MACH">
+            <img class="client-logo-thumb" src="assets/clients/muhlers-mach-logo.png" onerror="this.src='https://i.imgur.com/jTApt2A.jpeg'" alt="شعار MUHLERS MACH">
             <span class="client-meta">
               <span>MUHLERS MACH</span>
               <span class="client-handle">@muhlers_mach</span>
@@ -856,7 +855,6 @@
     </section>
   </main>
 
-  <!-- نافذة موحدة لتفاصيل الخدمة أو العميل -->
   <div class="detail-modal" id="detailModal" aria-hidden="true" role="dialog">
     <div class="detail-modal-box">
       <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="إغلاق النافذة">
@@ -867,7 +865,7 @@
         <img id="modalClientLogo" class="modal-client-logo" src="" alt="">
         <div>
           <h3 class="modal-title" id="modalTitle"></h3>
-          <p class="modal-desc" id="modalDesc" style="margin:0;"></p>
+          <p class="modal-desc" id="modalDesc"></p>
         </div>
       </div>
 
@@ -940,12 +938,13 @@
     overlay.addEventListener('click', () => setNavState(false));
     document.querySelectorAll('.side-nav a').forEach(a => a.addEventListener('click', () => setNavState(false)));
 
-    // بيانات العملاء الثلاثة (يمكنك تحديث logo و links و works حسب ملفاتك)
+    // صور مخصصة لكل عميل بدون تكرار نفس الصور بين العملاء
     const clientsData = {
       studio_originals: {
         title: 'Studio Originals',
         desc: 'مصمم معماري وتصميم داخلي متكامل — مشاريع سكنية وتجارية، رندرات 3D واقعية وتنفيذ في إسطنبول.',
-        logo: 'https://i.imgur.com/cUrzJJq.jpeg',
+        logo: 'assets/clients/studio-originals-logo.png',
+        fallbackLogo: 'https://i.imgur.com/DAkdEbF.jpeg',
         links: [
           { label: 'صفحة إنستغرام (@m_studio_originals)', url: 'https://www.instagram.com/m_studio_originals/', icon: 'fab fa-instagram' }
         ],
@@ -955,14 +954,15 @@
           'تنظيم المحتوى البصري للهوية الرقمية'
         ],
         works: [
-          { img: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'إبراز مشاريع التصميم الداخلي' },
-          { img: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'تنظيم المحتوى البصري للصفحة' }
+          { img: 'assets/clients/studio-work-1.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تصميم داخلي حديث وغرف معيشة' },
+          { img: 'assets/clients/studio-work-2.jpg', fallback: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'مشاريع سكنية وتنفيذ معماري' }
         ]
       },
       power_icon: {
         title: 'Power Icon',
         desc: 'شركة توريدات بدائل طاقة، مولدات كهربائية، بطاريات، أجهزة UPS، أنظمة طاقة شمسية، صيانة وتمديدات كهربائية.',
-        logo: 'https://i.imgur.com/cUrzJJq.jpeg',
+        logo: 'assets/clients/power-icon-logo.png',
+        fallbackLogo: 'https://i.imgur.com/6w2gyv5.jpeg',
         links: [
           { label: 'صفحة إنستغرام (@powericon.ps)', url: 'https://www.instagram.com/powericon.ps/', icon: 'fab fa-instagram' }
         ],
@@ -972,14 +972,15 @@
           'تعزيز الظهور الرقمي للعلامة التجارية'
         ],
         works: [
-          { img: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'تصاميم حملات بدائل الطاقة' },
-          { img: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'محتوى توعوي وإعلاني' }
+          { img: 'assets/clients/power-work-1.jpg', fallback: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'حملات بدائل الطاقة والبطاريات' },
+          { img: 'assets/clients/power-work-2.jpg', fallback: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'إعلانات أنظمة الطاقة والصيانة' }
         ]
       },
       muhlers_mach: {
         title: 'MUHLERS MACH',
         desc: 'متخصصون في صناعة الماكينات الغذائية وماكينات التعبئة والتصميم حسب الطلب.',
-        logo: 'https://i.imgur.com/cUrzJJq.jpeg',
+        logo: 'assets/clients/muhlers-mach-logo.png',
+        fallbackLogo: 'https://i.imgur.com/jTApt2A.jpeg',
         links: [
           { label: 'صفحة إنستغرام (@muhlers_mach)', url: 'https://www.instagram.com/muhlers_mach/', icon: 'fab fa-instagram' },
           { label: 'الموقع الإلكتروني (muhlersmach.com)', url: 'https://muhlersmach.com', icon: 'fas fa-globe' }
@@ -990,8 +991,8 @@
           'تقديم المحتوى الصناعي والترويجي'
         ],
         works: [
-          { img: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'عرض الماكينات والمعدات الصناعية' },
-          { img: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'تصاميم ترويجية للمنتجات' }
+          { img: 'assets/clients/muhlers-work-1.jpg', fallback: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'ماكينات غذائية وتعبئة وتغليف' },
+          { img: 'assets/clients/muhlers-work-2.jpg', fallback: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'تصاميم تعريفية للمعدات الصناعية' }
         ]
       }
     };
@@ -1003,7 +1004,7 @@
         features: ['تصميم الشعارات والهوية الكاملة', 'تصاميم السوشل ميديا والبنرات', 'مطبوعات ومنشورات تسويقية', 'دليل استخدام الهوية البصرية'],
         works: [
           { img: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تصميم هوية إعلانية حديثة' },
-          { img: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'حملة بصرية متكاملة' }
+          { img: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'حملة بصرية متكاملة' }
         ]
       },
       web: {
@@ -1012,7 +1013,7 @@
         features: ['تصميم واجهات عصرية متجاوبة', 'سرعة تحميل عالية وأداء مستقر', 'صفحات تعريفية وهبوط تسويقية', 'ربط مباشر بوسائل التواصل'],
         works: [
           { img: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'واجهة موقع تفاعلية' },
-          { img: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'تجربة عرض متكاملة' }
+          { img: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'تجربة عرض متكاملة' }
         ]
       },
       social: {
@@ -1020,7 +1021,7 @@
         desc: 'ندير حساباتك باحترافية من خلال خطط محتوى شهرية، تصميم منشورات، ومتابعة التفاعل والجمهور.',
         features: ['جدولة ونشر المحتوى بانتظام', 'تصميم منشورات وقصص جذابة', 'الرد والتفاعل مع الجمهور', 'تقارير أداء شهرية'],
         works: [
-          { img: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'إدارة محتوى منصات التواصل' },
+          { img: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'إدارة محتوى منصات التواصل' },
           { img: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'سلسلة منشورات تفاعلية' }
         ]
       },
@@ -1029,8 +1030,8 @@
         desc: 'ننتج مقاطع فيديو ترويجية وتعريفية ومحتوى قصير يبرز تفاصيل منتجاتك بأسلوب جذاب.',
         features: ['فيديوهات Reels وTikTok قصيرة', 'إعلانات فيديو تعريفية', 'مونتاج وتأثيرات بصرية', 'إخراج يناسب كل منصة'],
         works: [
-          { img: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'إنتاج بصري وإعلاني' },
-          { img: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'مشهد ترويجي متكامل' }
+          { img: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'إنتاج بصري وإعلاني' },
+          { img: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'مشهد ترويجي متكامل' }
         ]
       },
       ads: {
@@ -1038,8 +1039,8 @@
         desc: 'نطلق وندير حملات إعلانية مدروسة تستهدف الفئة المناسبة بأعلى كفاءة وأقل تكلفة ممكنة.',
         features: ['تحديد الشرائح والاهتمامات بدقة', 'اختبار وتحسين الإعلانات باستمرار', 'زيادة المبيعات والرسائل المباشرة', 'متابعة النتائج والأرقام'],
         works: [
-          { img: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'حملة وصول ومبيعات' },
-          { img: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'تحسين أداء الإعلانات' }
+          { img: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'حملة وصول ومبيعات' },
+          { img: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تحسين أداء الإعلانات' }
         ]
       },
       content: {
@@ -1048,7 +1049,7 @@
         features: ['مقالات متخصصة ومدونات', 'نصوص إعلانية (Copywriting)', 'وصف خدمات ومنتجات جذاب', 'تحرير وتدقيق لغوي'],
         works: [
           { img: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'محتوى تحريري وتسويقي' },
-          { img: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'رسائل محتوى موجهة' }
+          { img: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'رسائل محتوى موجهة' }
         ]
       },
       consulting: {
@@ -1056,8 +1057,8 @@
         desc: 'نقدم خططاً واستشارات عملية لمساعدتك على تنظيم حضورك الرقمي وتطوير استراتيجية النمو.',
         features: ['مراجعة الوضع التسويقي الحالي', 'بناء خطة نمو واضحة', 'جلسات توجيه وتدريب عملي', 'تحديد الأولويات والفرص'],
         works: [
-          { img: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'استراتيجية وخطة عمل' },
-          { img: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'جلسة تخطيط تسويقي' }
+          { img: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'استراتيجية وخطة عمل' },
+          { img: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'جلسة تخطيط تسويقي' }
         ]
       },
       seo: {
@@ -1065,7 +1066,7 @@
         desc: 'نحسّن ظهور موقعك وصفحاتك في نتائج البحث لتصل إلى الباحثين عن خدماتك بشكل مستدام.',
         features: ['تحسين الكلمات المفتاحية والعناوين', 'تهيئة بنية الصفحات والسرعة', 'تحسين تجربة القراءة والوصول', 'متابعة تحسن الظهور'],
         works: [
-          { img: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'تهيئة صفحات للبحث' },
+          { img: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'تهيئة صفحات للبحث' },
           { img: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'تحسين الظهور الرقمي' }
         ]
       }
@@ -1087,6 +1088,7 @@
 
       if (isClient && item.logo) {
         modalClientLogo.src = item.logo;
+        modalClientLogo.onerror = () => { modalClientLogo.src = item.fallbackLogo || 'https://i.imgur.com/cUrzJJq.jpeg'; };
         modalClientLogo.alt = item.title;
         modalClientLogo.style.display = 'block';
       } else {
@@ -1107,7 +1109,7 @@
       modalFeatures.innerHTML = item.features.map(f => `<li><i class="fas fa-check-circle" style="color:#9f6907;margin-left:6px;"></i>${f}</li>`).join('');
       modalPortfolio.innerHTML = item.works.map(w => `
         <div class="portfolio-sample-card">
-          <img src="${w.img}" alt="${w.caption}">
+          <img src="${w.img}" onerror="this.src='${w.fallback || w.img}'" alt="${w.caption}">
           <div class="sample-caption">${w.caption}</div>
         </div>
       `).join('');
