@@ -46,6 +46,16 @@
       z-index: -1;
     }
 
+    /* لمسة لونية متناسقة مع ألوان الموقع (داكن + ذهبي) */
+    .site-color-matched-img {
+      filter: sepia(0.24) contrast(1.06) brightness(0.92);
+      transition: filter 0.25s ease;
+    }
+
+    .site-color-matched-img:hover {
+      filter: sepia(0.16) contrast(1.1) brightness(0.97);
+    }
+
     /* شريط تقدم العرض التقديمي */
     .presentation-progress {
       position: fixed;
@@ -277,6 +287,7 @@
       background-image: url('https://i.imgur.com/DAkdEbF.jpeg');
       background-size: cover;
       background-position: center;
+      filter: sepia(0.22) contrast(1.06) brightness(0.92);
     }
 
     .main-wrapper {
@@ -823,12 +834,12 @@
     <section id="slide-showcase" class="presentation-slide" data-slide-section>
       <div class="swiper">
         <div class="swiper-wrapper">
-          <div class="swiper-slide"><img src="139265.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="تصميم داخلي Studio Originals"></div>
-          <div class="swiper-slide"><img src="208369.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="حملة Power Icon"></div>
-          <div class="swiper-slide"><img src="209333.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/jTApt2A.jpeg'" alt="ماكينات MUHLERS MACH"></div>
-          <div class="swiper-slide"><img src="139270.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/Dt4s9TS.jpeg'" alt="ديكور داخلي Studio Originals"></div>
-          <div class="swiper-slide"><img src="208468.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/8z2RgVo.jpeg'" alt="توريد مولدات Power Icon"></div>
-          <div class="swiper-slide"><img src="139271.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/8vDUooz.jpeg'" alt="مساحات عصرية Studio Originals"></div>
+          <div class="swiper-slide"><img class="site-color-matched-img" src="https://i.imgur.com/DAkdEbF.jpeg" loading="lazy" onerror="this.src='139265.jpg'" alt="فريق العمل والاستوديو"></div>
+          <div class="swiper-slide"><img class="site-color-matched-img" src="208369.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="حملة Power Icon"></div>
+          <div class="swiper-slide"><img class="site-color-matched-img" src="209333.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="ماكينات MUHLERS MACH"></div>
+          <div class="swiper-slide"><img class="site-color-matched-img" src="139270.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="ديكور داخلي Studio Originals"></div>
+          <div class="swiper-slide"><img class="site-color-matched-img" src="208468.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="توريد مولدات Power Icon"></div>
+          <div class="swiper-slide"><img class="site-color-matched-img" src="139271.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="مساحات عصرية Studio Originals"></div>
         </div>
         <div class="swiper-button-next"></div>
         <div class="swiper-button-prev"></div>
@@ -955,7 +966,7 @@
       </div>
     </section>
 
-    <!-- قسم المقالات مع محتوى الملفات الأربع -->
+    <!-- قسم المقالات بالصورة الوسطى المعتمدة واللون المتناسق -->
     <section id="articles-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
         <h2>مقالات وأفكار رقمية</h2>
@@ -964,7 +975,7 @@
 
       <div class="articles-grid">
         <button type="button" class="article-card-btn" data-article="seo_article">
-          <img src="209333.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/jTApt2A.jpeg'" alt="ما هو الـ SEO؟">
+          <img class="site-color-matched-img" src="https://i.imgur.com/DAkdEbF.jpeg" loading="lazy" onerror="this.src='209333.jpg'" alt="ما هو الـ SEO؟">
           <div class="article-body">
             <span class="article-tag">SEO</span>
             <h3>ما هو الـ SEO؟</h3>
@@ -974,7 +985,7 @@
         </button>
 
         <button type="button" class="article-card-btn" data-article="strategy_article">
-          <img src="139265.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="ما هي استراتيجية التسويق الرقمي؟">
+          <img class="site-color-matched-img" src="https://i.imgur.com/DAkdEbF.jpeg" loading="lazy" onerror="this.src='139265.jpg'" alt="ما هي استراتيجية التسويق الرقمي؟">
           <div class="article-body">
             <span class="article-tag">استراتيجية التسويق الرقمي</span>
             <h3>ما هي استراتيجية التسويق الرقمي؟</h3>
@@ -984,7 +995,7 @@
         </button>
 
         <button type="button" class="article-card-btn" data-article="social_article">
-          <img src="208369.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="ما هي إدارة حسابات التواصل الاجتماعي؟">
+          <img class="site-color-matched-img" src="https://i.imgur.com/DAkdEbF.jpeg" loading="lazy" onerror="this.src='208369.jpg'" alt="ما هي إدارة حسابات التواصل الاجتماعي؟">
           <div class="article-body">
             <span class="article-tag">إدارة الحسابات</span>
             <h3>ما هي إدارة حسابات التواصل الاجتماعي؟</h3>
@@ -994,7 +1005,7 @@
         </button>
 
         <button type="button" class="article-card-btn" data-article="brand_pm_article">
-          <img src="139270.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/Dt4s9TS.jpeg'" alt="إدارة العلامة التجارية وإدارة المشاريع">
+          <img class="site-color-matched-img" src="https://i.imgur.com/DAkdEbF.jpeg" loading="lazy" onerror="this.src='139270.jpg'" alt="إدارة العلامة التجارية وإدارة المشاريع">
           <div class="article-body">
             <span class="article-tag">العلامة التجارية والمشاريع</span>
             <h3>إدارة العلامة التجارية وإدارة المشاريع</h3>
@@ -1027,7 +1038,7 @@
     </div>
   </div>
 
-  <!-- فوتر بأيقونات دائرية هادئة وبسيطة للسوشل ميديا والواتساب -->
+  <!-- فوتر بسيط وهادئ للأيقونات الدائرية (سوشل ميديا + واتساب) -->
   <footer class="site-footer">
     <div class="calm-social-row">
       <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener" class="calm-circle-icon fb" aria-label="فيسبوك">FB</a>
@@ -1179,8 +1190,8 @@
         ],
         works: [
           { img: '139265.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تصاميم داخلية عصرية وفاخرة' },
-          { img: '139270.jpg', fallback: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'ديكورات داخلية وتجارية راقية' },
-          { img: '139271.jpg', fallback: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'تنسيق مساحات بأسلوب أنيق' }
+          { img: '139270.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'ديكورات داخلية وتجارية راقية' },
+          { img: '139271.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تنسيق مساحات بأسلوب أنيق' }
         ]
       },
       power_icon: {
@@ -1197,9 +1208,9 @@
           'تصميم محتوى التوريد والتركيب وخدمات ما بعد البيع'
         ],
         works: [
-          { img: '208369.jpg', fallback: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'من باب المنشأة لأول تشغيل' },
-          { img: '208468.jpg', fallback: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'مواصفات المولدات وخدمات ما بعد البيع' },
-          { img: '208370.jpg', fallback: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'حلول الطاقة وقت انقطاع الكهرباء' }
+          { img: '208369.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'من باب المنشأة لأول تشغيل' },
+          { img: '208468.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'مواصفات المولدات وخدمات ما بعد البيع' },
+          { img: '208370.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'حلول الطاقة وقت انقطاع الكهرباء' }
         ]
       },
       muhlers_mach: {
@@ -1217,7 +1228,7 @@
           'إبراز ماكينات التعبئة والتغليف والصناعات الغذائية'
         ],
         works: [
-          { img: '209333.jpg', fallback: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'ماكينات التعبئة والتغليف والصناعات الغذائية' }
+          { img: '209333.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'ماكينات التعبئة والتغليف والصناعات الغذائية' }
         ]
       }
     };
@@ -1228,8 +1239,8 @@
         desc: 'نصمم هويات بصرية متكاملة وتصاميم إعلانية تعكس شخصية علامتك التجارية وتلفت انتباه جمهورك.',
         features: ['تصميم الشعارات والهوية الكاملة', 'تصاميم السوشل ميديا والبنرات', 'مطبوعات ومنشورات تسويقية', 'دليل استخدام الهوية البصرية'],
         works: [
-          { img: '139264.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تصميم شعار وهوية بصرية' },
-          { img: '139269.jpg', fallback: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'تصميم حملة بصرية متكاملة' }
+          { img: 'https://i.imgur.com/DAkdEbF.jpeg', fallback: '139264.jpg', caption: 'تصميم شعار وهوية بصرية' },
+          { img: '139269.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تصميم حملة بصرية متكاملة' }
         ]
       },
       web: {
@@ -1237,8 +1248,8 @@
         desc: 'نبني مواقع إلكترونية سريعة ومتجاوبة مع جميع الشاشات تبرز خدماتك وتحول الزوار إلى عملاء.',
         features: ['تصميم واجهات عصرية متجاوبة', 'سرعة تحميل عالية وأداء مستقر', 'صفحات تعريفية وهبوط تسويقية', 'ربط مباشر بوسائل التواصل'],
         works: [
-          { img: '139272.jpg', fallback: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'عرض مشاريع وتفاصيل بصرية' },
-          { img: '208468.jpg', fallback: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'تنظيم المعلومات والعروض' }
+          { img: '139272.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'عرض مشاريع وتفاصيل بصرية' },
+          { img: '208468.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تنظيم المعلومات والعروض' }
         ]
       },
       social: {
@@ -1246,8 +1257,8 @@
         desc: 'ندير حساباتك باحترافية من خلال خطط محتوى شهرية، تصميم منشورات، ومتابعة التفاعل والجمهور.',
         features: ['جدولة ونشر المحتوى بانتظام', 'تصميم منشورات وقصص جذابة', 'الرد والتفاعل مع الجمهور', 'تقارير أداء شهرية'],
         works: [
-          { img: '139270.jpg', fallback: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'إدارة وتنسيق محتوى الحسابات' },
-          { img: '208369.jpg', fallback: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'منشورات تعريفية وترويجية' }
+          { img: '139270.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'إدارة وتنسيق محتوى الحسابات' },
+          { img: '208369.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'منشورات تعريفية وترويجية' }
         ]
       },
       video: {
@@ -1255,8 +1266,8 @@
         desc: 'ننتج مقاطع فيديو ترويجية وتعريفية ومحتوى قصير يبرز تفاصيل منتجاتك بأسلوب جذاب.',
         features: ['فيديوهات Reels وTikTok قصيرة', 'إعلانات فيديو تعريفية', 'مونتاج وتأثيرات بصرية', 'إخراج يناسب كل منصة'],
         works: [
-          { img: '208370.jpg', fallback: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'إنتاج محتوى إعلاني جذاب' },
-          { img: '209333.jpg', fallback: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'إبراز المنتجات والمعدات' }
+          { img: 'https://i.imgur.com/DAkdEbF.jpeg', fallback: '208370.jpg', caption: 'إنتاج محتوى إعلاني جذاب' },
+          { img: '209333.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'إبراز المنتجات والمعدات' }
         ]
       },
       ads: {
@@ -1264,7 +1275,7 @@
         desc: 'نطلق وندير حملات إعلانية مدروسة تستهدف الفئة المناسبة بأعلى كفاءة وأقل تكلفة ممكنة.',
         features: ['تحديد الشرائح والاهتمامات بدقة', 'اختبار وتحسين الإعلانات باستمرار', 'زيادة المبيعات والرسائل المباشرة', 'متابعة النتائج والأرقام'],
         works: [
-          { img: '208468.jpg', fallback: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'حملة عروض وتوريد مباشرة' },
+          { img: '208468.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'حملة عروض وتوريد مباشرة' },
           { img: '139269.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'إعلانات جذب العملاء' }
         ]
       },
@@ -1273,8 +1284,8 @@
         desc: 'نكتب نصوصاً تسويقية ومقالات واضحة ومقنعة تخاطب جمهورك وتبني قيمة حقيقية لعلامتك.',
         features: ['مقالات متخصصة ومدونات', 'نصوص إعلانية (Copywriting)', 'وصف خدمات ومنتجات جذاب', 'تحرير وتدقيق لغوي'],
         works: [
-          { img: '139271.jpg', fallback: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'صياغة رسائل محتوى واضحة' },
-          { img: '208370.jpg', fallback: 'https://i.imgur.com/jTApt2A.jpeg', caption: 'نصوص إعلانية مقنعة' }
+          { img: '139271.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'صياغة رسائل محتوى واضحة' },
+          { img: 'https://i.imgur.com/DAkdEbF.jpeg', fallback: '208370.jpg', caption: 'نصوص إعلانية مقنعة' }
         ]
       },
       consulting: {
@@ -1282,8 +1293,8 @@
         desc: 'نقدم خططاً واستشارات عملية لمساعدتك على تنظيم حضورك الرقمي وتطوير استراتيجية النمو.',
         features: ['مراجعة الوضع التسويقي الحالي', 'بناء خطة نمو واضحة', 'جلسات توجيه وتدريب عملي', 'تحديد الأولويات والفرص'],
         works: [
-          { img: '139265.jpg', fallback: 'https://i.imgur.com/Dt4s9TS.jpeg', caption: 'تخطيط وتنظيم الهوية الرقمية' },
-          { img: '208369.jpg', fallback: 'https://i.imgur.com/8vDUooz.jpeg', caption: 'بناء مسار عرض واضح' }
+          { img: '139265.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تخطيط وتنظيم الهوية الرقمية' },
+          { img: '208369.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'بناء مسار عرض واضح' }
         ]
       },
       seo: {
@@ -1291,8 +1302,8 @@
         desc: 'نحسّن ظهور موقعك وصفحاتك في نتائج البحث لتصل إلى الباحثين عن خدماتك بشكل مستدام.',
         features: ['تحسين الكلمات المفتاحية والعناوين', 'تهيئة بنية الصفحات والسرعة', 'تحسين تجربة القراءة والوصول', 'متابعة تحسن الظهور'],
         works: [
-          { img: '209333.jpg', fallback: 'https://i.imgur.com/8z2RgVo.jpeg', caption: 'تحسين وضوح المحتوى والوصول' },
-          { img: '139272.jpg', fallback: 'https://i.imgur.com/6w2gyv5.jpeg', caption: 'تنظيم الصفحات والعناوين' }
+          { img: '209333.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تحسين وضوح المحتوى والوصول' },
+          { img: '139272.jpg', fallback: 'https://i.imgur.com/DAkdEbF.jpeg', caption: 'تنظيم الصفحات والعناوين' }
         ]
       }
     };
@@ -1425,7 +1436,7 @@
         modalPortfolio.style.display = 'grid';
         modalPortfolio.innerHTML = (item.works || []).map(w => `
           <div class="portfolio-sample-card">
-            <img src="${w.img}" loading="lazy" onerror="this.src='${w.fallback || w.img}'" alt="${w.caption}">
+            <img class="site-color-matched-img" src="${w.img}" loading="lazy" onerror="this.src='${w.fallback || w.img}'" alt="${w.caption}">
             <div class="sample-caption">${w.caption}</div>
           </div>
         `).join('');
@@ -1440,7 +1451,7 @@
         modalPortfolio.style.display = 'grid';
         modalPortfolio.innerHTML = (item.works || []).map(w => `
           <div class="portfolio-sample-card">
-            <img src="${w.img}" loading="lazy" onerror="this.src='${w.fallback || w.img}'" alt="${w.caption}">
+            <img class="site-color-matched-img" src="${w.img}" loading="lazy" onerror="this.src='${w.fallback || w.img}'" alt="${w.caption}">
             <div class="sample-caption">${w.caption}</div>
           </div>
         `).join('');
