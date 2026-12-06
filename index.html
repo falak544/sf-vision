@@ -14,9 +14,9 @@
   <style>
     :root {
       --gold-primary: #dfb03e;
-      --gold-light: #f2d98d;
+      --gold-light: #f4dc8f;
       --gold-dark: #966510;
-      --dark-bg: #0f1014;
+      --dark-bg: #0d0e12;
       --cream-bg: #fffaf0;
       --text-dark: #25221e;
       --text-muted: #5f584e;
@@ -36,15 +36,14 @@
       overflow-x: hidden;
     }
 
-    /* خلفية متحركة خفيفة وسريعة */
-    #ambientCanvas {
+    /* خلفية particles.js المتحركة الأساسية */
+    #particles-js {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
+      background-color: #0d0e12;
       z-index: -1;
-      pointer-events: none;
-      background: radial-gradient(circle at 20% 20%, #191a22 0%, #0d0e12 100%);
     }
 
     /* شريط تقدم العرض التقديمي */
@@ -56,21 +55,21 @@
       width: 0%;
       background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
       z-index: 2000;
-      transition: width 0.08s linear;
+      transition: width 0.1s linear;
     }
 
-    /* انتقال تفاعلي سريع بين الصفحات */
+    /* انتقال تفاعلي عند الانتقال إلى صفحة ثانية */
     .page-transition-curtain {
       position: fixed;
       inset: 0;
-      background: #121318;
+      background: rgba(13, 14, 18, 0.96);
       z-index: 3000;
       display: flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.24s ease;
     }
 
     .page-transition-curtain.active {
@@ -80,42 +79,43 @@
 
     .transition-label {
       font-family: 'Cairo', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--gold-light);
     }
 
-    /* شريط علوي مستوحى من CONCEPT 1 */
-    .top-concept-bar {
+    /* هيدر قريب لترتيب قوام مع لوغو أكبر وروابط علوية مستقلة */
+    header.qiwam-style-header {
       position: sticky;
       top: 0;
       z-index: 1070;
-      background: rgba(15, 16, 20, 0.92);
-      border-bottom: 1px solid rgba(223, 176, 62, 0.28);
-      padding: 10px 20px;
+      background: rgba(14, 16, 21, 0.94);
+      border-bottom: 1px solid rgba(223, 176, 62, 0.32);
+      padding: 10px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .brand-top-left {
+    .header-brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       text-decoration: none;
     }
 
-    .top-logo-circle {
-      width: 44px;
-      height: 44px;
+    .header-big-logo {
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
-      padding: 2px;
+      padding: 3px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
       flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     }
 
-    .top-logo-circle img {
+    .header-big-logo img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
@@ -124,47 +124,73 @@
       display: block;
     }
 
-    .top-brand-text {
+    .header-brand-titles {
       display: flex;
       flex-direction: column;
       line-height: 1.25;
     }
 
-    .top-brand-name {
+    .header-brand-titles h1 {
+      margin: 0;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.98rem;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
       font-weight: 800;
       color: var(--gold-light);
       letter-spacing: 0.8px;
     }
 
-    .top-brand-sub {
-      font-size: 0.78rem;
-      color: #cfc6b0;
+    .header-brand-titles span {
+      font-size: 0.82rem;
+      color: #d6ceba;
     }
 
-    .concept-nav-links {
+    /* روابط الهيدر العلوية (مختلفة عن القائمة الجانبية) */
+    .top-header-nav {
       display: flex;
       align-items: center;
-      gap: 18px;
-      margin-left: 48px;
+      gap: 16px;
+      margin-left: 52px;
     }
 
-    .concept-nav-links a {
-      color: #e8e3d5;
+    .top-header-nav a {
+      color: #ece7da;
       text-decoration: none;
       font-family: 'Cairo', sans-serif;
       font-size: 0.92rem;
       font-weight: 700;
-      transition: color 0.2s ease;
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: color 0.2s ease, background-color 0.2s ease;
     }
 
-    .concept-nav-links a:hover { color: var(--gold-light); }
+    .top-header-nav a:hover {
+      color: var(--gold-light);
+      background: rgba(223, 176, 62, 0.12);
+    }
 
+    .autoplay-top-btn {
+      background: rgba(223, 176, 62, 0.14);
+      color: var(--gold-light);
+      border: 1px solid rgba(223, 176, 62, 0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .autoplay-top-btn.playing,
+    .autoplay-top-btn:hover {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
+      color: #fff;
+    }
+
+    /* زر القائمة الجانبية (الـ 3 شخطات) */
     .menu-toggle {
       position: fixed;
-      top: 13px;
-      left: 16px;
+      top: 22px;
+      left: 18px;
       width: 40px;
       height: 34px;
       cursor: pointer;
@@ -196,10 +222,10 @@
       top: 0;
       left: 0;
       height: 100vh;
-      width: 270px;
+      width: 275px;
       background: #14151b;
       border-right: 1px solid rgba(223, 176, 62, 0.3);
-      padding-top: 76px;
+      padding-top: 78px;
       transform: translateX(-100%);
       transition: transform 0.24s ease;
       z-index: 1100;
@@ -234,91 +260,23 @@
 
     .overlay.active { display: block; }
 
-    /* كفر صافي بدون أي كتابة عليه + لوغو دائري كبير */
-    header.clean-cover-header {
-      position: relative;
-      width: 100%;
+    /* كفر صافي بدون أي كتابة فوقه */
+    .clean-cover-section {
       max-width: 1120px;
-      margin: 18px auto 0;
+      margin: 22px auto 0;
       padding: 0 16px;
     }
 
-    .cover-photo-box {
-      position: relative;
+    .clean-cover-banner {
       width: 100%;
-      height: 360px;
+      height: 350px;
       border-radius: 22px;
       overflow: hidden;
-      border: 1px solid rgba(223, 176, 62, 0.38);
+      border: 1px solid rgba(223, 176, 62, 0.35);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
       background-image: url('https://i.imgur.com/DAkdEbF.jpeg');
       background-size: cover;
       background-position: center;
-    }
-
-    .cover-logo-badge-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: -78px;
-      position: relative;
-      z-index: 5;
-      text-align: center;
-    }
-
-    .circular-logo-frame {
-      width: 168px;
-      height: 168px;
-      border-radius: 50%;
-      padding: 5px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark), var(--gold-primary));
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-      margin-bottom: 12px;
-    }
-
-    .circular-logo-frame img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #fff;
-      display: block;
-    }
-
-    .header-titles-bar h1 {
-      margin: 0 0 4px;
-      font-family: 'Cairo', sans-serif;
-      font-size: clamp(1.5rem, 3.4vw, 2.25rem);
-      font-weight: 800;
-      color: var(--gold-light);
-    }
-
-    .header-titles-bar p {
-      margin: 0 0 14px;
-      color: #e7dec8;
-      font-size: 1rem;
-    }
-
-    .autoplay-presentation-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #1b1c24;
-      color: var(--gold-light);
-      border: 1px solid rgba(223, 176, 62, 0.5);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .autoplay-presentation-btn.playing,
-    .autoplay-presentation-btn:hover {
-      background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
-      color: #fff;
     }
 
     .main-wrapper {
@@ -328,7 +286,7 @@
     }
 
     .presentation-slide {
-      background: #fffcf5;
+      background: rgba(255, 252, 245, 0.96);
       border: 1px solid rgba(223, 176, 62, 0.35);
       border-radius: 22px;
       padding: 28px 22px;
@@ -336,7 +294,7 @@
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
       opacity: 0;
       transform: translateY(18px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .presentation-slide.in-view {
@@ -515,10 +473,78 @@
       white-space: nowrap;
     }
 
+    /* المقالات الأربعة المضافة */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 18px;
+    }
+
+    .article-card-btn {
+      background: #fff;
+      border: 1px solid rgba(223, 176, 62, 0.42);
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: right;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .article-card-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-dark);
+    }
+
+    .article-card-btn img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .article-body { padding: 16px; }
+
+    .article-tag {
+      display: inline-block;
+      background: rgba(223, 176, 62, 0.22);
+      color: var(--gold-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .article-body h3 {
+      margin: 0 0 6px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.08rem;
+      color: #2b2112;
+    }
+
+    .article-body p {
+      margin: 0 0 10px;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .article-read-more {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    /* نافذة التفاصيل والمقالات */
     .detail-modal {
       position: fixed;
       inset: 0;
-      background: rgba(10, 10, 12, 0.76);
+      background: rgba(10, 10, 12, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -532,11 +558,11 @@
       background: #fffdf8;
       color: var(--text-dark);
       width: 100%;
-      max-width: 780px;
+      max-width: 800px;
       max-height: 88vh;
       overflow-y: auto;
       border-radius: 20px;
-      padding: 24px 20px;
+      padding: 24px 22px;
       border: 2px solid var(--gold-primary);
       position: relative;
       text-align: right;
@@ -584,11 +610,23 @@
     .modal-title {
       margin: 0 0 4px;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       color: var(--gold-dark);
     }
 
     .modal-desc { margin: 0; color: var(--text-muted); }
+
+    .modal-article-full {
+      margin-top: 12px;
+      color: #2f2922;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      white-space: pre-line;
+      background: #fff8e6;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(223, 176, 62, 0.35);
+    }
 
     .modal-sub-list {
       list-style: none;
@@ -652,54 +690,7 @@
       color: #3c2b0e;
     }
 
-    .articles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .article-card {
-      background: #fff;
-      border: 1px solid rgba(223, 176, 62, 0.38);
-      border-radius: 16px;
-      overflow: hidden;
-      text-align: right;
-    }
-
-    .article-card img {
-      width: 100%;
-      height: 165px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .article-body { padding: 16px; }
-
-    .article-tag {
-      display: inline-block;
-      background: rgba(223, 176, 62, 0.2);
-      color: var(--gold-dark);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .article-body h3 {
-      margin: 0 0 6px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.1rem;
-      color: #2b2112;
-    }
-
-    .article-body p {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--text-muted);
-    }
-
-    /* أيقونات دائرية بألوان هادئة للسوشل ميديا والواتساب */
+    /* فوتر بسيط وهادئ للأيقونات الدائرية (سوشل ميديا + واتساب) */
     footer.site-footer {
       background: #121318;
       color: #f3ede0;
@@ -709,15 +700,16 @@
       text-align: center;
     }
 
-    .soft-circle-social {
+    .calm-social-row {
       display: flex;
       justify-content: center;
       align-items: center;
+      flex-wrap: wrap;
       gap: 14px;
       margin-bottom: 14px;
     }
 
-    .soft-circle-btn {
+    .calm-circle-icon {
       width: 46px;
       height: 46px;
       border-radius: 50%;
@@ -726,27 +718,24 @@
       justify-content: center;
       text-decoration: none;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 800;
-      transition: transform 0.2s ease, opacity 0.2s ease;
       border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
-    .soft-circle-btn:hover {
-      transform: translateY(-2px);
-      opacity: 0.92;
-    }
+    .calm-circle-icon:hover { transform: translateY(-2px); opacity: 0.92; }
+    .calm-circle-icon.fb { background: #3b5998; color: #f4f7fb; }
+    .calm-circle-icon.ig { background: #9c5a7e; color: #fdf6fa; }
+    .calm-circle-icon.tt { background: #343a46; color: #eceff4; }
+    .calm-circle-icon.wa { background: #3f7d58; color: #f4fbf7; }
 
-    .soft-circle-btn.fb { background: #3b5998; color: #f4f7fb; }
-    .soft-circle-btn.ig { background: #9c5a7e; color: #fdf6fa; }
-    .soft-circle-btn.tt { background: #343a46; color: #eceff4; }
-
-    .whatsapp-soft-circle {
+    .whatsapp-float-calm {
       position: fixed;
       bottom: 18px;
       left: 18px;
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: #3f7d58;
       color: #f4fbf7;
@@ -758,20 +747,15 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
       z-index: 1050;
-      transition: transform 0.2s ease;
     }
-
-    .whatsapp-soft-circle:hover { transform: scale(1.06); }
 
     .copyright-text { margin: 0; font-size: 0.92rem; color: #cfc4ac; }
 
-    @media (max-width: 768px) {
-      .concept-nav-links { display: none; }
-      .cover-photo-box { height: 240px; border-radius: 16px; }
-      .cover-logo-badge-wrap { margin-top: -62px; }
-      .circular-logo-frame { width: 132px; height: 132px; }
+    @media (max-width: 900px) {
+      .top-header-nav { display: none; }
+      .header-big-logo { width: 56px; height: 56px; }
+      .clean-cover-banner { height: 230px; border-radius: 16px; }
       .presentation-slide { padding: 22px 15px; }
       .client-row-btn,
       .service-row-btn { flex-direction: column; align-items: flex-start; }
@@ -781,35 +765,35 @@
 </head>
 
 <body>
-  <canvas id="ambientCanvas"></canvas>
+  <div id="particles-js"></div>
+  <div class="presentation-progress" id="presentationProgress"></div>
 
   <div class="page-transition-curtain" id="pageTransitionCurtain" aria-hidden="true">
     <div class="transition-label" id="transitionLabel">جاري فتح الصفحة...</div>
   </div>
 
-  <div class="presentation-progress" id="presentationProgress"></div>
-
-  <!-- شريط علوي مستوحى من CONCEPT 1 -->
-  <div class="top-concept-bar">
-    <a href="index.html" class="brand-top-left">
-      <span class="top-logo-circle">
-        <img src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار S&F">
+  <!-- هيدر علوي قريب لترتيب قوام مع لوغو أكبر وعناوين مختلفة عن القائمة الجانبية -->
+  <header class="qiwam-style-header">
+    <a href="index.html" class="header-brand-group">
+      <span class="header-big-logo">
+        <img src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار S&F Smart Advertising">
       </span>
-      <span class="top-brand-text">
-        <span class="top-brand-name">S&amp;F SMART ADVERTISING</span>
-        <span class="top-brand-sub">وكالتك الذكية للتميز الرقمي</span>
+      <span class="header-brand-titles">
+        <h1>S&amp;F SMART ADVERTISING</h1>
+        <span>معك من الفكرة حتى الانتشار — تسويقك يبدأ من هنا</span>
       </span>
     </a>
 
-    <nav class="concept-nav-links" aria-label="روابط سريعة">
-      <a href="#slide-showcase">المعرض</a>
-      <a href="#clients-section">العملاء</a>
-      <a href="#services-section">الخدمات</a>
-      <a href="#articles-section">المقالات</a>
-      <a href="contact.html" data-page-transition="تواصل معنا">تواصل معنا</a>
+    <nav class="top-header-nav" aria-label="روابط الهيدر العلوية">
+      <a href="#slide-showcase">معرض الأعمال</a>
+      <a href="#clients-section">شركاؤنا</a>
+      <a href="#services-section">حلولنا</a>
+      <a href="#articles-section">المركز المعرفي</a>
+      <button type="button" class="autoplay-top-btn" id="autoplaySlidesBtn">عرض تلقائي</button>
     </nav>
-  </div>
+  </header>
 
+  <!-- زر القائمة الجانبية (الـ 3 شخطات) -->
   <button class="menu-toggle" aria-label="فتح وإغلاق القائمة الجانبية" aria-expanded="false" aria-controls="sideNav" id="menuToggle" type="button">
     <span></span>
     <span></span>
@@ -830,26 +814,10 @@
   </nav>
   <div class="overlay" id="overlay"></div>
 
-  <!-- كفر بدون كتابة + اللوغو الدائري الكبير -->
-  <header id="slide-hero" class="clean-cover-header" data-slide-section>
-    <div class="cover-photo-box" role="img" aria-label="صورة غلاف وكالة S&F Smart Advertising"></div>
-
-    <div class="cover-logo-badge-wrap">
-      <div class="circular-logo-frame">
-        <a href="index.html" aria-label="العودة إلى الصفحة الرئيسية">
-          <img src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار S&F Smart Advertising">
-        </a>
-      </div>
-
-      <div class="header-titles-bar">
-        <h1>S&amp;F SMART ADVERTISING</h1>
-        <p>معك من الفكرة حتى الانتشار — تسويقك يبدأ من هنا</p>
-        <button type="button" class="autoplay-presentation-btn" id="autoplaySlidesBtn">
-          <span>تشغيل العرض التلقائي للشرائح</span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <!-- كفر صافي بدون أي كتابة -->
+  <section class="clean-cover-section" data-slide-section>
+    <div class="clean-cover-banner" role="img" aria-label="غلاف وكالة S&F Smart Advertising"></div>
+  </section>
 
   <main class="main-wrapper">
     <section id="slide-showcase" class="presentation-slide" data-slide-section>
@@ -987,39 +955,53 @@
       </div>
     </section>
 
+    <!-- قسم المقالات مع محتوى الملفات الأربع -->
     <section id="articles-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
         <h2>مقالات وأفكار رقمية</h2>
-        <p>مقالات عملية حول بناء الهوية التجارية، التسويق الرقمي، وصناعة المحتوى المؤثر</p>
+        <p>اضغط على أي مقال لقراءة المحتوى الكامل والخطوات العملية</p>
       </div>
 
       <div class="articles-grid">
-        <article class="article-card">
-          <img src="139265.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="مقال الهوية البصرية">
+        <button type="button" class="article-card-btn" data-article="seo_article">
+          <img src="209333.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/jTApt2A.jpeg'" alt="ما هو الـ SEO؟">
           <div class="article-body">
-            <span class="article-tag">الهوية البصرية</span>
-            <h3>كيف تبني هوية بصرية لا تُنسى لعلامتك التجارية؟</h3>
-            <p>تبدأ الهوية القوية بوضوح الرسالة وتناسق الألوان والخطوط لتمنح جمهورك ثقة فورية في مختلف المنصات.</p>
+            <span class="article-tag">SEO</span>
+            <h3>ما هو الـ SEO؟</h3>
+            <p>خطوات تجعل موقعك يظهر في أول نتائج جوجل عندما يبحث الناس عن خدماتك دون دفع مقابل الإعلان.</p>
+            <span class="article-read-more">اقرأ المقال كاملاً ←</span>
           </div>
-        </article>
+        </button>
 
-        <article class="article-card">
-          <img src="208370.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="مقال الحملات الإعلانية">
+        <button type="button" class="article-card-btn" data-article="strategy_article">
+          <img src="139265.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="ما هي استراتيجية التسويق الرقمي؟">
           <div class="article-body">
-            <span class="article-tag">التسويق الرقمي</span>
-            <h3>أسرار نجاح الحملات الإعلانية وتحويل المشاهدات إلى عملاء</h3>
-            <p>الاستهداف الدقيق وجودة الرسالة الإعلانية هما الأساس لتحقيق أفضل عائد على الإنفاق الإعلاني.</p>
+            <span class="article-tag">استراتيجية التسويق الرقمي</span>
+            <h3>ما هي استراتيجية التسويق الرقمي؟</h3>
+            <p>خطة واضحة تحدد أين تتواجد، وماذا تقول، ولمن، لتحقق أهداف مشروعك عبر الإنترنت بدون عشوائية.</p>
+            <span class="article-read-more">اقرأ المقال كاملاً ←</span>
           </div>
-        </article>
+        </button>
 
-        <article class="article-card">
-          <img src="209333.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/jTApt2A.jpeg'" alt="مقال صناعة المحتوى">
+        <button type="button" class="article-card-btn" data-article="social_article">
+          <img src="208369.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="ما هي إدارة حسابات التواصل الاجتماعي؟">
           <div class="article-body">
-            <span class="article-tag">صناعة المحتوى</span>
-            <h3>لماذا يتفوق الفيديو القصير والمحتوى التفاعلي في جذب الجمهور؟</h3>
-            <p>المحتوى البصري السريع والواضح يختصر المسافة بين علامتك التجارية واهتمامات عملائك اليومية.</p>
+            <span class="article-tag">إدارة الحسابات</span>
+            <h3>ما هي إدارة حسابات التواصل الاجتماعي؟</h3>
+            <p>تخطيط المحتوى ونشره وتحليل التفاعل لتحويل الحساب من منشورات عشوائية إلى أداة تجلب عملاء فعليين.</p>
+            <span class="article-read-more">اقرأ المقال كاملاً ←</span>
           </div>
-        </article>
+        </button>
+
+        <button type="button" class="article-card-btn" data-article="brand_pm_article">
+          <img src="139270.jpg" loading="lazy" onerror="this.src='https://i.imgur.com/Dt4s9TS.jpeg'" alt="إدارة العلامة التجارية وإدارة المشاريع">
+          <div class="article-body">
+            <span class="article-tag">العلامة التجارية والمشاريع</span>
+            <h3>إدارة العلامة التجارية وإدارة المشاريع</h3>
+            <p>كيف يكمّل بناء شخصية العلامة وتنظيم المشاريع بعضهما البعض لتحقيق نمو ثابت وثقة طويلة المدى.</p>
+            <span class="article-read-more">اقرأ المقال كاملاً ←</span>
+          </div>
+        </button>
       </div>
     </section>
   </main>
@@ -1038,76 +1020,54 @@
 
       <div class="modal-actions-row" id="modalLinks"></div>
       <ul class="modal-sub-list" id="modalFeatures"></ul>
+      <div id="modalArticleContent" class="modal-article-full" style="display:none;"></div>
 
       <h4 id="modalGalleryTitle" style="margin: 0 0 12px; font-family: 'Cairo', sans-serif; color: #4a3512;">نماذج من أعمالنا</h4>
       <div class="modal-portfolio-grid" id="modalPortfolio"></div>
     </div>
   </div>
 
-  <!-- أيقونات دائرية بألوان هادئة للسوشل ميديا والواتساب -->
+  <!-- فوتر بأيقونات دائرية هادئة وبسيطة للسوشل ميديا والواتساب -->
   <footer class="site-footer">
-    <div class="soft-circle-social">
-      <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener" class="soft-circle-btn fb" aria-label="فيسبوك">FB</a>
-      <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener" class="soft-circle-btn ig" aria-label="إنستغرام">IG</a>
-      <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener" class="soft-circle-btn tt" aria-label="تيك توك">TT</a>
+    <div class="calm-social-row">
+      <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener" class="calm-circle-icon fb" aria-label="فيسبوك">FB</a>
+      <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener" class="calm-circle-icon ig" aria-label="إنستغرام">IG</a>
+      <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener" class="calm-circle-icon tt" aria-label="تيك توك">TT</a>
+      <a href="https://wa.me/+905340389162" target="_blank" rel="noopener" class="calm-circle-icon wa" aria-label="واتساب">WA</a>
     </div>
     <p class="copyright-text">© 2026 جميع الحقوق محفوظة لـ S&amp;F Smart Advertising</p>
   </footer>
 
-  <a href="https://wa.me/+905340389162" target="_blank" rel="noopener" class="whatsapp-soft-circle" aria-label="تواصل عبر واتساب">WA</a>
+  <a href="https://wa.me/+905340389162" target="_blank" rel="noopener" class="whatsapp-float-calm" aria-label="تواصل عبر واتساب">WA</a>
 
   <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
   <script>
-    // خلفية متحركة خفيفة وسريعة على Canvas
-    (function initLightAmbientBg() {
-      const canvas = document.getElementById('ambientCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let w = 0, h = 0;
-
-      const orbs = [
-        { x: 0.2, y: 0.25, r: 220, vx: 0.00014, vy: 0.00011, color: 'rgba(223, 176, 62, 0.08)' },
-        { x: 0.8, y: 0.35, r: 260, vx: -0.00012, vy: 0.00013, color: 'rgba(150, 101, 16, 0.09)' },
-        { x: 0.5, y: 0.8, r: 240, vx: 0.0001, vy: -0.00012, color: 'rgba(242, 217, 141, 0.06)' }
-      ];
-
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      }
-
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
-
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
-        for (const orb of orbs) {
-          orb.x += orb.vx;
-          orb.y += orb.vy;
-          if (orb.x < 0.08 || orb.x > 0.92) orb.vx *= -1;
-          if (orb.y < 0.08 || orb.y > 0.92) orb.vy *= -1;
-
-          const cx = orb.x * w;
-          const cy = orb.y * h;
-          const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, orb.r);
-          grad.addColorStop(0, orb.color);
-          grad.addColorStop(1, 'rgba(13, 14, 18, 0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(cx, cy, orb.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        requestAnimationFrame(draw);
-      }
-
-      requestAnimationFrame(draw);
-    })();
+    if (window.particlesJS) {
+      particlesJS('particles-js', {
+        particles: {
+          number: { value: 65, density: { enable: true, value_area: 800 } },
+          color: { value: '#dfb03e' },
+          shape: { type: 'circle' },
+          opacity: { value: 0.45 },
+          size: { value: 3.5, random: true },
+          line_linked: { enable: true, distance: 145, color: '#dfb03e', opacity: 0.3, width: 1 },
+          move: { enable: true, speed: 1.8, out_mode: 'out' }
+        },
+        interactivity: {
+          events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' } },
+          modes: { repulse: { distance: 90 }, push: { particles_nb: 3 } }
+        },
+        retina_detect: true
+      });
+    }
 
     new Swiper('.swiper', {
       loop: true,
       spaceBetween: 14,
       slidesPerView: 1,
-      speed: 500,
+      speed: 550,
       autoplay: {
         delay: 2600,
         disableOnInteraction: false,
@@ -1151,7 +1111,7 @@
         curtain.classList.add('active');
         setTimeout(() => {
           window.location.href = href;
-        }, 220);
+        }, 240);
       });
     });
 
@@ -1188,19 +1148,19 @@
         clearInterval(presentationTimer);
         presentationTimer = null;
         autoplayBtn.classList.remove('playing');
-        autoplayBtn.querySelector('span').textContent = 'تشغيل العرض التلقائي للشرائح';
+        autoplayBtn.textContent = 'عرض تلقائي';
         return;
       }
 
       autoplayBtn.classList.add('playing');
-      autoplayBtn.querySelector('span').textContent = 'إيقاف العرض التلقائي';
+      autoplayBtn.textContent = 'إيقاف العرض';
       currentSlideIdx = 1;
       slideSections[currentSlideIdx].scrollIntoView({ behavior: 'smooth' });
 
       presentationTimer = setInterval(() => {
         currentSlideIdx = (currentSlideIdx + 1) % slideSections.length;
         slideSections[currentSlideIdx].scrollIntoView({ behavior: 'smooth' });
-      }, 4000);
+      }, 4200);
     });
 
     const clientsData = {
@@ -1337,6 +1297,105 @@
       }
     };
 
+    const articlesData = {
+      seo_article: {
+        title: 'ما هو الـ SEO؟',
+        desc: 'دليل عملي لظهور موقعك في أول نتائج جوجل بشكل طبيعي ومستدام',
+        fullText: `هو مجموعة خطوات تجعل موقعك يظهر في أول نتائج جوجل عندما يبحث الناس عن خدماتك، وبدون دفع مقابل الإعلان. الزائر الذي يأتي من البحث يكون عادة مهتماً فعلاً، فتكون فرص تحوله لعميل أعلى.
+
+7 خطوات لبداية صحيحة:
+• اختر كلمات يبحث عنها الناس: ابدأ بعبارات محددة مثل "أفضل وكالة تسويق رقمي" بدل كلمة عامة واحدة.
+• افهم نية الباحث: هل يريد معلومة أم مقارنة أم شراء؟ اكتب على هذا الأساس.
+• اكتب محتوى مفيداً: أجب عن السؤال بشكل أوضح وأشمل من المواقع المنافسة.
+• رتّب المقال: عنوان رئيسي واحد، وعناوين فرعية، وفقرات قصيرة.
+• حسّن العنوان والوصف: ضع الكلمة المفتاحية في العنوان والـ Meta description.
+• اهتم بسرعة الموقع والجوال: معظم الزوار يتصفحون من الهاتف، والموقع البطيء يخسر زواره.
+• اربط المقالات ببعضها: الروابط الداخلية تساعد جوجل على فهم موقعك وتبقي الزائر أطول.
+
+كم تحتاج لتظهر النتائج؟
+عادة من 3 إلى 6 أشهر، ويعتمد ذلك على المنافسة وانتظام النشر. الاستمرار أهم من السرعة.
+
+الخلاصة:
+الـ SEO استثمار طويل المدى: ابدأ بالأساسيات، انشر بانتظام، وتابع نتائجك من Google Search Console. تحتاج مساعدة في تحسين موقعك؟ فريقنا يتولى ذلك من الألف إلى الياء.`
+      },
+      strategy_article: {
+        title: 'ما هي استراتيجية التسويق الرقمي؟',
+        desc: 'كيف تبني خطة واضحة تمنع هدر الميزانية وتضاعف نتائج مشروعك',
+        fullText: `هي خطة واضحة تحدد أين تتواجد، وماذا تقول، ولمن، لتحقق أهداف مشروعك عبر الإنترنت. وبدونها تضيع الميزانية في محاولات عشوائية.
+
+خطوات بناء الاستراتيجية:
+• حدد أهدافاً قابلة للقياس: مثل "30 طلباً شهرياً" بدل "زيادة المبيعات".
+• اعرف عميلك المثالي: عمره، اهتماماته، مشاكله، وأين يبحث.
+• حلل المنافسين: ماذا يفعلون جيداً؟ وما الفجوة التي يمكنك استغلالها؟
+• اختر القنوات المناسبة: لا تحتاج كل المنصات؛ ركز على اثنتين أو ثلاث تناسب جمهورك (إنستغرام، موقع، إعلانات مدفوعة، SEO).
+• ضع خطة محتوى وميزانية: حدد ما تنشره ومتى وكم تنفق.
+• قِس وطوّر: راجع الأرقام شهرياً وانقل الجهد إلى ما يعطي نتائج.
+
+نصائح للميزانية المحدودة:
+• ابدأ بالمحتوى المجاني (منشورات، مقالات SEO).
+• اجمع بيانات عملائك وتواصل معهم باستمرار.
+• ادعم بالإعلانات المدفوعة ما ثبت نجاحه فقط.
+
+الخلاصة:
+الاستراتيجية الجيدة بسيطة وواضحة وقابلة للقياس. ابدأ بخطوة صغيرة وطوّر مع الوقت. تريد خطة تسويق رقمي مفصلة لمشروعك؟ تواصل معنا.`
+      },
+      social_article: {
+        title: 'ما هي إدارة حسابات التواصل الاجتماعي؟',
+        desc: 'تحويل الحسابات من منشورات متفرقة إلى قناة فعالة لجذب العملاء',
+        fullText: `هي التخطيط لمحتوى حسابات مشروعك على إنستغرام وفيسبوك وتيك توك وغيرها، ونشره، ومتابعة التفاعل معه وتحليل نتائجه. الهدف أن يتحول الحساب من صفحة منشورات عشوائية إلى أداة تجلب عملاء فعليين.
+
+لماذا يحتاجها مشروعك؟
+• الوصول للعملاء: جمهورك موجود أصلاً على هذه المنصات.
+• بناء الثقة: الحساب النشط والمرتب يعطي انطباع الاحترافية.
+• زيادة المبيعات: المحتوى الصحيح يوصل العميل من الاهتمام إلى الشراء.
+• توفير الوقت: صاحب المشروع يركز على عمله، والمتخصص يتولى الحسابات.
+
+خطوات الإدارة الناجحة:
+• تحديد الهدف: مبيعات أم وعي بالعلامة أم تفاعل؟ كل هدف له خطة مختلفة.
+• معرفة الجمهور: من هم، وماذا يعجبهم، ومتى يتصفحون؟
+• خطة محتوى شهرية: تنويع بين المحتوى التعليمي والترويجي والتفاعلي.
+• هوية بصرية موحدة: ألوان وخطوط وأسلوب ثابت يميز حسابك.
+• التفاعل مع المتابعين: الرد على التعليقات والرسائل بسرعة.
+• التحليل والتطوير: راجع الأرقام شهرياً وكرر ما نجح.
+
+أخطاء شائعة تجنبها:
+• النشر بدون خطة أو بشكل متقطع.
+• التركيز على الترويج فقط دون تقديم قيمة.
+• تجاهل التعليقات والرسائل.
+• تقليد المنافسين بدل إبراز ما يميزك.
+
+الخلاصة:
+إدارة الحسابات عمل مستمر يحتاج خطة وصبراً وتحليلاً. إن لم يكن لديك الوقت أو الخبرة، فالاستعانة بوكالة متخصصة توفر عليك الجهد وتسرّع النتائج. هل تريد إدارة احترافية لحساباتك؟ تواصل معنا اليوم لنبدأ بخطة مناسبة لمشروعك.`
+      },
+      brand_pm_article: {
+        title: 'إدارة العلامة التجارية وإدارة المشاريع',
+        desc: 'الربط بين هوية العلامة التجارية وتنظيم التنفيذ لضمان الجودة والالتزام',
+        fullText: `كثير من أصحاب المشاريع يركزون على أحدهما ويهملون الآخر: علامة جميلة بلا تنظيم تنتهي بفوضى وتأخير، أو مشروع منظم بلا علامة قوية لا يتذكره أحد. النجاح الحقيقي يجمع الاثنين.
+
+ما هي إدارة العلامة التجارية؟
+هي التحكم في الصورة التي يكوّنها العملاء عن مشروعك: شخصيته، وقيمه، وشكله، وطريقة حديثه، وتجربة التعامل معه. ولا تقتصر على الشعار، بل تشمل كل نقطة يلتقي فيها العميل بمشروعك.
+عناصرها الأساسية: هوية واضحة، هوية بصرية موحدة، نبرة صوت ثابتة، تجربة عميل متسقة، والسمعة.
+
+ما هي إدارة المشاريع؟
+هي تخطيط العمل وتنظيمه وتنفيذه ومتابعته لتحقيق هدف محدد، ضمن وقت وميزانية معروفين. سواء كان المشروع حملة إعلانية أو موقعاً إلكترونياً أو إطلاق منتج جديد.
+مراحلها الأساسية: البدء، التخطيط، التنفيذ، المتابعة والتحكم، والإغلاق.
+
+كيف يكمّل أحدهما الآخر؟
+• العلامة تحدد الاتجاه، والإدارة تضمن التنفيذ.
+• التنظيم يحمي صورة العلامة من التأخير والأخطاء.
+• الاتساق يبني التذكر، والقياس يخدم الاثنين.
+
+نصائح عملية للجمع بينهما:
+اكتب دليل العلامة (Brand Guidelines)، واجعل كل مشروع يخدم هدفاً واضحاً، واستخدم أداة لإدارة المهام مثل Trello أو Notion أو Asana، وحدد مسؤولاً وموعداً لكل مهمة، وراجع النتائج بعد كل مشروع، وحافظ على جودة ثابتة.
+
+أخطاء شائعة:
+تغيير الهوية مع كل حملة، البدء بمشاريع كثيرة دون خطة، عدم توثيق المعايير، وإهمال ملاحظات العملاء.
+
+الخلاصة:
+إدارة العلامة التجارية تحدد من أنت أمام الناس، وإدارة المشاريع تضمن أن تنفذ وعودك بجودة وفي الموعد. وعندما يعملان معاً، يكبر مشروعك بثبات وتبني ثقة طويلة المدى مع عملائك. تريد بناء علامة قوية وتنظيم مشاريعك التسويقية باحتراف؟ تواصل مع S&F Smart Advertising ونبدأ معك بخطة واضحة.`
+      }
+    };
+
     const detailModal = document.getElementById('detailModal');
     const closeModalBtn = document.getElementById('closeModalBtn');
     const modalClientLogoBox = document.getElementById('modalClientLogoBox');
@@ -1344,37 +1403,56 @@
     const modalDesc = document.getElementById('modalDesc');
     const modalLinks = document.getElementById('modalLinks');
     const modalFeatures = document.getElementById('modalFeatures');
+    const modalArticleContent = document.getElementById('modalArticleContent');
     const modalGalleryTitle = document.getElementById('modalGalleryTitle');
     const modalPortfolio = document.getElementById('modalPortfolio');
 
-    function openDetailModal(item, isClient) {
+    function openDetailModal(item, mode) {
       modalTitle.textContent = item.title;
       modalDesc.textContent = item.desc;
 
-      if (isClient && item.shortCode) {
-        modalClientLogoBox.textContent = item.shortCode;
-        modalClientLogoBox.classList.add('visible');
-      } else {
-        modalClientLogoBox.textContent = '';
-        modalClientLogoBox.classList.remove('visible');
-      }
-
-      if (isClient && Array.isArray(item.links) && item.links.length > 0) {
-        modalLinks.innerHTML = item.links.map(l => `
+      if (mode === 'client') {
+        modalClientLogoBox.textContent = item.shortCode || '';
+        modalClientLogoBox.classList.toggle('visible', Boolean(item.shortCode));
+        modalLinks.innerHTML = (item.links || []).map(l => `
           <a class="modal-link-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>
         `).join('');
-      } else {
+        modalFeatures.style.display = 'grid';
+        modalFeatures.innerHTML = (item.features || []).map(f => `<li>• ${f}</li>`).join('');
+        modalArticleContent.style.display = 'none';
+        modalGalleryTitle.style.display = 'block';
+        modalGalleryTitle.textContent = 'صور من العمل المنفذ للعميل';
+        modalPortfolio.style.display = 'grid';
+        modalPortfolio.innerHTML = (item.works || []).map(w => `
+          <div class="portfolio-sample-card">
+            <img src="${w.img}" loading="lazy" onerror="this.src='${w.fallback || w.img}'" alt="${w.caption}">
+            <div class="sample-caption">${w.caption}</div>
+          </div>
+        `).join('');
+      } else if (mode === 'service') {
+        modalClientLogoBox.classList.remove('visible');
         modalLinks.innerHTML = '';
+        modalFeatures.style.display = 'grid';
+        modalFeatures.innerHTML = (item.features || []).map(f => `<li>• ${f}</li>`).join('');
+        modalArticleContent.style.display = 'none';
+        modalGalleryTitle.style.display = 'block';
+        modalGalleryTitle.textContent = 'نماذج من أعمالنا';
+        modalPortfolio.style.display = 'grid';
+        modalPortfolio.innerHTML = (item.works || []).map(w => `
+          <div class="portfolio-sample-card">
+            <img src="${w.img}" loading="lazy" onerror="this.src='${w.fallback || w.img}'" alt="${w.caption}">
+            <div class="sample-caption">${w.caption}</div>
+          </div>
+        `).join('');
+      } else if (mode === 'article') {
+        modalClientLogoBox.classList.remove('visible');
+        modalLinks.innerHTML = '';
+        modalFeatures.style.display = 'none';
+        modalGalleryTitle.style.display = 'none';
+        modalPortfolio.style.display = 'none';
+        modalArticleContent.style.display = 'block';
+        modalArticleContent.textContent = item.fullText;
       }
-
-      modalGalleryTitle.textContent = isClient ? 'صور من العمل المنفذ للعميل' : 'نماذج من أعمالنا';
-      modalFeatures.innerHTML = item.features.map(f => `<li>• ${f}</li>`).join('');
-      modalPortfolio.innerHTML = item.works.map(w => `
-        <div class="portfolio-sample-card">
-          <img src="${w.img}" loading="lazy" onerror="this.src='${w.fallback || w.img}'" alt="${w.caption}">
-          <div class="sample-caption">${w.caption}</div>
-        </div>
-      `).join('');
 
       detailModal.classList.add('open');
       detailModal.setAttribute('aria-hidden', 'false');
@@ -1383,14 +1461,21 @@
     document.querySelectorAll('.client-row-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-client');
-        if (clientsData[key]) openDetailModal(clientsData[key], true);
+        if (clientsData[key]) openDetailModal(clientsData[key], 'client');
       });
     });
 
     document.querySelectorAll('.service-row-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-service');
-        if (servicesData[key]) openDetailModal(servicesData[key], false);
+        if (servicesData[key]) openDetailModal(servicesData[key], 'service');
+      });
+    });
+
+    document.querySelectorAll('.article-card-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-article');
+        if (articlesData[key]) openDetailModal(articlesData[key], 'article');
       });
     });
 
