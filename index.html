@@ -84,72 +84,85 @@
       color: var(--gold-light);
     }
 
-    /* هيدر علوي بلوغو أكبر وروابط علوية مستقلة */
-    header.qiwam-style-header {
-      position: sticky;
-      top: 0;
-      z-index: 1070;
-      background: rgba(14, 16, 21, 0.94);
-      border-bottom: 1px solid rgba(223, 176, 62, 0.32);
-      padding: 10px 24px;
+    /* هيدر بلوغو مستطيل يغطي كل الهدر والحواف وتحته العناوين والروابط والثلاث شخطات */
+    header.rect-logo-header {
+      position: relative;
+      width: 100%;
+      background: #121318;
+      border-bottom: 2px solid rgba(223, 176, 62, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      z-index: 1050;
+    }
+
+    .header-rect-logo-stage {
+      width: 100%;
+      height: 280px;
+      background: #171820;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(223, 176, 62, 0.28);
     }
 
-    .header-brand-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-    }
-
-    .header-big-logo {
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
-      flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-    }
-
-    .header-big-logo img {
+    .header-rect-logo-stage a {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-rect-logo-stage img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      background: #fff;
+      object-position: center;
       display: block;
     }
 
-    .header-brand-titles {
+    .header-below-logo {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 20px 20px;
       display: flex;
       flex-direction: column;
-      line-height: 1.25;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
     }
 
-    .header-brand-titles h1 {
+    .header-titles-group h1 {
       margin: 0;
       font-family: 'Cairo', sans-serif;
-      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-size: clamp(1.35rem, 3vw, 2.05rem);
       font-weight: 800;
       color: var(--gold-light);
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
     }
 
-    .header-brand-titles span {
-      font-size: 0.82rem;
-      color: #d6ceba;
+    .header-titles-group p {
+      margin: 4px 0 0;
+      font-size: 1rem;
+      color: #e4dcc8;
     }
 
-    /* روابط الهيدر العلوية (مختلفة عن القائمة الجانبية) */
+    .header-controls-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(223, 176, 62, 0.18);
+    }
+
     .top-header-nav {
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin-left: 52px;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
     .top-header-nav a {
@@ -158,7 +171,7 @@
       font-family: 'Cairo', sans-serif;
       font-size: 0.92rem;
       font-weight: 700;
-      padding: 5px 8px;
+      padding: 5px 10px;
       border-radius: 6px;
       transition: color 0.2s ease, background-color 0.2s ease;
     }
@@ -172,10 +185,10 @@
       background: rgba(223, 176, 62, 0.14);
       color: var(--gold-light);
       border: 1px solid rgba(223, 176, 62, 0.45);
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -189,18 +202,18 @@
     /* زر القائمة الجانبية (الـ 3 شخطات) */
     .menu-toggle {
       position: fixed;
-      top: 22px;
+      top: 18px;
       left: 18px;
-      width: 40px;
-      height: 34px;
+      width: 42px;
+      height: 36px;
       cursor: pointer;
       z-index: 1102;
       display: flex;
       flex-direction: column;
       justify-content: space-around;
       padding: 6px;
-      background: rgba(24, 25, 32, 0.95);
-      border: 1px solid rgba(223, 176, 62, 0.45);
+      background: rgba(20, 21, 28, 0.94);
+      border: 1px solid rgba(223, 176, 62, 0.5);
       border-radius: 9px;
     }
 
@@ -260,38 +273,9 @@
 
     .overlay.active { display: block; }
 
-    /* كفر صافي بدون أي كتابة — صورة الوسط بلون رمادي-أزرق هادئ غير البيج */
-    .clean-cover-section {
-      max-width: 1120px;
-      margin: 22px auto 0;
-      padding: 0 16px;
-    }
-
-    .clean-cover-banner {
-      position: relative;
-      width: 100%;
-      height: 350px;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(130, 160, 195, 0.42);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-      background-image: url('https://i.imgur.com/6w2gyv5.jpeg');
-      background-size: cover;
-      background-position: center;
-      filter: hue-rotate(175deg) saturate(0.75) brightness(0.95);
-    }
-
-    .clean-cover-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(44, 66, 92, 0.35), rgba(24, 38, 56, 0.25));
-      pointer-events: none;
-    }
-
     .main-wrapper {
       max-width: 1120px;
-      margin: 24px auto 32px;
+      margin: 26px auto 32px;
       padding: 0 16px;
     }
 
@@ -483,7 +467,6 @@
       white-space: nowrap;
     }
 
-    /* المقالات الأربعة المضافة */
     .articles-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
@@ -550,7 +533,6 @@
       color: var(--gold-dark);
     }
 
-    /* نافذة التفاصيل والمقالات */
     .detail-modal {
       position: fixed;
       inset: 0;
@@ -700,7 +682,6 @@
       color: #3c2b0e;
     }
 
-    /* فوتر بسيط وهادئ للأيقونات الدائرية (سوشل ميديا + واتساب) */
     footer.site-footer {
       background: #121318;
       color: #f3ede0;
@@ -762,10 +743,9 @@
 
     .copyright-text { margin: 0; font-size: 0.92rem; color: #cfc4ac; }
 
-    @media (max-width: 900px) {
-      .top-header-nav { display: none; }
-      .header-big-logo { width: 56px; height: 56px; }
-      .clean-cover-banner { height: 230px; border-radius: 16px; }
+    @media (max-width: 768px) {
+      .header-rect-logo-stage { height: 210px; }
+      .header-controls-row { justify-content: center; }
       .presentation-slide { padding: 22px 15px; }
       .client-row-btn,
       .service-row-btn { flex-direction: column; align-items: flex-start; }
@@ -782,28 +762,7 @@
     <div class="transition-label" id="transitionLabel">جاري فتح الصفحة...</div>
   </div>
 
-  <!-- هيدر علوي بلوغو أكبر وروابط علوية مستقلة -->
-  <header class="qiwam-style-header">
-    <a href="index.html" class="header-brand-group">
-      <span class="header-big-logo">
-        <img src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار S&F Smart Advertising">
-      </span>
-      <span class="header-brand-titles">
-        <h1>S&amp;F SMART ADVERTISING</h1>
-        <span>معك من الفكرة حتى الانتشار — تسويقك يبدأ من هنا</span>
-      </span>
-    </a>
-
-    <nav class="top-header-nav" aria-label="روابط الهيدر العلوية">
-      <a href="#slide-showcase">معرض الأعمال</a>
-      <a href="#clients-section">شركاؤنا</a>
-      <a href="#services-section">حلولنا</a>
-      <a href="#articles-section">المركز المعرفي</a>
-      <button type="button" class="autoplay-top-btn" id="autoplaySlidesBtn">عرض تلقائي</button>
-    </nav>
-  </header>
-
-  <!-- زر القائمة الجانبية (الـ 3 شخطات) -->
+  <!-- زر القائمة الجانبية (الثلاث شخطات) -->
   <button class="menu-toggle" aria-label="فتح وإغلاق القائمة الجانبية" aria-expanded="false" aria-controls="sideNav" id="menuToggle" type="button">
     <span></span>
     <span></span>
@@ -824,10 +783,32 @@
   </nav>
   <div class="overlay" id="overlay"></div>
 
-  <!-- كفر صافي بدون كتابة — صورة الوسط بلون غير البيج -->
-  <section class="clean-cover-section" data-slide-section>
-    <div class="clean-cover-banner" role="img" aria-label="غلاف وكالة S&F Smart Advertising"></div>
-  </section>
+  <!-- الهيدر: لوغو مستطيل يغطي كل الهدر والحواف + تحته العناوين والروابط -->
+  <header class="rect-logo-header" data-slide-section>
+    <div class="header-rect-logo-stage">
+      <a href="index.html" aria-label="العودة إلى الصفحة الرئيسية">
+        <img src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار S&F Smart Advertising">
+      </a>
+    </div>
+
+    <div class="header-below-logo">
+      <div class="header-titles-group">
+        <h1>S&amp;F SMART ADVERTISING</h1>
+        <p>معك من الفكرة حتى الانتشار — تسويقك يبدأ من هنا</p>
+      </div>
+
+      <div class="header-controls-row">
+        <nav class="top-header-nav" aria-label="روابط الهيدر العلوية">
+          <a href="#slide-showcase">معرض الأعمال</a>
+          <a href="#clients-section">شركاؤنا</a>
+          <a href="#services-section">حلولنا</a>
+          <a href="#articles-section">المركز المعرفي</a>
+        </nav>
+
+        <button type="button" class="autoplay-top-btn" id="autoplaySlidesBtn">عرض تلقائي</button>
+      </div>
+    </div>
+  </header>
 
   <main class="main-wrapper">
     <section id="slide-showcase" class="presentation-slide" data-slide-section>
@@ -965,7 +946,6 @@
       </div>
     </section>
 
-    <!-- قسم المقالات مع محتوى الملفات الأربع والصور كما كانت -->
     <section id="articles-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
         <h2>مقالات وأفكار رقمية</h2>
@@ -1037,7 +1017,6 @@
     </div>
   </div>
 
-  <!-- فوتر بسيط وهادئ للأيقونات الدائرية (سوشل ميديا + واتساب) -->
   <footer class="site-footer">
     <div class="calm-social-row">
       <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener" class="calm-circle-icon fb" aria-label="فيسبوك">FB</a>
