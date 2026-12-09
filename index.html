@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S&amp;F Smart Advertising — وكالتك الذكية للتميز الرقمي</title>
+  <title>S&amp;F Smart Advertising — إعلاناتك تبدأ من هنا</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
       --gold-primary: #dfb03e;
       --gold-light: #f4dc8f;
       --gold-dark: #966510;
-      --dark-bg: #0d0e12;
+      --dark-bg: #0b0c0f;
       --cream-bg: #fffaf0;
       --text-dark: #25221e;
       --text-muted: #5f584e;
@@ -42,7 +42,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      background-color: #0d0e12;
+      background-color: #0b0c0f;
       z-index: -1;
     }
 
@@ -62,7 +62,7 @@
     .page-transition-curtain {
       position: fixed;
       inset: 0;
-      background: rgba(13, 14, 18, 0.96);
+      background: rgba(11, 12, 15, 0.96);
       z-index: 3000;
       display: flex;
       align-items: center;
@@ -84,153 +84,152 @@
       color: var(--gold-light);
     }
 
-    /* هيدر بلوغو مستطيل واضح وكامل الحواف وتحته العناوين والروابط والثلاث شخطات */
-    header.rect-logo-header {
-      position: relative;
+    /* الهيدر العلوي المطابق للصورة */
+    .top-navbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 1080;
       width: 100%;
-      background: #121318;
-      border-bottom: 2px solid rgba(223, 176, 62, 0.45);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      z-index: 1050;
+      background: #0d0e11;
+      border-bottom: 1px solid rgba(223, 176, 62, 0.22);
     }
 
-    .header-rect-logo-stage {
-      width: 100%;
-      min-height: 240px;
-      padding: 20px 24px;
-      background: linear-gradient(180deg, #191a22 0%, #121319 100%);
+    .top-navbar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 28px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid rgba(223, 176, 62, 0.28);
+      justify-content: space-between;
+      gap: 20px;
     }
 
-    .logo-rect-frame {
-      width: 100%;
-      max-width: 780px;
-      height: 210px;
-      background: #ffffff;
-      border-radius: 16px;
-      border: 2px solid rgba(223, 176, 62, 0.65);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      padding: 12px 18px;
+    .brand-mark-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-circle-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid #d4a638;
+      background: #14151a;
+      color: #f3d078;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
 
-    .logo-rect-frame a {
+    .brand-circle-badge img {
       width: 100%;
       height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .logo-rect-frame img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
+      object-fit: cover;
       display: block;
     }
 
-    .header-below-logo {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 18px 20px 20px;
+    .brand-divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .brand-text-col {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
+      line-height: 1.15;
     }
 
-    .header-titles-group h1 {
-      margin: 0;
+    .brand-text-col strong {
       font-family: 'Cairo', sans-serif;
-      font-size: clamp(1.35rem, 3vw, 2.05rem);
-      font-weight: 800;
-      color: var(--gold-light);
-      letter-spacing: 1px;
-    }
-
-    .header-titles-group p {
-      margin: 4px 0 0;
       font-size: 1rem;
-      color: #e4dcc8;
+      font-weight: 800;
+      color: #f4f1ea;
+      letter-spacing: 0.5px;
     }
 
-    .header-controls-row {
-      width: 100%;
+    .brand-text-col span {
+      font-size: 0.68rem;
+      color: #c8be9e;
+      letter-spacing: 0.8px;
+    }
+
+    .center-nav-links {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(223, 176, 62, 0.18);
+      gap: 26px;
     }
 
-    .top-header-nav {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .top-header-nav a {
-      color: #ece7da;
+    .center-nav-links a {
+      position: relative;
+      color: #e6e2d8;
       text-decoration: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 6px 2px;
+      transition: color 0.2s ease;
+    }
+
+    .center-nav-links a:hover,
+    .center-nav-links a.active {
+      color: #f2c95c;
+    }
+
+    .center-nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: #e2b33d;
+      border-radius: 2px;
+    }
+
+    .nav-left-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher-btn {
+      background: transparent;
+      color: #f0ece2;
+      border: none;
       font-family: 'Cairo', sans-serif;
       font-size: 0.92rem;
       font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 6px;
-      transition: color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .top-header-nav a:hover {
-      color: var(--gold-light);
-      background: rgba(223, 176, 62, 0.12);
-    }
-
-    .autoplay-top-btn {
-      background: rgba(223, 176, 62, 0.14);
-      color: var(--gold-light);
-      border: 1px solid rgba(223, 176, 62, 0.45);
-      padding: 6px 15px;
-      border-radius: 999px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 700;
       cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 6px;
     }
 
-    .autoplay-top-btn.playing,
-    .autoplay-top-btn:hover {
-      background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
-      color: #fff;
+    .lang-switcher-btn:hover {
+      color: #f2c95c;
+      background: rgba(255, 255, 255, 0.05);
     }
 
     /* زر القائمة الجانبية (الـ 3 شخطات) */
     .menu-toggle {
-      position: fixed;
-      top: 18px;
-      left: 18px;
-      width: 42px;
-      height: 36px;
+      width: 38px;
+      height: 34px;
       cursor: pointer;
-      z-index: 1102;
       display: flex;
       flex-direction: column;
       justify-content: space-around;
       padding: 6px;
-      background: rgba(20, 21, 28, 0.94);
-      border: 1px solid rgba(223, 176, 62, 0.5);
-      border-radius: 9px;
+      background: rgba(24, 26, 33, 0.95);
+      border: 1px solid rgba(223, 176, 62, 0.45);
+      border-radius: 8px;
     }
 
     .menu-toggle span {
@@ -288,6 +287,272 @@
     }
 
     .overlay.active { display: block; }
+
+    /* بانر الهيرو الرئيسي المطابق للصورة */
+    .hero-banner-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 28px 0;
+    }
+
+    .hero-banner-card {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 72% 45%, #3d2c0a 0%, #17140d 45%, #0c0c0e 100%);
+      border: 1px solid rgba(223, 176, 62, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      padding: 36px 44px;
+      gap: 24px;
+    }
+
+    .hero-banner-card::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -60px;
+      width: 240px;
+      height: 150%;
+      border-radius: 50%;
+      border: 6px solid rgba(226, 179, 61, 0.65);
+      transform: rotate(-22deg);
+      pointer-events: none;
+    }
+
+    .hero-copy-col {
+      position: relative;
+      z-index: 2;
+      text-align: right;
+    }
+
+    .hero-copy-col h1 {
+      margin: 0 0 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .hero-copy-col p {
+      margin: 0 0 22px;
+      font-size: clamp(1rem, 1.8vw, 1.3rem);
+      color: #dcd7cc;
+      font-weight: 500;
+    }
+
+    .hero-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #e5b842 0%, #a97814 100%);
+      color: #141109;
+      text-decoration: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 11px 28px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(212, 166, 56, 0.35);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .hero-cta-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .hero-visual-col {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 270px;
+    }
+
+    .gold-orbit-ring {
+      position: absolute;
+      width: 96%;
+      height: 145px;
+      border: 2px solid rgba(242, 201, 92, 0.72);
+      border-radius: 50%;
+      transform: rotate(-12deg);
+      box-shadow: 0 0 18px rgba(226, 179, 61, 0.25);
+      pointer-events: none;
+    }
+
+    .devices-composition {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .phone-mockup {
+      width: 66px;
+      height: 132px;
+      background: #141519;
+      border: 2px solid #8a8f98;
+      border-radius: 12px;
+      padding: 5px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .phone-screen-img {
+      width: 100%;
+      height: 76px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .phone-caption-bars {
+      background: #f4f4f6;
+      border-radius: 5px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .phone-caption-bars span {
+      height: 3px;
+      background: #d0d3da;
+      border-radius: 2px;
+      display: block;
+    }
+
+    .laptop-mockup {
+      width: 225px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .laptop-screen {
+      width: 205px;
+      height: 134px;
+      background: #121318;
+      border: 4px solid #2b2d34;
+      border-radius: 10px 10px 0 0;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .laptop-screen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #f3d078;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .megaphone-stage {
+      flex: 1;
+      margin: 5px 0;
+      border-radius: 6px;
+      background: radial-gradient(circle, rgba(226, 179, 61, 0.28), rgba(18, 19, 24, 0.95));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .megaphone-icon {
+      font-size: 2.2rem;
+      transform: rotate(-18deg);
+      filter: drop-shadow(0 0 10px rgba(242, 201, 92, 0.8));
+    }
+
+    .laptop-timeline-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .laptop-timeline-bar span {
+      display: block;
+      width: 58%;
+      height: 100%;
+      background: #e5b842;
+    }
+
+    .laptop-base {
+      width: 228px;
+      height: 9px;
+      background: linear-gradient(90deg, #7c828d, #cfd4de, #7c828d);
+      border-radius: 0 0 10px 10px;
+    }
+
+    .tablet-mockup {
+      width: 96px;
+      height: 128px;
+      background: #141519;
+      border: 3px solid #353841;
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .chart-bars-box {
+      width: 100%;
+      height: 96px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 6px;
+      padding: 8px 6px 4px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 4px;
+    }
+
+    .chart-bar {
+      flex: 1;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(180deg, #f5d376, #a87612);
+    }
+
+    .social-floating-badge {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #f3ce6f, #9e6d10);
+      color: #161209;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+      z-index: 4;
+    }
+
+    .badge-ig { top: 22px; left: 58%; }
+    .badge-tt { bottom: 42px; left: 16%; }
+    .badge-fb { top: 38px; right: 10px; }
+    .badge-yt { bottom: 38px; right: 6px; }
 
     .main-wrapper {
       max-width: 1120px;
@@ -759,10 +1024,21 @@
 
     .copyright-text { margin: 0; font-size: 0.92rem; color: #cfc4ac; }
 
+    @media (max-width: 1024px) {
+      .center-nav-links { gap: 14px; }
+      .hero-banner-card {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+        text-align: center;
+      }
+      .hero-copy-col { text-align: center; }
+    }
+
     @media (max-width: 768px) {
-      .header-rect-logo-stage { min-height: 185px; padding: 14px 12px; }
-      .logo-rect-frame { height: 155px; padding: 8px 12px; }
-      .header-controls-row { justify-content: center; }
+      .center-nav-links { display: none; }
+      .top-navbar { padding: 10px 14px; }
+      .hero-banner-section { padding: 10px 12px 0; }
+      .phone-mockup, .tablet-mockup { display: none; }
       .presentation-slide { padding: 22px 15px; }
       .client-row-btn,
       .service-row-btn { flex-direction: column; align-items: flex-start; }
@@ -779,12 +1055,39 @@
     <div class="transition-label" id="transitionLabel">جاري فتح الصفحة...</div>
   </div>
 
-  <!-- زر القائمة الجانبية (الثلاث شخطات) -->
-  <button class="menu-toggle" aria-label="فتح وإغلاق القائمة الجانبية" aria-expanded="false" aria-controls="sideNav" id="menuToggle" type="button">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
+  <!-- الهيدر العلوي المطابق للصورة -->
+  <div class="top-navbar-wrap">
+    <header class="top-navbar">
+      <a href="index.html" class="brand-mark-box">
+        <span class="brand-circle-badge">
+          <img src="https://i.imgur.com/cUrzJJq.jpeg" alt="S&F" onerror="this.remove(); this.parentElement.textContent='S&F';">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text-col">
+          <strong>S&amp;F</strong>
+          <span>SMART ADVERTISING</span>
+        </span>
+      </a>
+
+      <nav class="center-nav-links" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="about.html" data-page-transition="من نحن">من نحن</a>
+        <a href="#services-section">خدماتنا</a>
+        <a href="#clients-section">أعمالنا</a>
+        <a href="#articles-section">المدونة</a>
+        <a href="contact.html" data-page-transition="تواصل معنا">تواصل معنا</a>
+      </nav>
+
+      <div class="nav-left-actions">
+        <button type="button" class="lang-switcher-btn" id="langSwitcherBtn" title="تبديل اللغة">AR ⌄</button>
+        <button class="menu-toggle" aria-label="فتح وإغلاق القائمة الجانبية" aria-expanded="false" aria-controls="sideNav" id="menuToggle" type="button">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+  </div>
 
   <nav class="side-nav" id="sideNav" role="navigation" aria-hidden="true">
     <ul>
@@ -800,34 +1103,62 @@
   </nav>
   <div class="overlay" id="overlay"></div>
 
-  <!-- الهيدر: لوغو مستطيل واضح وكامل الحواف + تحته العناوين والروابط -->
-  <header class="rect-logo-header" data-slide-section>
-    <div class="header-rect-logo-stage">
-      <div class="logo-rect-frame">
-        <a href="index.html" aria-label="العودة إلى الصفحة الرئيسية">
-          <img src="https://i.imgur.com/cUrzJJq.jpeg" alt="شعار S&F Smart Advertising">
+  <!-- بانر الهيرو الرئيسي المطابق للصورة -->
+  <section class="hero-banner-section" data-slide-section>
+    <div class="hero-banner-card">
+      <div class="hero-copy-col">
+        <h1>إعلاناتك تبدأ من هنا</h1>
+        <p>نصنع لعلامتك حضوراً مختلفاً.</p>
+        <a href="start.html" class="hero-cta-btn" data-page-transition="ابدأ مشروعك">
+          <span>←</span>
+          <span>ابدأ مشروعك</span>
         </a>
       </div>
-    </div>
 
-    <div class="header-below-logo">
-      <div class="header-titles-group">
-        <h1>S&amp;F SMART ADVERTISING</h1>
-        <p>معك من الفكرة حتى الانتشار — تسويقك يبدأ من هنا</p>
+      <div class="hero-visual-col" aria-hidden="true">
+        <div class="gold-orbit-ring"></div>
+
+        <span class="social-floating-badge badge-ig">◎</span>
+        <span class="social-floating-badge badge-tt">♪</span>
+        <span class="social-floating-badge badge-fb">f</span>
+        <span class="social-floating-badge badge-yt">▶</span>
+
+        <div class="devices-composition">
+          <div class="phone-mockup">
+            <img src="208369.jpg" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="" class="phone-screen-img">
+            <div class="phone-caption-bars">
+              <span></span>
+              <span style="width:70%;"></span>
+            </div>
+          </div>
+
+          <div class="laptop-mockup">
+            <div class="laptop-screen">
+              <div class="laptop-screen-top">
+                <span>S&amp;F ADS</span>
+                <span>▶</span>
+              </div>
+              <div class="megaphone-stage">
+                <span class="megaphone-icon">📢</span>
+              </div>
+              <div class="laptop-timeline-bar"><span></span></div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+
+          <div class="tablet-mockup">
+            <div class="chart-bars-box">
+              <span class="chart-bar" style="height: 36%;"></span>
+              <span class="chart-bar" style="height: 52%;"></span>
+              <span class="chart-bar" style="height: 68%;"></span>
+              <span class="chart-bar" style="height: 85%;"></span>
+              <span class="chart-bar" style="height: 98%;"></span>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <div class="header-controls-row">
-        <nav class="top-header-nav" aria-label="روابط الهيدر العلوية">
-          <a href="#slide-showcase">معرض الأعمال</a>
-          <a href="#clients-section">شركاؤنا</a>
-          <a href="#services-section">حلولنا</a>
-          <a href="#articles-section">المركز المعرفي</a>
-        </nav>
-
-        <button type="button" class="autoplay-top-btn" id="autoplaySlidesBtn">عرض تلقائي</button>
-      </div>
     </div>
-  </header>
+  </section>
 
   <main class="main-wrapper">
     <section id="slide-showcase" class="presentation-slide" data-slide-section>
@@ -1107,6 +1438,14 @@
     overlay.addEventListener('click', () => setNavState(false));
     document.querySelectorAll('.side-nav a').forEach(a => a.addEventListener('click', () => setNavState(false)));
 
+    const langSwitcherBtn = document.getElementById('langSwitcherBtn');
+    const langs = ['AR ⌄', 'TR ⌄', 'EN ⌄'];
+    let langIdx = 0;
+    langSwitcherBtn.addEventListener('click', () => {
+      langIdx = (langIdx + 1) % langs.length;
+      langSwitcherBtn.textContent = langs[langIdx];
+    });
+
     const curtain = document.getElementById('pageTransitionCurtain');
     const transitionLabel = document.getElementById('transitionLabel');
 
@@ -1146,30 +1485,6 @@
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       progressBar.style.width = pct + '%';
     }, { passive: true });
-
-    const autoplayBtn = document.getElementById('autoplaySlidesBtn');
-    let presentationTimer = null;
-    let currentSlideIdx = 0;
-
-    autoplayBtn.addEventListener('click', () => {
-      if (presentationTimer) {
-        clearInterval(presentationTimer);
-        presentationTimer = null;
-        autoplayBtn.classList.remove('playing');
-        autoplayBtn.textContent = 'عرض تلقائي';
-        return;
-      }
-
-      autoplayBtn.classList.add('playing');
-      autoplayBtn.textContent = 'إيقاف العرض';
-      currentSlideIdx = 1;
-      slideSections[currentSlideIdx].scrollIntoView({ behavior: 'smooth' });
-
-      presentationTimer = setInterval(() => {
-        currentSlideIdx = (currentSlideIdx + 1) % slideSections.length;
-        slideSections[currentSlideIdx].scrollIntoView({ behavior: 'smooth' });
-      }, 4200);
-    });
 
     const clientsData = {
       studio_originals: {
