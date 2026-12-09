@@ -84,48 +84,48 @@
       color: var(--gold-light);
     }
 
-    /* الهيدر العلوي المطابق للصورة */
+    /* هيدر يغطي كل أطراف الصفحة مع لوغو أكبر وأيقونات أكبر */
     .top-navbar-wrap {
       position: sticky;
       top: 0;
       z-index: 1080;
       width: 100%;
       background: #0d0e11;
-      border-bottom: 1px solid rgba(223, 176, 62, 0.22);
+      border-bottom: 1.5px solid rgba(223, 176, 62, 0.28);
     }
 
     .top-navbar {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 12px 28px;
+      width: 100%;
+      padding: 14px 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
     }
 
     .brand-mark-box {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       text-decoration: none;
       flex-shrink: 0;
     }
 
     .brand-circle-badge {
-      width: 44px;
-      height: 44px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
-      border: 1.5px solid #d4a638;
+      border: 2px solid #e2b33d;
       background: #14151a;
       color: #f3d078;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.92rem;
+      font-size: 1.15rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      box-shadow: 0 0 16px rgba(226, 179, 61, 0.22);
     }
 
     .brand-circle-badge img {
@@ -137,8 +137,8 @@
 
     .brand-divider {
       width: 1px;
-      height: 28px;
-      background: rgba(255, 255, 255, 0.16);
+      height: 38px;
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .brand-text-col {
@@ -149,30 +149,30 @@
 
     .brand-text-col strong {
       font-family: 'Cairo', sans-serif;
-      font-size: 1rem;
+      font-size: 1.28rem;
       font-weight: 800;
-      color: #f4f1ea;
-      letter-spacing: 0.5px;
+      color: #f7f4ec;
+      letter-spacing: 0.6px;
     }
 
     .brand-text-col span {
-      font-size: 0.68rem;
-      color: #c8be9e;
-      letter-spacing: 0.8px;
+      font-size: 0.8rem;
+      color: #d4c8a6;
+      letter-spacing: 1px;
     }
 
     .center-nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 28px;
     }
 
     .center-nav-links a {
       position: relative;
-      color: #e6e2d8;
+      color: #ece8de;
       text-decoration: none;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.94rem;
+      font-size: 1rem;
       font-weight: 700;
       padding: 6px 2px;
       transition: color 0.2s ease;
@@ -189,7 +189,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 2px;
+      height: 2.5px;
       background: #e2b33d;
       border-radius: 2px;
     }
@@ -197,19 +197,19 @@
     .nav-left-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-shrink: 0;
     }
 
     .lang-switcher-btn {
       background: transparent;
-      color: #f0ece2;
+      color: #f4f0e6;
       border: none;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.92rem;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      padding: 6px 8px;
+      padding: 6px 10px;
       border-radius: 6px;
     }
 
@@ -218,42 +218,42 @@
       background: rgba(255, 255, 255, 0.05);
     }
 
-    /* زر القائمة الجانبية (الـ 3 شخطات) */
+    /* زر القائمة الجانبية (الـ 3 شخطات) بحجم أكبر */
     .menu-toggle {
-      width: 38px;
-      height: 34px;
+      width: 46px;
+      height: 42px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-around;
-      padding: 6px;
-      background: rgba(24, 26, 33, 0.95);
-      border: 1px solid rgba(223, 176, 62, 0.45);
-      border-radius: 8px;
+      padding: 8px;
+      background: rgba(24, 26, 33, 0.96);
+      border: 1.5px solid rgba(223, 176, 62, 0.52);
+      border-radius: 10px;
     }
 
     .menu-toggle span {
       display: block;
-      height: 2px;
+      height: 2.5px;
       width: 100%;
       background-color: var(--gold-light);
       border-radius: 2px;
       transition: transform 0.22s ease, opacity 0.22s ease;
     }
 
-    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
     .menu-toggle.open span:nth-child(2) { opacity: 0; }
-    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
     .side-nav {
       position: fixed;
       top: 0;
       left: 0;
       height: 100vh;
-      width: 275px;
+      width: 280px;
       background: #14151b;
       border-right: 1px solid rgba(223, 176, 62, 0.3);
-      padding-top: 78px;
+      padding-top: 86px;
       transform: translateX(-100%);
       transition: transform 0.24s ease;
       z-index: 1100;
@@ -265,7 +265,7 @@
     .side-nav ul li a {
       color: #f6f4ef;
       text-decoration: none;
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       font-weight: 700;
       padding: 13px 24px;
       display: block;
@@ -288,38 +288,37 @@
 
     .overlay.active { display: block; }
 
-    /* بانر الهيرو الرئيسي المطابق للصورة */
+    /* بانر الهيرو يغطي كل الأطراف وبنفس التكوين والأيقونات الكبيرة */
     .hero-banner-section {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 14px 28px 0;
+      width: 100%;
+      padding: 0;
     }
 
     .hero-banner-card {
       position: relative;
       width: 100%;
-      min-height: 360px;
-      border-radius: 18px;
+      min-height: 430px;
+      border-radius: 0;
       overflow: hidden;
-      background: radial-gradient(circle at 72% 45%, #3d2c0a 0%, #17140d 45%, #0c0c0e 100%);
-      border: 1px solid rgba(223, 176, 62, 0.28);
+      background: radial-gradient(circle at 72% 45%, #46320b 0%, #19150d 48%, #0b0b0d 100%);
+      border-bottom: 1.5px solid rgba(223, 176, 62, 0.32);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
+      grid-template-columns: 1fr 1.1fr;
       align-items: center;
-      padding: 36px 44px;
-      gap: 24px;
+      padding: 44px 56px;
+      gap: 32px;
     }
 
     .hero-banner-card::before {
       content: "";
       position: absolute;
-      top: -40px;
-      right: -60px;
-      width: 240px;
-      height: 150%;
+      top: -45px;
+      right: -70px;
+      width: 270px;
+      height: 155%;
       border-radius: 50%;
-      border: 6px solid rgba(226, 179, 61, 0.65);
+      border: 7px solid rgba(226, 179, 61, 0.72);
       transform: rotate(-22deg);
       pointer-events: none;
     }
@@ -331,34 +330,34 @@
     }
 
     .hero-copy-col h1 {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       font-family: 'Cairo', sans-serif;
-      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-size: clamp(2.3rem, 4.6vw, 3.5rem);
       font-weight: 800;
       color: #ffffff;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .hero-copy-col p {
-      margin: 0 0 22px;
-      font-size: clamp(1rem, 1.8vw, 1.3rem);
-      color: #dcd7cc;
+      margin: 0 0 26px;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      color: #e2ddd2;
       font-weight: 500;
     }
 
     .hero-cta-btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      background: linear-gradient(180deg, #e5b842 0%, #a97814 100%);
+      gap: 12px;
+      background: linear-gradient(180deg, #e7ba44 0%, #a57410 100%);
       color: #141109;
       text-decoration: none;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 800;
-      padding: 11px 28px;
-      border-radius: 10px;
-      box-shadow: 0 6px 18px rgba(212, 166, 56, 0.35);
+      padding: 13px 34px;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(212, 166, 56, 0.38);
       transition: transform 0.2s ease, filter 0.2s ease;
     }
 
@@ -373,17 +372,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 270px;
+      min-height: 320px;
     }
 
     .gold-orbit-ring {
       position: absolute;
-      width: 96%;
-      height: 145px;
-      border: 2px solid rgba(242, 201, 92, 0.72);
+      width: 98%;
+      height: 175px;
+      border: 2.5px solid rgba(242, 201, 92, 0.78);
       border-radius: 50%;
       transform: rotate(-12deg);
-      box-shadow: 0 0 18px rgba(226, 179, 61, 0.25);
+      box-shadow: 0 0 22px rgba(226, 179, 61, 0.28);
       pointer-events: none;
     }
 
@@ -392,18 +391,18 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       z-index: 3;
     }
 
     .phone-mockup {
-      width: 66px;
-      height: 132px;
+      width: 82px;
+      height: 158px;
       background: #141519;
-      border: 2px solid #8a8f98;
-      border-radius: 12px;
-      padding: 5px;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.65);
+      border: 2.5px solid #969ba5;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.68);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -411,46 +410,46 @@
 
     .phone-screen-img {
       width: 100%;
-      height: 76px;
-      border-radius: 6px;
+      height: 94px;
+      border-radius: 8px;
       object-fit: cover;
       display: block;
     }
 
     .phone-caption-bars {
       background: #f4f4f6;
-      border-radius: 5px;
-      padding: 4px;
+      border-radius: 6px;
+      padding: 5px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .phone-caption-bars span {
-      height: 3px;
-      background: #d0d3da;
+      height: 3.5px;
+      background: #cfd3dc;
       border-radius: 2px;
       display: block;
     }
 
     .laptop-mockup {
-      width: 225px;
+      width: 270px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
     .laptop-screen {
-      width: 205px;
-      height: 134px;
+      width: 244px;
+      height: 162px;
       background: #121318;
-      border: 4px solid #2b2d34;
-      border-radius: 10px 10px 0 0;
-      padding: 8px;
+      border: 4px solid #2e3038;
+      border-radius: 12px 12px 0 0;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
     }
 
     .laptop-screen-top {
@@ -459,15 +458,15 @@
       justify-content: space-between;
       color: #f3d078;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.85rem;
       font-weight: 800;
     }
 
     .megaphone-stage {
       flex: 1;
-      margin: 5px 0;
-      border-radius: 6px;
-      background: radial-gradient(circle, rgba(226, 179, 61, 0.28), rgba(18, 19, 24, 0.95));
+      margin: 6px 0;
+      border-radius: 8px;
+      background: radial-gradient(circle, rgba(226, 179, 61, 0.34), rgba(18, 19, 24, 0.96));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -475,14 +474,14 @@
       overflow: hidden;
     }
 
-    .megaphone-icon {
-      font-size: 2.2rem;
-      transform: rotate(-18deg);
-      filter: drop-shadow(0 0 10px rgba(242, 201, 92, 0.8));
+    .megaphone-svg {
+      width: 74px;
+      height: 74px;
+      filter: drop-shadow(0 0 12px rgba(242, 201, 92, 0.85));
     }
 
     .laptop-timeline-bar {
-      height: 6px;
+      height: 7px;
       background: rgba(255, 255, 255, 0.16);
       border-radius: 999px;
       overflow: hidden;
@@ -490,74 +489,78 @@
 
     .laptop-timeline-bar span {
       display: block;
-      width: 58%;
+      width: 62%;
       height: 100%;
       background: #e5b842;
     }
 
     .laptop-base {
-      width: 228px;
-      height: 9px;
-      background: linear-gradient(90deg, #7c828d, #cfd4de, #7c828d);
-      border-radius: 0 0 10px 10px;
+      width: 272px;
+      height: 11px;
+      background: linear-gradient(90deg, #7c828d, #d8dde6, #7c828d);
+      border-radius: 0 0 12px 12px;
     }
 
     .tablet-mockup {
-      width: 96px;
-      height: 128px;
+      width: 116px;
+      height: 152px;
       background: #141519;
-      border: 3px solid #353841;
-      border-radius: 10px;
-      padding: 6px;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6);
+      border: 3.5px solid #353841;
+      border-radius: 12px;
+      padding: 7px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.65);
       display: flex;
       align-items: flex-end;
     }
 
     .chart-bars-box {
       width: 100%;
-      height: 96px;
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: 6px;
-      padding: 8px 6px 4px;
+      height: 116px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 7px;
+      padding: 9px 7px 5px;
       display: flex;
       align-items: flex-end;
       justify-content: space-around;
-      gap: 4px;
+      gap: 5px;
     }
 
     .chart-bar {
       flex: 1;
-      border-radius: 3px 3px 0 0;
+      border-radius: 4px 4px 0 0;
       background: linear-gradient(180deg, #f5d376, #a87612);
     }
 
+    /* أيقونات المنصات الكبيرة في البانر */
     .social-floating-badge {
       position: absolute;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(145deg, #f3ce6f, #9e6d10);
-      color: #161209;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 800;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #f5d276, #9d6c10);
+      color: #151109;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
       z-index: 4;
     }
 
-    .badge-ig { top: 22px; left: 58%; }
-    .badge-tt { bottom: 42px; left: 16%; }
-    .badge-fb { top: 38px; right: 10px; }
-    .badge-yt { bottom: 38px; right: 6px; }
+    .social-floating-badge svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+    }
+
+    .badge-ig { top: 18px; left: 56%; }
+    .badge-tt { bottom: 38px; left: 13%; }
+    .badge-fb { top: 34px; right: 12px; }
+    .badge-yt { bottom: 34px; right: 8px; }
 
     .main-wrapper {
-      max-width: 1120px;
-      margin: 26px auto 32px;
-      padding: 0 16px;
+      max-width: 1180px;
+      margin: 28px auto 34px;
+      padding: 0 18px;
     }
 
     .presentation-slide {
@@ -963,72 +966,86 @@
       color: #3c2b0e;
     }
 
+    /* فوتر بأيقونات سوشل ميديا دائرية كبيرة وواضحة مطابقة للصورة الثانية */
     footer.site-footer {
+      width: 100%;
       background: #121318;
       color: #f3ede0;
-      padding: 28px 18px 24px;
+      padding: 34px 20px 28px;
       margin-top: 32px;
-      border-top: 1px solid rgba(223, 176, 62, 0.3);
+      border-top: 1.5px solid rgba(223, 176, 62, 0.32);
       text-align: center;
     }
 
-    .calm-social-row {
+    .ringed-social-row {
       display: flex;
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 18px;
+      margin-bottom: 16px;
     }
 
-    .calm-circle-icon {
-      width: 46px;
-      height: 46px;
+    .ringed-circle-icon {
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
+      background: #eef1f5;
+      color: #17181c;
+      border: 4px solid #17181c;
+      box-shadow: 0 0 0 2px #d8dde6, 0 8px 18px rgba(0, 0, 0, 0.35);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
-    .calm-circle-icon:hover { transform: translateY(-2px); opacity: 0.92; }
-    .calm-circle-icon.fb { background: #3b5998; color: #f4f7fb; }
-    .calm-circle-icon.ig { background: #9c5a7e; color: #fdf6fa; }
-    .calm-circle-icon.tt { background: #343a46; color: #eceff4; }
-    .calm-circle-icon.wa { background: #3f7d58; color: #f4fbf7; }
+    .ringed-circle-icon:hover {
+      transform: translateY(-3px) scale(1.04);
+      background: #ffffff;
+    }
 
-    .whatsapp-float-calm {
+    .ringed-circle-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+
+    .whatsapp-float-ringed {
       position: fixed;
-      bottom: 18px;
-      left: 18px;
-      width: 50px;
-      height: 50px;
+      bottom: 20px;
+      left: 20px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      background: #3f7d58;
-      color: #f4fbf7;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 800;
+      background: #eef1f5;
+      color: #17181c;
+      border: 4px solid #17181c;
+      box-shadow: 0 0 0 2px #e2b33d, 0 10px 22px rgba(0, 0, 0, 0.45);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
       z-index: 1050;
+      transition: transform 0.2s ease;
     }
 
-    .copyright-text { margin: 0; font-size: 0.92rem; color: #cfc4ac; }
+    .whatsapp-float-ringed:hover { transform: scale(1.06); }
 
-    @media (max-width: 1024px) {
+    .whatsapp-float-ringed svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+    }
+
+    .copyright-text { margin: 0; font-size: 0.96rem; color: #d5cbb4; }
+
+    @media (max-width: 1080px) {
       .center-nav-links { gap: 14px; }
       .hero-banner-card {
         grid-template-columns: 1fr;
-        padding: 28px 22px;
+        padding: 34px 24px;
         text-align: center;
       }
       .hero-copy-col { text-align: center; }
@@ -1036,9 +1053,11 @@
 
     @media (max-width: 768px) {
       .center-nav-links { display: none; }
-      .top-navbar { padding: 10px 14px; }
-      .hero-banner-section { padding: 10px 12px 0; }
+      .top-navbar { padding: 12px 16px; }
+      .brand-circle-badge { width: 52px; height: 52px; }
+      .brand-text-col strong { font-size: 1.08rem; }
       .phone-mockup, .tablet-mockup { display: none; }
+      .ringed-circle-icon { width: 54px; height: 54px; }
       .presentation-slide { padding: 22px 15px; }
       .client-row-btn,
       .service-row-btn { flex-direction: column; align-items: flex-start; }
@@ -1055,7 +1074,7 @@
     <div class="transition-label" id="transitionLabel">جاري فتح الصفحة...</div>
   </div>
 
-  <!-- الهيدر العلوي المطابق للصورة -->
+  <!-- الهيدر العلوي ممتد لكامل الأطراف مع لوغو أكبر وأيقونات أكبر -->
   <div class="top-navbar-wrap">
     <header class="top-navbar">
       <a href="index.html" class="brand-mark-box">
@@ -1103,7 +1122,7 @@
   </nav>
   <div class="overlay" id="overlay"></div>
 
-  <!-- بانر الهيرو الرئيسي المطابق للصورة -->
+  <!-- بانر الهيرو الرئيسي ممتد لكامل الأطراف مع أيقونات أكبر -->
   <section class="hero-banner-section" data-slide-section>
     <div class="hero-banner-card">
       <div class="hero-copy-col">
@@ -1118,17 +1137,32 @@
       <div class="hero-visual-col" aria-hidden="true">
         <div class="gold-orbit-ring"></div>
 
-        <span class="social-floating-badge badge-ig">◎</span>
-        <span class="social-floating-badge badge-tt">♪</span>
-        <span class="social-floating-badge badge-fb">f</span>
-        <span class="social-floating-badge badge-yt">▶</span>
+        <!-- أيقونة إنستغرام -->
+        <span class="social-floating-badge badge-ig">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        </span>
+
+        <!-- أيقونة تيك توك -->
+        <span class="social-floating-badge badge-tt">
+          <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        </span>
+
+        <!-- أيقونة فيسبوك -->
+        <span class="social-floating-badge badge-fb">
+          <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </span>
+
+        <!-- أيقونة يوتيوب -->
+        <span class="social-floating-badge badge-yt">
+          <svg viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
+        </span>
 
         <div class="devices-composition">
           <div class="phone-mockup">
             <img src="208369.jpg" onerror="this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="" class="phone-screen-img">
             <div class="phone-caption-bars">
               <span></span>
-              <span style="width:70%;"></span>
+              <span style="width:72%;"></span>
             </div>
           </div>
 
@@ -1139,7 +1173,12 @@
                 <span>▶</span>
               </div>
               <div class="megaphone-stage">
-                <span class="megaphone-icon">📢</span>
+                <svg class="megaphone-svg" viewBox="0 0 64 64" fill="none">
+                  <path d="M10 34L44 18V48L10 34Z" fill="#f5d276" stroke="#9e6c10" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M18 37L23 52H31L27 40" fill="#d4a024" stroke="#8a5c0a" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M49 23C52.5 26.5 52.5 39.5 49 43" stroke="#fce29c" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M55 18C60.5 24 60.5 42 55 48" stroke="#e5b842" stroke-width="3" stroke-linecap="round"/>
+                </svg>
               </div>
               <div class="laptop-timeline-bar"><span></span></div>
             </div>
@@ -1367,17 +1406,46 @@
     </div>
   </div>
 
+  <!-- فوتر بأيقونات السوشل ميديا الدائرية المطابقة للصورة الثانية -->
   <footer class="site-footer">
-    <div class="calm-social-row">
-      <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener" class="calm-circle-icon fb" aria-label="فيسبوك">FB</a>
-      <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener" class="calm-circle-icon ig" aria-label="إنستغرام">IG</a>
-      <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener" class="calm-circle-icon tt" aria-label="تيك توك">TT</a>
-      <a href="https://wa.me/+905340389162" target="_blank" rel="noopener" class="calm-circle-icon wa" aria-label="واتساب">WA</a>
+    <div class="ringed-social-row">
+      <!-- فيسبوك -->
+      <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener" class="ringed-circle-icon" aria-label="فيسبوك">
+        <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+      </a>
+
+      <!-- يوتيوب -->
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="ringed-circle-icon" aria-label="يوتيوب">
+        <svg viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
+      </a>
+
+      <!-- واتساب -->
+      <a href="https://wa.me/+905340389162" target="_blank" rel="noopener" class="ringed-circle-icon" aria-label="واتساب">
+        <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.21c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.235 8.235 0 0 1-1.26-4.4c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.188 8.188 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.2 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
+      </a>
+
+      <!-- إنستغرام -->
+      <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener" class="ringed-circle-icon" aria-label="إنستغرام">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+      </a>
+
+      <!-- تيك توك -->
+      <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener" class="ringed-circle-icon" aria-label="تيك توك">
+        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+      </a>
+
+      <!-- تيليغرام -->
+      <a href="https://t.me/" target="_blank" rel="noopener" class="ringed-circle-icon" aria-label="تيليغرام">
+        <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.3 1.4.18 1.14 1.29l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-2 1.93c-.22.22-.41.41-.84.41z"/></svg>
+      </a>
     </div>
     <p class="copyright-text">© 2026 جميع الحقوق محفوظة لـ S&amp;F Smart Advertising</p>
   </footer>
 
-  <a href="https://wa.me/+905340389162" target="_blank" rel="noopener" class="whatsapp-float-calm" aria-label="تواصل عبر واتساب">WA</a>
+  <!-- زر واتساب عائم كبير بنفس الطابع الدائري -->
+  <a href="https://wa.me/+905340389162" target="_blank" rel="noopener" class="whatsapp-float-ringed" aria-label="تواصل عبر واتساب">
+    <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.21c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.235 8.235 0 0 1-1.26-4.4c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.188 8.188 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.2 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
+  </a>
 
   <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
