@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>خدماتنا - S&F Smart Advertising</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom right, #fff8e1, #fceabb);
+      color: #3e3e3e;
+      direction: rtl;
+    }
+
+    .services-section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .services-section h2 {
+      font-size: 38px;
+      margin-bottom: 10px;
+      color: #b8860b;
+    }
+
+    .services-section p {
+      font-size: 20px;
+      margin-bottom: 40px;
+      color: #6a5e39;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: #fffef8;
+      border: 1px solid #e6d8b3;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(184, 134, 11, 0.1);
+      padding: 30px 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(184, 134, 11, 0.15);
+    }
+
+    .service-icon {
+      font-size: 40px;
+      color: #b8860b;
+      margin-bottom: 15px;
+    }
+
+    .service-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #a67c00;
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 16px;
+      color: #5a4b1e;
+    }
+
+    button {
+      background-color: #b8860b;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      font-size: 16px;
+      margin: 40px auto;
+      display: block;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #a37405;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html"></a>
+      <a href="about.html"></a>
+      <a href="connect.html"> </a>
+      <a href="portfolio.html"></a>
+      <a href="services.html"></a>
+    </nav>
+  </header>
+
+  <section class="services-section" id="services">
+    <h2>خدماتنا</h2>
+    <p>نقدم حلولًا تسويقية ذكية لمساعدتك على التميز في السوق الرقمي.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <div class="service-title">تصميم الجرافيك</div>
+        <div class="service-desc">نصمم هويتك البصرية بطريقة تعبر عن علامتك التجارية باحترافية.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <div class="service-title">إدارة منصات التواصل</div>
+        <div class="service-desc">نساعدك على بناء حضور قوي وفعّال عبر فيسبوك، إنستغرام، وغيرها.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">💡</div>
+        <div class="service-title">الحملات الإعلانية</div>
+        <div class="service-desc">نُطلق حملات إعلانية مدروسة للوصول إلى جمهورك المستهدف بدقة.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📝</div>
+        <div class="service-title">كتابة المحتوى</div>
+        <div class="service-desc">نكتب محتوى إبداعي يلامس جمهورك ويعزز من تفاعلهم معك.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <div class="service-title">تصميم المواقع</div>
+        <div class="service-desc">نصمم مواقع عصرية وسريعة الاستجابة تعكس احترافية شركتك.</div>
+      </div>
+    </div>
+  </section>
+
+  <button onclick="history.back()">رجوع</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
