@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نقطة الانطلاق — S&amp;F Smart Advertising</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="images/sf-logo.jpeg" type="image/jpeg">
+
+  <style>
+    :root {
+      --gold-royal: #caa23a;
+      --gold-soft: #e6c66b;
+      --olive-gold: #4b450d;
+      --olive-mid: #2f2b08;
+      --bg-obsidian: #070602;
+      --surface-panel: linear-gradient(155deg, #1b1806 0%, #100e04 55%, #090803 100%);
+      --surface-card: linear-gradient(160deg, #242008 0%, #131105 100%);
+      --surface-card-hover: linear-gradient(160deg, #332d0c 0%, #1a1706 100%);
+      --text-ivory: #f8f5ec;
+      --text-champagne: #ddd3b6;
+      --text-muted-gold: #b7aa83;
+      --border-subtle: rgba(202, 162, 58, 0.28);
+      --border-active: rgba(230, 198, 107, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: 17px;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-obsidian);
+      background-image: radial-gradient(circle at 20% 12%, rgba(75, 69, 13, 0.34) 0%, rgba(10, 9, 4, 0.94) 58%, #050402 100%);
+      color: var(--text-ivory);
+      line-height: 1.8;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .click-ripple-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2500;
+      overflow: hidden;
+    }
+
+    .click-ripple-ring {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-soft);
+      background: radial-gradient(circle, rgba(202, 162, 58, 0.4) 0%, rgba(75, 69, 13, 0.1) 65%, transparent 100%);
+      box-shadow: 0 0 18px rgba(202, 162, 58, 0.45);
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0.95;
+      animation: cornerRippleExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cornerRippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(5.4); opacity: 0; }
+    }
+
+    /* الهيدر العلوي المتناسق مع الرئيسية */
+    .top-navbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 1080;
+      width: 100%;
+      background: rgba(10, 9, 4, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .top-navbar {
+      width: 100%;
+      padding: 13px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-mark-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-circle-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-royal);
+      background: #171508;
+      color: var(--gold-soft);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 16px rgba(202, 162, 58, 0.22);
+    }
+
+    .brand-circle-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 34px;
+      background: rgba(248, 245, 236, 0.18);
+    }
+
+    .brand-text-col {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text-col strong {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text-ivory);
+    }
+
+    .brand-text-col span {
+      font-size: 0.76rem;
+      color: var(--text-champagne);
+      letter-spacing: 1px;
+    }
+
+    /* روابط ربط بعناوين الصفحة الرئيسية */
+    .quick-home-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .quick-home-links a {
+      color: #efeada;
+      text-decoration: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .quick-home-links a:hover {
+      color: var(--gold-soft);
+      background: rgba(202, 162, 58, 0.14);
+      border-color: var(--border-subtle);
+    }
+
+    .home-return-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%);
+      color: var(--text-ivory);
+      border: 1px solid var(--border-active);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 10px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .home-return-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    /* البانر الافتتاحي للصفحة */
+    .start-hero-wrap {
+      max-width: 1120px;
+      margin: 34px auto 0;
+      padding: 0 18px;
+    }
+
+    .start-hero-box {
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(75, 69, 13, 0.56) 0%, rgba(36, 33, 7, 0.24) 48%, transparent 76%),
+        var(--surface-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      padding: 46px 28px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(230, 198, 107, 0.15);
+      overflow: hidden;
+    }
+
+    .start-hero-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 12%;
+      left: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--gold-royal);
+      margin-bottom: 8px;
+    }
+
+    .start-hero-box h1 {
+      margin: 0 auto 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+      font-weight: 900;
+      color: var(--gold-soft);
+      width: fit-content;
+    }
+
+    .start-hero-box h1::after {
+      content: "";
+      display: block;
+      width: 74px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--olive-gold), var(--gold-soft), var(--olive-gold));
+      margin: 10px auto 0;
+      border-radius: 999px;
+    }
+
+    .start-hero-box p {
+      margin: 0 auto 26px;
+      max-width: 720px;
+      font-size: 1.06rem;
+      color: var(--text-champagne);
+      line-height: 1.85;
+    }
+
+    .start-hero-box p strong {
+      color: var(--gold-soft);
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .gold-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%);
+      color: var(--text-ivory);
+      border: 1px solid var(--border-active);
+      padding: 12px 26px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-action-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .dark-outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(23, 21, 8, 0.9);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .dark-outline-btn:hover {
+      border-color: var(--border-active);
+      background: rgba(47, 43, 8, 0.65);
+    }
+
+    /* الأقسام الداخلية */
+    .start-wrapper {
+      max-width: 1120px;
+      margin: 28px auto 52px;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-card-panel {
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(75, 69, 13, 0.42) 0%, rgba(36, 33, 7, 0.16) 46%, transparent 74%),
+        var(--surface-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      padding: 38px 28px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(230, 198, 107, 0.14);
+      overflow: hidden;
+    }
+
+    .section-card-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 12%;
+      left: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    }
+
+    .block-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .block-heading h2 {
+      margin: 0 auto;
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+      font-weight: 800;
+      color: var(--gold-soft);
+      width: fit-content;
+    }
+
+    .block-heading h2::after {
+      content: "";
+      display: block;
+      width: 62px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--olive-gold), var(--gold-soft), var(--olive-gold));
+      margin: 8px auto 0;
+      border-radius: 999px;
+    }
+
+    .four-col-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .pillar-card.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pillar-card.animated:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-active);
+      background: var(--surface-card-hover);
+    }
+
+    .pillar-icon-box {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(230, 198, 107, 0.25) 0%, transparent 65%),
+        linear-gradient(150deg, #2c270a 0%, #151205 100%);
+      border: 1.5px solid rgba(230, 198, 107, 0.56);
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48);
+    }
+
+    .pillar-icon-box svg {
+      width: 28px;
+      height: 28px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      fill: none;
+    }
+
+    .pillar-card h3 {
+      margin: 0 0 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-champagne);
+      line-height: 1.72;
+    }
+
+    .bottom-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    footer.site-footer {
+      width: 100%;
+      background: #0a0905;
+      color: var(--text-ivory);
+      padding: 28px 20px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .copyright-text {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted-gold);
+    }
+
+    @media (max-width: 1024px) {
+      .quick-home-links { display: none; }
+      .four-col-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .four-col-grid { grid-template-columns: 1fr; }
+      .top-navbar { padding: 12px 16px; }
+      .start-hero-box,
+      .section-card-panel { padding: 28px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="click-ripple-layer" id="clickRippleLayer" aria-hidden="true"></div>
+
+  <div class="top-navbar-wrap">
+    <header class="top-navbar">
+      <a href="index.html" class="brand-mark-box">
+        <span class="brand-circle-badge">
+          <img src="images/sf-logo.jpeg" alt="S&F" onerror="this.onerror=null; this.src='https://i.imgur.com/cUrzJJq.jpeg';">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text-col">
+          <strong>S&amp;F</strong>
+          <span>SMART ADVERTISING</span>
+        </span>
+      </a>
+
+      <!-- ارتباط مباشر بأقسام وعناوين الصفحة الرئيسية -->
+      <nav class="quick-home-links" aria-label="روابط الصفحة الرئيسية">
+        <a href="index.html#clients-section">شركاء النجاح</a>
+        <a href="index.html#showcase-section">مقتطفات بصرية</a>
+        <a href="index.html#why-us-section">القيمة المضافة</a>
+        <a href="index.html#services-section">نطاق التخصصات</a>
+        <a href="index.html#methodology-section">مراحل التنفيذ</a>
+        <a href="index.html#articles-section">المركز المعرفي</a>
+        <a href="index.html#contact-cta-section">خطوتك القادمة</a>
+      </nav>
+
+      <a href="index.html" class="home-return-btn">الرئيسية ←</a>
+    </header>
+  </div>
+
+  <div class="start-hero-wrap">
+    <section class="start-hero-box">
+      <span class="hero-kicker">S&amp;F Smart Advertising</span>
+      <h1>نقطة الانطلاق وبناء الحضور الرقمي</h1>
+      <p>ابدأ رحلتك بمنهجية واضحة تجمع بين الهوية البصرية المتماسكة والوجود الرقمي المنظم عبر <strong>عروضنا التسويقية</strong> المصممة لدعم نمو مشروعك.</p>
+      <div class="hero-cta-group">
+        <a href="packages.html" class="gold-action-btn">تصفح العروض التسويقية ←</a>
+        <a href="index.html#services-section" class="dark-outline-btn">نطاق التخصصات</a>
+        <a href="index.html#contact-cta-section" class="dark-outline-btn">خطوتك القادمة</a>
+      </div>
+    </section>
+  </div>
+
+  <main class="start-wrapper">
+    <!-- عناصر الانطلاق -->
+    <section class="section-card-panel" id="starter-pillars">
+      <div class="block-heading">
+        <h2>عناصر الانطلاقة المتكاملة</h2>
+      </div>
+      <div class="four-col-grid">
+        <article class="pillar-card">
+          <div class="pillar-icon-box" aria-hidden="true"><i data-lucide="globe"></i></div>
+          <h3>منصة رقمية واضحة</h3>
+          <p>واجهة تعريفية منظمة وسريعة تعكس شخصية علامتك وتسهل وصول العملاء إلى خدماتك.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon-box" aria-hidden="true"><i data-lucide="compass"></i></div>
+          <h3>خطة حضور متناسقة</h3>
+          <p>توجيه المحتوى والقنوات الرقمية وفق رؤية عملية تخدم أهداف نشاطك وتخاطب جمهورك.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon-box" aria-hidden="true"><i data-lucide="palette"></i></div>
+          <h3>مخرجات بصرية متقنة</h3>
+          <p>تصاميم وعناصر مرئية تحافظ على اتساق الهوية البصرية وتبرز تميز مشروعك.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon-box" aria-hidden="true"><i data-lucide="megaphone"></i></div>
+          <h3>حملات موجهة</h3>
+          <p>إدارة وتنفيذ الحملات الترويجية بصورة مدروسة لدعم الوصول والاستفسارات المباشرة.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- معايير العمل والالتزام -->
+    <section class="section-card-panel" id="starter-standards">
+      <div class="block-heading">
+        <h2>معايير العمل والالتزام</h2>
+      </div>
+      <div class="four-col-grid">
+        <article class="pillar-card">
+          <div class="pillar-icon-box" aria-hidden="true"><i data-lucide="zap"></i></div>
+          <h3>أداء واستجابة عالية</h3>
+          <p>بنية رقمية سريعة ومستقرة تمنح الزوار تجربة تصفح سلسة على مختلف الشاشات.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon-box" aria-hidden="true"><i data-lucide="bar-chart-3"></i></div>
+          <h3>متابعة ومؤشرات أداء</h3>
+          <p>قراءة مستمرة للتفاعل والوصول وحركة الزوار لدعم قرارات التحسين والتطوير.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon-box" aria-hidden="true"><i data-lucide="clock"></i></div>
+          <h3>انضباط في المواعيد</h3>
+          <p>التزام واضح بمراحل التسليم والجدول الزمني المتفق عليه مع الحفاظ على الدقة.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon-box" aria-hidden="true"><i data-lucide="shield-check"></i></div>
+          <h3>تعاون ومواءمة مستمرة</h3>
+          <p>مراجعة وتعديل المخرجات بتعاون مباشر حتى تتحقق الرؤية المطلوبة لعلامتك.</p>
+        </article>
+      </div>
+
+      <div class="bottom-nav-strip">
+        <a href="index.html#clients-section" class="dark-outline-btn">شركاء النجاح</a>
+        <a href="index.html#showcase-section" class="dark-outline-btn">مقتطفات بصرية</a>
+        <a href="index.html#why-us-section" class="dark-outline-btn">القيمة المضافة</a>
+        <a href="index.html#methodology-section" class="dark-outline-btn">مراحل التنفيذ</a>
+        <a href="index.html#articles-section" class="dark-outline-btn">المركز المعرفي</a>
+        <a href="index.html" class="gold-action-btn">العودة إلى الرئيسية ←</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="copyright-text">© 2026 جميع الحقوق محفوظة لـ S&amp;F Smart Advertising</p>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+
+    const clickRippleLayer = document.getElementById('clickRippleLayer');
+    document.addEventListener('pointerdown', e => {
+      if (!clickRippleLayer) return;
+      const ring = document.createElement('span');
+      ring.className = 'click-ripple-ring';
+      ring.style.left = `${e.clientX}px`;
+      ring.style.top = `${e.clientY}px`;
+      clickRippleLayer.appendChild(ring);
+      ring.addEventListener('animationend', () => ring.remove(), { once: true });
+    }, { passive: true });
+
+    const pillarCards = Array.from(document.querySelectorAll('.pillar-card'));
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animated');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      pillarCards.forEach(card => obs.observe(card));
+    } else {
+      pillarCards.forEach(card => card.classList.add('animated'));
+    }
+  </script>
+</body>
+</html>
