@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S&amp;F Smart Advertising — وكالة التسويق وتطوير العلامات التجارية</title>
+  <title>S&amp;F Smart Advertising — متخصصون في حلول وتطوير الأعمال والشركات</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
-  <link rel="shortcut icon" href="images/sf-logo.jpeg" type="image/jpeg">
+  <link rel="shortcut icon" href="images/sf gold logo.png" type="image/png">
 
   <style>
     :root {
-      /* باليت التدرج الملكي الفخم المتناغم (الأسود الفحمي + الزيتوني الذهبي + الذهبي المعدني) */
       --gold-royal: #caa23a;
       --gold-soft: #e6c66b;
       --olive-gold: #4b450d;
@@ -44,11 +43,8 @@
       overflow-x: hidden;
     }
 
-    section[id], header[id] {
-      scroll-margin-top: 96px;
-    }
+    section[id], header[id] { scroll-margin-top: 96px; }
 
-    /* خلفية particles.js المتحركة */
     #particles-js {
       position: fixed;
       inset: 0;
@@ -59,1479 +55,459 @@
       pointer-events: none;
     }
 
-    /* تأثير النقر التفاعلي في أي زاوية من الموقع */
-    .click-ripple-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2500;
-      overflow: hidden;
-    }
-
+    .click-ripple-layer { position: fixed; inset: 0; pointer-events: none; z-index: 2500; overflow: hidden; }
     .click-ripple-ring {
-      position: fixed;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
+      position: fixed; width: 24px; height: 24px; border-radius: 50%;
       border: 2px solid var(--gold-soft);
       background: radial-gradient(circle, rgba(202, 162, 58, 0.4) 0%, rgba(75, 69, 13, 0.1) 65%, transparent 100%);
-      box-shadow: 0 0 18px rgba(202, 162, 58, 0.45);
-      transform: translate(-50%, -50%) scale(0.2);
-      opacity: 0.95;
+      transform: translate(-50%, -50%) scale(0.2); opacity: 0.95;
       animation: cornerRippleExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-
     @keyframes cornerRippleExpand {
       0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.95; }
       100% { transform: translate(-50%, -50%) scale(5.4); opacity: 0; }
     }
 
-    /* شريط تقدم القراءة العلوي */
     .presentation-progress {
-      position: fixed;
-      top: 0;
-      right: 0;
-      height: 3.5px;
-      width: 0%;
+      position: fixed; top: 0; right: 0; height: 3.5px; width: 0%;
       background: linear-gradient(90deg, var(--olive-gold), var(--gold-royal), var(--gold-soft));
-      z-index: 2000;
-      transition: width 0.08s linear;
+      z-index: 2000; transition: width 0.08s linear;
     }
 
-    /* الهيدر العلوي ممتد لكامل الأطراف */
     .top-navbar-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 1080;
-      width: 100%;
-      background: rgba(10, 9, 4, 0.96);
-      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 1080; width: 100%;
+      background: rgba(10, 9, 4, 0.96); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-subtle);
     }
-
-    .top-navbar {
-      width: 100%;
-      padding: 13px 36px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+    .top-navbar { width: 100%; padding: 10px 36px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand-mark-box { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .brand-cutout-logo { height: 54px; width: auto; max-width: 78px; object-fit: contain; display: block; }
+    .brand-stacked-logo { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+    .brand-stacked-logo strong {
+      font-family: 'Cairo', sans-serif; font-size: 1.48rem; font-weight: 900; letter-spacing: 1.5px;
+      background: linear-gradient(180deg, #fff1bd 0%, var(--gold-soft) 48%, var(--gold-royal) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
+    .brand-stacked-logo span { font-family: 'Cairo', sans-serif; font-size: 0.7rem; font-weight: 800; color: var(--gold-soft); letter-spacing: 1.8px; margin-top: 2px; }
 
-    .brand-mark-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-
-    .brand-circle-badge {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      border: 2px solid var(--gold-royal);
-      background: #171508;
-      color: var(--gold-soft);
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      box-shadow: 0 0 16px rgba(202, 162, 58, 0.22);
-    }
-
-    .brand-circle-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand-divider {
-      width: 1px;
-      height: 36px;
-      background: rgba(248, 245, 236, 0.18);
-    }
-
-    .brand-text-col {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-text-col strong {
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.28rem;
-      font-weight: 800;
-      color: var(--text-ivory);
-      letter-spacing: 0.6px;
-    }
-
-    .brand-text-col span {
-      font-size: 0.78rem;
-      color: var(--text-champagne);
-      letter-spacing: 1px;
-    }
-
-    .center-nav-links {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
+    .center-nav-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
     .center-nav-links a {
-      color: #efeada;
-      text-decoration: none;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.93rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-      transition: color 0.2s ease, background-color 0.2s ease;
+      color: #efeada; text-decoration: none; font-family: 'Cairo', sans-serif; font-size: 0.92rem; font-weight: 700;
+      padding: 6px 10px; border-radius: 8px; white-space: nowrap; transition: color 0.2s ease, background-color 0.2s ease;
     }
+    .center-nav-links a:hover, .center-nav-links a.active { color: var(--gold-soft); background: rgba(202, 162, 58, 0.14); }
 
-    .center-nav-links a:hover,
-    .center-nav-links a.active {
-      color: var(--gold-soft);
-      background: rgba(202, 162, 58, 0.14);
-    }
-
-    .nav-left-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .lang-switcher-btn {
-      background: transparent;
-      color: var(--text-ivory);
-      border: 1px solid transparent;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 6px 10px;
-      border-radius: 6px;
-      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .lang-switcher-btn:hover {
-      color: var(--gold-soft);
-      background: rgba(202, 162, 58, 0.1);
-      border-color: var(--border-subtle);
-    }
-
-    /* زر القائمة الجانبية */
-    .menu-toggle {
-      width: 44px;
-      height: 40px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
-      padding: 8px;
-      background: #1a1809;
-      border: 1.5px solid rgba(202, 162, 58, 0.45);
-      border-radius: 10px;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .menu-toggle:hover {
-      border-color: var(--border-active);
-      background: #23200c;
-    }
-
-    .menu-toggle span {
-      display: block;
-      height: 2.5px;
-      width: 100%;
-      background-color: var(--gold-soft);
-      border-radius: 2px;
-      transition: transform 0.22s ease, opacity 0.22s ease;
-    }
-
+    .nav-left-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .lang-switcher-btn { background: transparent; color: var(--text-ivory); border: 1px solid transparent; font-family: 'Cairo', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; padding: 6px 10px; border-radius: 6px; }
+    .menu-toggle { width: 44px; height: 40px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-around; padding: 8px; background: #1a1809; border: 1.5px solid rgba(202, 162, 58, 0.45); border-radius: 10px; }
+    .menu-toggle span { display: block; height: 2.5px; width: 100%; background-color: var(--gold-soft); border-radius: 2px; transition: transform 0.22s ease, opacity 0.22s ease; }
     .menu-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
     .menu-toggle.open span:nth-child(2) { opacity: 0; }
     .menu-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
-    .side-nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 100vh;
-      width: 295px;
-      background: #121006;
-      border-right: 1px solid var(--border-subtle);
-      padding: 84px 0 32px;
-      transform: translateX(-100%);
-      transition: transform 0.24s ease;
-      z-index: 1100;
-      overflow-y: auto;
-    }
-
+    .side-nav { position: fixed; top: 0; left: 0; height: 100vh; width: 295px; background: #121006; border-right: 1px solid var(--border-subtle); padding: 84px 0 32px; transform: translateX(-100%); transition: transform 0.24s ease; z-index: 1100; overflow-y: auto; }
     .side-nav.open { transform: translateX(0); }
-
-    .side-nav-group-title {
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--gold-royal);
-      padding: 14px 24px 6px;
-      letter-spacing: 0.4px;
-    }
-
+    .side-nav-group-title { font-family: 'Cairo', sans-serif; font-size: 0.78rem; font-weight: 800; color: var(--gold-royal); padding: 14px 24px 6px; }
     .side-nav ul { list-style: none; padding: 0; margin: 0; }
-
-    .side-nav ul li a {
-      color: var(--text-ivory);
-      text-decoration: none;
-      font-size: 0.99rem;
-      font-weight: 700;
-      padding: 11px 24px;
-      display: block;
-      border-right: 3px solid transparent;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .side-nav ul li a:hover {
-      background-color: rgba(202, 162, 58, 0.14);
-      border-right-color: var(--gold-royal);
-      color: var(--gold-soft);
-    }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.62);
-      display: none;
-      z-index: 1099;
-    }
-
+    .side-nav ul li a { color: var(--text-ivory); text-decoration: none; font-size: 0.99rem; font-weight: 700; padding: 11px 24px; display: block; border-right: 3px solid transparent; }
+    .side-nav ul li a:hover { background-color: rgba(202, 162, 58, 0.14); border-right-color: var(--gold-royal); color: var(--gold-soft); }
+    .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62); display: none; z-index: 1099; }
     .overlay.active { display: block; }
 
-    /* بانر الهيدر الرئيسي */
-    .hero-banner-section {
-      width: 100%;
-      padding: 0;
-    }
-
+    .hero-banner-section { width: 100%; padding: 0; }
     .hero-banner-card {
-      position: relative;
-      width: 100%;
-      min-height: 495px;
-      overflow: hidden;
-      background-color: #070603;
-      border-bottom: 1px solid var(--border-subtle);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 48px 56px;
+      position: relative; width: 100%; min-height: 495px; overflow: hidden; background-color: #070603;
+      border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: flex-start; padding: 48px 56px;
     }
+    .hero-full-bg-img { position: absolute; top: 0; left: 0; width: 56%; height: 100%; object-fit: cover; object-position: left center; z-index: 0; transform: translate3d(0, var(--hero-parallax, 0px), 0); will-change: transform; }
+    .hero-banner-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 6, 3, 0) 0%, rgba(7, 6, 3, 0.14) 42%, rgba(7, 6, 3, 0.94) 56%, #070603 100%); z-index: 1; pointer-events: none; }
+    .hero-copy-col { position: relative; z-index: 2; text-align: right; max-width: 620px; margin-left: auto; transform: translate3d(0, calc(var(--hero-parallax, 0px) * -0.35), 0); will-change: transform; }
+    .hero-eyebrow { display: inline-block; background: rgba(75, 69, 13, 0.52); border: 1px solid var(--border-subtle); color: var(--gold-soft); font-family: 'Cairo', sans-serif; font-size: 0.88rem; font-weight: 700; padding: 5px 15px; border-radius: 999px; margin-bottom: 14px; }
+    .hero-copy-col h1 { margin: 0 0 14px; font-family: 'Cairo', sans-serif; font-size: clamp(2.05rem, 4.1vw, 3.15rem); font-weight: 900; color: #ffffff; line-height: 1.24; }
+    .hero-copy-col p { margin: 0 0 28px; font-size: clamp(1.04rem, 1.8vw, 1.22rem); color: var(--text-champagne); font-weight: 500; line-height: 1.75; }
+    .hero-actions-wrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .hero-cta-btn { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(90deg, #3f3a0a 0%, #9b7a22 50%, #3f3a0a 100%); color: var(--text-ivory); border: 1px solid var(--border-active); text-decoration: none; font-family: 'Cairo', sans-serif; font-size: 1.06rem; font-weight: 800; padding: 13px 30px; border-radius: 12px; cursor: pointer; }
+    .hero-secondary-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(23, 21, 8, 0.88); color: var(--gold-soft); border: 1px solid var(--border-subtle); text-decoration: none; font-family: 'Cairo', sans-serif; font-size: 1.02rem; font-weight: 700; padding: 13px 26px; border-radius: 12px; cursor: pointer; }
 
-    .hero-full-bg-img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 56%;
-      height: 100%;
-      object-fit: cover;
-      object-position: left center;
-      display: block;
-      z-index: 0;
-      transform: translate3d(0, var(--hero-parallax, 0px), 0);
-      will-change: transform;
-    }
-
-    .hero-banner-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(7, 6, 3, 0) 0%, rgba(7, 6, 3, 0.14) 42%, rgba(7, 6, 3, 0.94) 56%, #070603 100%);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .hero-copy-col {
-      position: relative;
-      z-index: 2;
-      text-align: right;
-      max-width: 600px;
-      margin-left: auto;
-      transform: translate3d(0, calc(var(--hero-parallax, 0px) * -0.35), 0);
-      will-change: transform;
-    }
-
-    .hero-eyebrow {
-      display: inline-block;
-      background: rgba(75, 69, 13, 0.52);
-      border: 1px solid var(--border-subtle);
-      color: var(--gold-soft);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 5px 15px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .hero-copy-col h1 {
-      margin: 0 0 14px;
-      font-family: 'Cairo', sans-serif;
-      font-size: clamp(2.2rem, 4.4vw, 3.35rem);
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.22;
-    }
-
-    .hero-copy-col p {
-      margin: 0 0 28px;
-      font-size: clamp(1.04rem, 1.8vw, 1.22rem);
-      color: var(--text-champagne);
-      font-weight: 500;
-      line-height: 1.75;
-    }
-
-    .hero-actions-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .hero-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: linear-gradient(90deg, #3f3a0a 0%, #9b7a22 50%, #3f3a0a 100%);
-      color: var(--text-ivory);
-      border: 1px solid var(--border-active);
-      text-decoration: none;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.06rem;
-      font-weight: 800;
-      padding: 13px 30px;
-      border-radius: 12px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .hero-cta-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
-
-    .hero-secondary-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(23, 21, 8, 0.88);
-      color: var(--gold-soft);
-      border: 1px solid var(--border-subtle);
-      text-decoration: none;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.02rem;
-      font-weight: 700;
-      padding: 13px 26px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .hero-secondary-btn:hover {
-      border-color: var(--border-active);
-      background: rgba(47, 43, 8, 0.65);
-    }
-
-    /* الحاوية الرئيسية */
-    .main-wrapper {
-      max-width: 1080px;
-      margin: 40px auto 52px;
-      padding: 0 18px;
-    }
-
-    /* الأقسام الرئيسية بتأثير ظهور تدريجي عند التمرير */
+    .main-wrapper { max-width: 1120px; margin: 40px auto 52px; padding: 0 18px; }
     .presentation-slide {
-      position: relative;
-      background:
-        radial-gradient(circle at 15% 18%, rgba(75, 69, 13, 0.44) 0%, rgba(36, 33, 7, 0.18) 46%, transparent 74%),
-        var(--surface-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 26px;
-      padding: 40px 30px;
-      margin-bottom: 38px;
+      position: relative; background: radial-gradient(circle at 15% 18%, rgba(75, 69, 13, 0.44) 0%, rgba(36, 33, 7, 0.18) 46%, transparent 74%), var(--surface-panel);
+      border: 1px solid var(--border-subtle); border-radius: 26px; padding: 40px 30px; margin-bottom: 38px;
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(230, 198, 107, 0.14);
-      opacity: 0;
-      transform: translate3d(0, 48px, 0) scale(0.98);
-      transition:
-        opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
+      opacity: 0; transform: translate3d(0, 48px, 0) scale(0.98);
+      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
     }
-
-    .presentation-slide::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 12%;
-      left: 12%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
-      transform: scaleX(0);
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
-    }
-
-    .presentation-slide.is-revealed {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-
-    .presentation-slide.is-revealed::before {
-      transform: scaleX(1);
-    }
-
-    /* تأثير الظهور المتتابع لكل بطاقة أثناء النزول بالصفحة */
-    .scroll-stack-card {
-      opacity: 0;
-      transform: translate3d(0, 34px, 0);
-      transition:
-        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.66s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.24s ease,
-        background 0.24s ease;
-      will-change: transform, opacity;
-    }
-
-    .scroll-stack-card.card-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
+    .presentation-slide.is-revealed { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    .scroll-stack-card { opacity: 0; transform: translate3d(0, 34px, 0); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.66s cubic-bezier(0.22, 1, 0.36, 1); }
+    .scroll-stack-card.card-visible { opacity: 1; transform: translate3d(0, 0, 0); }
 
     .section-header { text-align: center; margin-bottom: 30px; }
+    .section-kicker { display: inline-block; font-family: 'Cairo', sans-serif; font-size: 0.85rem; font-weight: 800; color: var(--gold-royal); margin-bottom: 6px; }
+    .section-header h2 { display: block; margin: 0 auto; font-family: 'Cairo', sans-serif; font-size: clamp(1.55rem, 3vw, 2.1rem); font-weight: 800; color: var(--gold-soft); padding-bottom: 8px; width: fit-content; }
+    .section-header h2::after { content: ""; display: block; width: 68px; height: 3px; background: linear-gradient(90deg, var(--olive-gold), var(--gold-soft), var(--olive-gold)); margin: 8px auto 0; border-radius: 999px; }
+    .section-header p { margin: 10px auto 0; color: var(--text-champagne); font-weight: 500; max-width: 740px; font-size: 1.02rem; }
 
-    .section-kicker {
-      display: inline-block;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--gold-royal);
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
+    /* عملاؤنا */
+    .clients-marquee-wrap { position: relative; padding: 6px 44px 14px; }
+    .clients-marquee-swiper { width: 100%; overflow: hidden; }
+    .clients-marquee-swiper .swiper-slide { height: auto; display: flex; }
+    .client-carousel-card {
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 50% 0%, rgba(75, 69, 13, 0.45) 0%, transparent 65%), var(--surface-card);
+      border: 1px solid var(--border-subtle); border-radius: 22px; padding: 26px 20px 22px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
     }
+    .client-logo-circle-badge {
+      width: 96px; height: 96px; border-radius: 50%; background-color: #161407; background-size: cover; background-position: center;
+      border: 2.5px solid var(--gold-royal); color: var(--gold-soft); display: flex; align-items: center; justify-content: center;
+      font-family: 'Cairo', sans-serif; font-size: 1.45rem; font-weight: 800; overflow: hidden; flex-shrink: 0;
+    }
+    .client-logo-circle-badge.has-bg { color: transparent; }
+    .client-card-title { font-family: 'Cairo', sans-serif; font-size: 1.24rem; font-weight: 800; color: var(--gold-soft); margin: 0; }
+    .client-focus-line { font-size: 0.93rem; color: var(--text-champagne); line-height: 1.6; margin: 0; flex: 1; }
+    .client-pillars-mini { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 2px; }
+    .client-pillars-mini span {
+      font-size: 0.74rem; font-weight: 700; color: var(--gold-soft);
+      background: rgba(75, 69, 13, 0.34); border: 1px solid var(--border-subtle);
+      padding: 2px 9px; border-radius: 999px;
+    }
+    .client-work-btn {
+      margin-top: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%); color: var(--text-ivory);
+      border: 1px solid var(--border-active); padding: 0 20px; height: 42px; max-width: 100%; border-radius: 999px;
+      font-family: 'Cairo', sans-serif; font-size: 0.9rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .swiper-button-next, .swiper-button-prev { color: var(--gold-soft); background: #191607; border: 1px solid rgba(202, 162, 58, 0.48); width: 38px; height: 38px; border-radius: 50%; }
+    .swiper-button-next::after, .swiper-button-prev::after { font-size: 15px; }
 
-    .section-header h2 {
-      display: block;
-      margin: 0 auto;
-      font-family: 'Cairo', sans-serif;
-      font-size: clamp(1.55rem, 3vw, 2.1rem);
-      font-weight: 800;
-      color: var(--gold-soft);
-      padding-bottom: 8px;
+    /* معرض الأعمال */
+    .portfolio-single-cover { display: block; position: relative; width: 100%; border-radius: 22px; overflow: hidden; border: 1.5px solid var(--border-active); text-decoration: none; cursor: pointer; background: #110f05; text-align: right; padding: 0; }
+    .portfolio-single-cover img { width: 100%; max-height: 440px; height: auto; min-height: 280px; object-fit: contain; background: #0c0a04; display: block; transition: transform 0.45s ease; }
+    .portfolio-single-cover:hover img { transform: scale(1.02); }
+    .portfolio-cover-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7, 6, 3, 0.9) 0%, rgba(7, 6, 3, 0.22) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 24px 28px; gap: 10px; pointer-events: none; }
+    .portfolio-cover-overlay span.cta-pill { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(90deg, #3f3a0a 0%, #9b7a22 50%, #3f3a0a 100%); color: var(--text-ivory); border: 1px solid var(--border-active); padding: 10px 22px; border-radius: 12px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.98rem; }
+
+    .portfolio-websites-panel { display: none; margin-top: 24px; padding: 24px 16px 18px; border-radius: 20px; border: 1px solid var(--border-active); background: radial-gradient(circle at 50% 0%, rgba(75, 69, 13, 0.38) 0%, transparent 70%), rgba(10, 9, 4, 0.92); }
+    .portfolio-websites-panel.open { display: block; }
+    .portfolio-websites-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding: 0 12px; flex-wrap: wrap; }
+    .portfolio-websites-panel-head h3 { margin: 0; font-family: 'Cairo', sans-serif; font-size: 1.15rem; color: var(--gold-soft); }
+
+    .agency-tracks-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--border-subtle); }
+    .agency-track-box { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 20px 18px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+    .agency-track-box strong { font-family: 'Cairo', sans-serif; font-size: 1.55rem; font-weight: 900; color: var(--gold-soft); }
+    .agency-track-box span { font-size: 0.95rem; color: var(--text-champagne); font-weight: 600; }
+
+    .button-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 24px 0 4px; }
+    .profile-button { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%); color: var(--text-ivory); border: 1px solid var(--border-active); padding: 12px 28px; font-family: 'Cairo', sans-serif; font-size: 0.98rem; font-weight: 800; border-radius: 999px; cursor: pointer; }
+
+    /* سلايد المواقع الـ 7 الدائرية */
+    .websites-circle-wrap { position: relative; padding: 12px 44px 16px; }
+    .websites-circle-swiper { width: 100%; overflow: hidden; }
+    .websites-circle-swiper .swiper-slide { display: flex; justify-content: center; height: auto; }
+    .website-circle-orb {
+      position: relative; overflow: hidden;
+      width: 178px; height: 178px; border-radius: 50%;
+      background-size: cover; background-position: center;
+      border: 2.5px solid var(--gold-royal); color: var(--text-ivory); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px; text-align: center;
+      transition: transform 0.28s ease, border-color 0.28s ease;
+    }
+    .website-circle-orb::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(10, 9, 4, 0.72) 0%, rgba(7, 6, 3, 0.88) 100%);
+      z-index: 0;
+    }
+    .website-circle-orb > * { position: relative; z-index: 1; }
+    .website-circle-orb:hover { transform: translateY(-6px) scale(1.04); border-color: var(--gold-soft); }
+    .website-orb-name { font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 900; color: var(--gold-soft); line-height: 1.2; }
+    .website-orb-tag { font-size: 0.75rem; color: var(--text-champagne); }
+
+    /* القيمة المضافة */
+    .why-vertical-stack { display: flex; flex-direction: column; gap: 16px; }
+    .why-lead-card { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 26px 24px; }
+    .why-lead-card h3 { margin: 0 0 12px; font-family: 'Cairo', sans-serif; font-size: 1.38rem; font-weight: 800; color: var(--gold-soft); }
+    .why-lead-card p { margin: 0 0 12px; color: var(--text-champagne); }
+    .why-us-quote { margin-top: 14px; padding: 14px 18px; border-right: 3px solid var(--gold-royal); background: rgba(75, 69, 13, 0.28); border-radius: 12px; font-weight: 700; color: var(--text-ivory); }
+    .why-pillar-item { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 20px 22px; display: flex; align-items: flex-start; gap: 18px; }
+    .pillar-badge { width: 46px; height: 46px; border-radius: 13px; background: linear-gradient(145deg, #3c370a 0%, #171406 100%); border: 1.5px solid var(--gold-royal); color: var(--gold-soft); font-family: 'Cairo', sans-serif; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .pillar-text h4 { margin: 0 0 5px; font-family: 'Cairo', sans-serif; font-size: 1.14rem; color: var(--text-ivory); }
+    .pillar-text p { margin: 0; font-size: 0.97rem; color: var(--text-champagne); }
+
+    /* التخصصات — مع شريط صور مصغر داخل كل خدمة */
+    .services-vertical-stack { display: flex; flex-direction: column; gap: 18px; }
+    .service-vertical-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: radial-gradient(circle at 95% 50%, rgba(75, 69, 13, 0.36) 0%, transparent 45%), var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 20px 22px; cursor: pointer; text-align: right; font-family: inherit; color: var(--text-ivory); transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease; }
+    .service-vertical-row:hover { transform: translateY(-2px); background: radial-gradient(circle at 95% 50%, rgba(110, 101, 20, 0.45) 0%, transparent 50%), var(--surface-card-hover); border-color: var(--border-active); }
+    .service-vertical-row.featured-service-row { border-color: rgba(230, 198, 107, 0.58); background: radial-gradient(circle at 95% 50%, rgba(115, 102, 22, 0.5) 0%, transparent 52%), linear-gradient(160deg, #2b2609 0%, #141205 100%); }
+    .service-row-right { display: flex; align-items: center; gap: 20px; flex: 1; }
+    .service-creative-icon-box { width: 64px; height: 64px; border-radius: 19px; flex-shrink: 0; background: radial-gradient(circle at 30% 25%, rgba(230, 198, 107, 0.26) 0%, transparent 65%), linear-gradient(150deg, #2c270a 0%, #151205 100%); border: 1.5px solid rgba(230, 198, 107, 0.56); color: var(--gold-soft); display: flex; align-items: center; justify-content: center; }
+    .service-creative-icon-box svg { width: 30px; height: 30px; stroke: currentColor; stroke-width: 1.85; fill: none; }
+    .service-row-info { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .service-featured-pill { display: inline-block; width: fit-content; font-family: 'Cairo', sans-serif; font-size: 0.76rem; font-weight: 800; color: #141104; background: linear-gradient(90deg, var(--gold-royal), var(--gold-soft)); padding: 2px 11px; border-radius: 999px; }
+    .service-row-title { font-family: 'Cairo', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--gold-soft); }
+    .service-row-summary { font-size: 0.97rem; color: var(--text-champagne); line-height: 1.65; }
+    .service-inline-thumbs { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .service-inline-thumbs img { width: 78px; height: 52px; object-fit: cover; border-radius: 9px; border: 1px solid var(--border-subtle); background: #0d0b04; }
+    .item-open-tag { font-family: 'Cairo', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--gold-soft); background: rgba(75, 69, 13, 0.44); border: 1px solid var(--border-subtle); padding: 8px 18px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+
+    /* آلية العمل */
+    .methodology-vertical-timeline { position: relative; display: flex; flex-direction: column; gap: 16px; padding-right: 26px; }
+    .methodology-vertical-timeline::before { content: ""; position: absolute; top: 16px; bottom: 16px; right: 9px; width: 2px; background: linear-gradient(180deg, var(--gold-royal), rgba(202, 162, 58, 0.25)); }
+    .method-timeline-card { position: relative; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 22px 24px; }
+    .method-timeline-card::before { content: ""; position: absolute; top: 28px; right: -23px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold-soft); border: 3px solid #161407; }
+    .method-step-tag { display: inline-block; font-family: 'Cairo', sans-serif; font-size: 0.84rem; font-weight: 800; color: var(--gold-soft); background: rgba(75, 69, 13, 0.45); border: 1px solid var(--border-subtle); padding: 3px 13px; border-radius: 999px; margin-bottom: 10px; }
+    .method-timeline-card h3 { margin: 0 0 6px; font-family: 'Cairo', sans-serif; font-size: 1.16rem; color: var(--text-ivory); }
+    .method-timeline-card p { margin: 0; font-size: 0.97rem; color: var(--text-champagne); }
+
+    /* المركز المعرفي — كفرات كاملة بدون قص */
+    .books-shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      perspective: 1400px;
+    }
+    .book-cover-card {
       position: relative;
-      width: fit-content;
-    }
-
-    .section-header h2::after {
-      content: "";
-      display: block;
-      width: 68px;
-      height: 3px;
-      background: linear-gradient(90deg, var(--olive-gold), var(--gold-soft), var(--olive-gold));
-      margin: 8px auto 0;
-      border-radius: 999px;
-    }
-
-    .section-header p {
-      margin: 10px auto 0;
-      color: var(--text-champagne);
-      font-weight: 500;
-      max-width: 720px;
-      font-size: 1.02rem;
-    }
-
-    /* 1. قسم العملاء في المقدمة */
-    .clients-vertical-stack {
       display: flex;
       flex-direction: column;
-      gap: 18px;
-    }
-
-    .client-vertical-card {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      background:
-        radial-gradient(circle at 96% 50%, rgba(75, 69, 13, 0.42) 0%, transparent 45%),
-        var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 24px 26px;
+      border-radius: 6px 18px 18px 6px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-active);
+      background: #0d0b04;
+      padding: 0;
       cursor: pointer;
       text-align: right;
-      font-family: inherit;
-      color: var(--text-ivory);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: -10px 14px 28px rgba(0, 0, 0, 0.7), inset 6px 0 12px rgba(0, 0, 0, 0.65);
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
     }
-
-    .client-vertical-card:hover {
-      background:
-        radial-gradient(circle at 96% 50%, rgba(110, 101, 20, 0.5) 0%, transparent 50%),
-        var(--surface-card-hover);
-      border-color: var(--border-active);
-      transform: translateY(-2px);
+    .book-cover-card::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; right: 0;
+      width: 14px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.65), rgba(230,198,107,0.35), rgba(0,0,0,0.75));
+      z-index: 3;
     }
-
-    .client-card-main {
-      display: flex;
-      align-items: center;
-      gap: 20px;
+    .book-cover-card:hover {
+      transform: translateY(-8px) rotateY(-8deg);
+      border-color: var(--gold-soft);
+      box-shadow: -16px 22px 38px rgba(0, 0, 0, 0.85);
     }
-
-    .client-logo-circle-badge {
-      width: 86px;
-      height: 86px;
-      border-radius: 50%;
-      background-color: #161407;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      border: 2.5px solid var(--gold-royal);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
-      color: var(--gold-soft);
+    .book-cover-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: radial-gradient(circle at center, #221d08 0%, #090804 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 800;
-      flex-shrink: 0;
-      overflow: hidden;
+      padding: 8px;
     }
-
-    .client-logo-circle-badge.has-bg {
-      color: transparent;
-      background-color: #161407;
-    }
-
-    .client-text-block {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .client-sector-pill {
-      display: inline-block;
-      width: fit-content;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--gold-soft);
-      background: rgba(75, 69, 13, 0.45);
-      border: 1px solid var(--border-subtle);
-      padding: 2px 11px;
-      border-radius: 999px;
-    }
-
-    .client-card-title {
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--gold-soft);
-    }
-
-    .client-focus-line {
-      font-family: 'Tajawal', sans-serif;
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--text-champagne);
-      line-height: 1.65;
-    }
-
-    .item-open-tag {
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--gold-soft);
-      background: rgba(75, 69, 13, 0.44);
-      border: 1px solid var(--border-subtle);
-      padding: 8px 18px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .client-vertical-card:hover .item-open-tag,
-    .service-vertical-row:hover .item-open-tag,
-    .article-vertical-card:hover .item-open-tag {
-      background: rgba(202, 162, 58, 0.24);
-      border-color: var(--border-active);
-    }
-
-    /* 2. معرض الأعمال البصري */
-    .showcase-swiper {
+    .book-cover-card img {
       width: 100%;
-      border-radius: 18px;
-      overflow: hidden;
-    }
-
-    .showcase-swiper .swiper-slide {
-      border-radius: 16px;
-      overflow: hidden;
-      background: #121006;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .showcase-swiper .swiper-slide img {
-      width: 100%;
-      height: 245px;
-      object-fit: cover;
+      height: 100%;
+      object-fit: contain;
       display: block;
+      border-radius: 6px;
     }
-
-    .swiper-button-next,
-    .swiper-button-prev {
-      color: var(--gold-soft);
-      background: #191607;
-      border: 1px solid rgba(202, 162, 58, 0.48);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-    }
-
-    .swiper-button-next::after,
-    .swiper-button-prev::after { font-size: 16px; }
-
-    .agency-tracks-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 24px;
-      padding-top: 22px;
+    .book-cover-caption {
+      position: relative;
+      z-index: 2;
+      padding: 14px 16px 16px;
+      background: linear-gradient(180deg, #1b1806 0%, #0b0a04 100%);
       border-top: 1px solid var(--border-subtle);
-    }
-
-    .agency-track-box {
-      background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 20px 18px;
-      text-align: center;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
     }
-
-    .agency-track-box:hover {
-      background: var(--surface-card-hover);
-      border-color: var(--border-active);
-    }
-
-    .agency-track-box strong {
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.55rem;
-      font-weight: 900;
-      color: var(--gold-soft);
-      line-height: 1.25;
-    }
-
-    .agency-track-box span {
-      font-size: 0.95rem;
-      color: var(--text-champagne);
-      font-weight: 600;
-      line-height: 1.55;
-    }
-
-    .button-group {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      margin: 24px 0 4px;
-    }
-
-    .profile-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%);
-      color: var(--text-ivory);
-      border: 1px solid var(--border-active);
-      padding: 12px 30px;
+    .book-cover-caption strong {
       font-family: 'Cairo', sans-serif;
       font-size: 1rem;
-      font-weight: 800;
-      border-radius: 999px;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .profile-button:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
-
-    /* 3. قسم القيمة المضافة */
-    .why-vertical-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .why-lead-card {
-      background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 26px 24px;
-    }
-
-    .why-lead-card h3 {
-      margin: 0 0 12px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.38rem;
-      font-weight: 800;
       color: var(--gold-soft);
-      line-height: 1.45;
+      line-height: 1.4;
     }
-
-    .why-lead-card p {
-      margin: 0 0 12px;
+    .book-cover-caption span {
+      font-size: 0.82rem;
       color: var(--text-champagne);
-      font-size: 1.01rem;
-      line-height: 1.85;
-    }
-
-    .why-us-quote {
-      margin-top: 14px;
-      padding: 14px 18px;
-      border-right: 3px solid var(--gold-royal);
-      background: rgba(75, 69, 13, 0.28);
-      border-radius: 12px;
       font-weight: 700;
-      color: var(--text-ivory);
-      font-size: 0.98rem;
     }
 
-    .why-pillar-item {
-      background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 20px 22px;
-      display: flex;
-      align-items: flex-start;
-      gap: 18px;
+    /* عرض الكتاب المفتوح من الخارج والداخل داخل المودال */
+    .book-open-spread {
+      display: none;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 0;
+      margin: 14px 0 10px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-active);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8);
     }
-
-    .why-pillar-item:hover {
-      background: var(--surface-card-hover);
-      border-color: var(--border-active);
-    }
-
-    .pillar-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: linear-gradient(145deg, #3c370a 0%, #171406 100%);
-      border: 1.5px solid var(--gold-royal);
-      color: var(--gold-soft);
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.02rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .pillar-text h4 {
-      margin: 0 0 5px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.14rem;
-      font-weight: 800;
-      color: var(--text-ivory);
-    }
-
-    .pillar-text p {
-      margin: 0;
-      font-size: 0.97rem;
-      color: var(--text-champagne);
-      line-height: 1.72;
-    }
-
-    /* 4. قائمة الخدمات الطولية المرتبة — نفس شكل كفرات الأيقونات في صفحة خدماتنا بالضبط */
-    .services-vertical-stack {
+    .book-open-spread.visible { display: grid; }
+    .book-outside-cover {
+      position: relative;
+      background: #0d0b04;
+      border-left: 3px solid var(--gold-royal);
+      min-height: 390px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      justify-content: flex-end;
+      overflow: hidden;
+      padding: 14px;
     }
-
-    .service-vertical-row {
+    .book-outside-cover img {
+      position: relative;
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      background:
-        radial-gradient(circle at 95% 50%, rgba(75, 69, 13, 0.36) 0%, transparent 45%),
-        var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 20px 22px;
-      cursor: pointer;
-      text-align: right;
-      font-family: inherit;
-      color: var(--text-ivory);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
-    }
-
-    .service-vertical-row:hover {
-      transform: translateY(-2px);
-      background:
-        radial-gradient(circle at 95% 50%, rgba(110, 101, 20, 0.45) 0%, transparent 50%),
-        var(--surface-card-hover);
-      border-color: var(--border-active);
-    }
-
-    .service-vertical-row.featured-service-row {
-      border-color: rgba(230, 198, 107, 0.58);
-      background:
-        radial-gradient(circle at 95% 50%, rgba(115, 102, 22, 0.5) 0%, transparent 52%),
-        linear-gradient(160deg, #2b2609 0%, #141205 100%);
-    }
-
-    .service-row-right {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    /* نفس تصميم .service-icon-badge من صفحة services.html بالضبط */
-    .service-creative-icon-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 19px;
-      flex-shrink: 0;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(230, 198, 107, 0.26) 0%, transparent 65%),
-        linear-gradient(150deg, #2c270a 0%, #151205 100%);
-      border: 1.5px solid rgba(230, 198, 107, 0.56);
-      color: var(--gold-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48);
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-    }
-
-    .service-creative-icon-box svg {
-      width: 30px;
-      height: 30px;
-      stroke: currentColor;
-      stroke-width: 1.85;
-      fill: none;
-    }
-
-    .service-vertical-row:hover .service-creative-icon-box {
-      transform: translateY(-2px);
-      border-color: var(--gold-soft);
-    }
-
-    .service-row-info {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .service-featured-pill {
-      display: inline-block;
-      width: fit-content;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: #141104;
-      background: linear-gradient(90deg, var(--gold-royal), var(--gold-soft));
-      padding: 2px 11px;
-      border-radius: 999px;
-    }
-
-    .service-row-title {
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--gold-soft);
-    }
-
-    .service-row-summary {
-      font-size: 0.97rem;
-      color: var(--text-champagne);
-      font-weight: 500;
-      line-height: 1.65;
-    }
-
-    /* 5. مراحل التنفيذ */
-    .methodology-vertical-timeline {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding-right: 26px;
-    }
-
-    .methodology-vertical-timeline::before {
-      content: "";
-      position: absolute;
-      top: 16px;
-      bottom: 16px;
-      right: 9px;
-      width: 2px;
-      background: linear-gradient(180deg, var(--gold-royal), rgba(202, 162, 58, 0.25));
-    }
-
-    .method-timeline-card {
-      position: relative;
-      background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 22px 24px;
-    }
-
-    .method-timeline-card::before {
-      content: "";
-      position: absolute;
-      top: 28px;
-      right: -23px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--gold-soft);
-      border: 3px solid #161407;
-      box-shadow: 0 0 12px rgba(230, 198, 107, 0.65);
-    }
-
-    .method-timeline-card:hover {
-      border-color: var(--border-active);
-      background: var(--surface-card-hover);
-    }
-
-    .method-step-tag {
-      display: inline-block;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--gold-soft);
-      background: rgba(75, 69, 13, 0.45);
-      border: 1px solid var(--border-subtle);
-      padding: 3px 13px;
-      border-radius: 999px;
+      max-height: 310px;
+      object-fit: contain;
+      border-radius: 10px;
       margin-bottom: 10px;
     }
-
-    .method-timeline-card h3 {
-      margin: 0 0 6px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.16rem;
-      font-weight: 800;
-      color: var(--text-ivory);
-    }
-
-    .method-timeline-card p {
-      margin: 0;
-      font-size: 0.97rem;
-      color: var(--text-champagne);
-      line-height: 1.75;
-    }
-
-    /* 6. المركز المعرفي */
-    .articles-vertical-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .article-vertical-card {
-      width: 100%;
-      background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 18px 20px;
-      cursor: pointer;
-      text-align: right;
-      font-family: inherit;
-      color: var(--text-ivory);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
-    }
-
-    .article-vertical-card:hover {
-      transform: translateY(-2px);
-      background: var(--surface-card-hover);
-      border-color: var(--border-active);
-    }
-
-    .article-card-right {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .article-vertical-card img {
-      width: 165px;
-      height: 132px;
-      border-radius: 14px;
-      object-fit: cover;
-      flex-shrink: 0;
-      display: block;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .article-vertical-info {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .article-tag {
-      display: inline-block;
-      width: fit-content;
-      background: rgba(75, 69, 13, 0.48);
-      border: 1px solid var(--border-subtle);
-      color: var(--gold-soft);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 2px 11px;
-      border-radius: 999px;
-    }
-
-    .article-vertical-info h3 {
-      margin: 0;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: var(--gold-soft);
-      line-height: 1.42;
-    }
-
-    .article-vertical-info p {
-      margin: 0;
-      font-size: 0.96rem;
-      color: var(--text-champagne);
-      line-height: 1.68;
-    }
-
-    /* قسم دعوة لاتخاذ إجراء (CTA) */
-    .agency-cta-banner {
-      background:
-        radial-gradient(circle at 80% 50%, rgba(125, 104, 25, 0.45) 0%, transparent 55%),
-        linear-gradient(135deg, #242008 0%, #0d0b04 100%);
-      border: 1px solid var(--border-active);
-      border-radius: 24px;
-      padding: 38px 32px;
-      margin-bottom: 34px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 20px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
-    }
-
-    .cta-banner-copy h2 {
-      margin: 0 0 8px;
-      font-family: 'Cairo', sans-serif;
-      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
-      font-weight: 800;
-      color: var(--gold-soft);
-    }
-
-    .cta-banner-copy p {
-      margin: 0;
-      color: var(--text-champagne);
-      font-size: 1.03rem;
-      line-height: 1.78;
-    }
-
-    /* نافذة التفاصيل المنبثقة بنفس التدرج الفخم */
-    .detail-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 4, 2, 0.86);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1200;
-    }
-
-    .detail-modal.open { display: flex; }
-
-    .detail-modal-box {
-      background:
-        radial-gradient(circle at 20% 18%, rgba(75, 69, 13, 0.56) 0%, transparent 65%),
-        linear-gradient(155deg, #1d1a08 0%, #090804 100%);
-      color: var(--text-ivory);
-      width: 100%;
-      max-width: 800px;
-      max-height: 88vh;
-      overflow-y: auto;
-      border-radius: 22px;
-      padding: 26px 24px;
-      border: 1.5px solid var(--border-active);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    .book-outside-overlay {
       position: relative;
-      text-align: right;
-    }
-
-    .modal-close-btn {
-      position: sticky;
-      top: 0;
-      float: left;
-      background: #191607;
-      color: var(--gold-soft);
-      border: 1px solid rgba(202, 162, 58, 0.55);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      font-size: 1rem;
-      cursor: pointer;
-      z-index: 5;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .modal-close-btn:hover {
-      background: #2b260c;
-      border-color: var(--border-active);
-    }
-
-    .modal-header-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 14px;
-    }
-
-    .modal-client-logo-box {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 2.5px solid var(--gold-royal);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
-      background-color: #161407;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      color: var(--gold-soft);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 800;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .modal-client-logo-box.visible { display: flex; }
-
-    .modal-client-logo-box.has-bg {
-      color: transparent;
-      background-color: #161407;
-    }
-
-    .modal-service-badge-preview {
-      width: 64px;
-      height: 64px;
-      border-radius: 19px;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(230, 198, 107, 0.26) 0%, transparent 65%),
-        linear-gradient(150deg, #2c270a 0%, #151205 100%);
-      border: 1.5px solid rgba(230, 198, 107, 0.56);
-      color: var(--gold-soft);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48);
-    }
-
-    .modal-service-badge-preview.visible { display: flex; }
-
-    .modal-service-badge-preview svg {
-      width: 30px;
-      height: 30px;
-      stroke: currentColor;
-      stroke-width: 1.85;
-      fill: none;
-    }
-
-    .modal-title {
-      margin: 0 0 4px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--gold-soft);
-    }
-
-    .modal-desc {
-      margin: 0;
-      color: var(--text-champagne);
-      font-weight: 500;
-    }
-
-    .modal-story-box {
-      margin: 14px 0 8px;
-      background: rgba(11, 10, 4, 0.88);
-      padding: 16px 18px;
-      border-radius: 16px;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-ivory);
-      font-weight: 500;
-      font-size: 0.98rem;
-      line-height: 1.85;
-      white-space: pre-line;
-    }
-
-    .modal-article-full {
-      margin-top: 12px;
-      color: var(--text-ivory);
-      font-weight: 500;
-      font-size: 0.98rem;
-      line-height: 1.88;
-      white-space: pre-line;
-      background: rgba(11, 10, 4, 0.88);
-      padding: 18px;
-      border-radius: 16px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .modal-sub-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .modal-sub-list li {
-      background: rgba(75, 69, 13, 0.34);
-      border: 1px solid var(--border-subtle);
-      padding: 12px 16px;
+      z-index: 2;
+      padding: 12px 14px;
       border-radius: 12px;
-      font-weight: 700;
+      background: rgba(7, 6, 3, 0.92);
+      border: 1px solid var(--border-subtle);
+    }
+    .book-outside-badge {
+      display: inline-block;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
       color: var(--gold-soft);
-    }
-
-    .modal-actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .modal-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%);
-      color: var(--text-ivory);
       border: 1px solid var(--border-active);
-      text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.93rem;
-      transition: transform 0.2s ease, filter 0.2s ease;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
     }
-
-    .modal-link-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
-
-    .modal-link-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
-
-    /* فوتر متناسق مع ألوان الموقع الذهبية الزيتونية والفحمية */
-    footer.site-footer {
-      width: 100%;
-      background: #0a0905;
+    .book-inside-pages {
+      background: linear-gradient(90deg, #121006 0%, #24200c 4%, #1a1708 12%, #141206 100%);
+      padding: 24px 26px;
+      white-space: pre-line;
+      line-height: 1.95;
       color: var(--text-ivory);
-      padding: 36px 20px 30px;
-      margin-top: 32px;
-      border-top: 1px solid var(--border-subtle);
-      text-align: center;
+      max-height: 460px;
+      overflow-y: auto;
     }
 
-    .ringed-social-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-bottom: 18px;
+    /* بطاقة SEO */
+    .seo-card-preview {
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; align-items: center;
+      margin: 14px 0; padding: 16px; border-radius: 18px;
+      border: 1px solid var(--border-active); background: rgba(12, 10, 4, 0.95);
+    }
+    .seo-card-preview img { width: 100%; max-height: 260px; object-fit: contain; background: #090804; border-radius: 14px; cursor: zoom-in; padding: 6px; }
+    .seo-card-meta strong { display: block; font-family: 'Cairo', sans-serif; color: var(--gold-soft); font-size: 1.1rem; margin-bottom: 6px; }
+    .seo-card-meta p { margin: 0; color: var(--text-champagne); font-size: 0.95rem; }
+
+    /* معرض صور داخل مودال الخدمة */
+    .service-gallery-modal { display: none; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+    .service-gallery-modal.visible { display: grid; }
+    .service-gallery-tile {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border-subtle); background: #0d0b04; cursor: zoom-in;
+      aspect-ratio: 16 / 10;
+    }
+    .service-gallery-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .service-gallery-tile:hover img { transform: scale(1.05); }
+    .service-gallery-caption {
+      position: absolute; bottom: 0; inset-inline: 0;
+      padding: 6px 10px; font-family: 'Cairo', sans-serif; font-size: 0.78rem; font-weight: 700;
+      color: var(--gold-soft); background: linear-gradient(180deg, transparent, rgba(7, 6, 3, 0.92));
     }
 
-    .ringed-circle-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #2b2609 0%, #141205 100%);
-      color: var(--gold-soft);
-      border: 2px solid var(--gold-royal);
-      box-shadow: 0 0 0 3px rgba(75, 69, 13, 0.35), 0 8px 20px rgba(0, 0, 0, 0.5);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    .agency-cta-banner { background: radial-gradient(circle at 80% 50%, rgba(125, 104, 25, 0.45) 0%, transparent 55%), linear-gradient(135deg, #242008 0%, #0d0b04 100%); border: 1px solid var(--border-active); border-radius: 24px; padding: 38px 32px; margin-bottom: 34px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+    .cta-banner-copy h2 { margin: 0 0 8px; font-family: 'Cairo', sans-serif; font-size: clamp(1.45rem, 2.8vw, 1.95rem); color: var(--gold-soft); }
+    .cta-banner-copy p { margin: 0; color: var(--text-champagne); font-size: 1.03rem; }
+
+    /* المودال ومعرض 5 صور لكل علامة — بدون قص للباليتات */
+    .detail-modal { position: fixed; inset: 0; background: rgba(5, 4, 2, 0.86); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1200; }
+    .detail-modal.open { display: flex; }
+    .detail-modal-box { background: radial-gradient(circle at 20% 18%, rgba(75, 69, 13, 0.56) 0%, transparent 65%), linear-gradient(155deg, #1d1a08 0%, #090804 100%); color: var(--text-ivory); width: 100%; max-width: 960px; max-height: 90vh; overflow-y: auto; border-radius: 22px; padding: 26px 24px; border: 1.5px solid var(--border-active); position: relative; text-align: right; }
+    .modal-close-btn { position: sticky; top: 0; float: left; background: #191607; color: var(--gold-soft); border: 1px solid rgba(202, 162, 58, 0.55); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; z-index: 10; }
+    .modal-header-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .modal-client-logo-box { width: 88px; height: 88px; border-radius: 50%; border: 2.5px solid var(--gold-royal); background-color: #161407; background-size: cover; background-position: center; color: var(--gold-soft); display: none; align-items: center; justify-content: center; font-family: 'Cairo', sans-serif; font-size: 1.35rem; font-weight: 800; flex-shrink: 0; overflow: hidden; padding: 12px; }
+    .modal-client-logo-box.visible { display: flex; }
+    .modal-client-logo-box.has-bg { color: transparent; padding: 0; }
+    .modal-service-badge-preview { width: 64px; height: 64px; border-radius: 19px; background: radial-gradient(circle at 30% 25%, rgba(230, 198, 107, 0.26) 0%, transparent 65%), linear-gradient(150deg, #2c270a 0%, #151205 100%); border: 1.5px solid rgba(230, 198, 107, 0.56); color: var(--gold-soft); display: none; align-items: center; justify-content: center; flex-shrink: 0; }
+    .modal-service-badge-preview.visible { display: flex; }
+    .modal-service-badge-preview svg { width: 30px; height: 30px; stroke: currentColor; stroke-width: 1.85; fill: none; }
+    .modal-title { margin: 0 0 4px; font-family: 'Cairo', sans-serif; font-size: 1.48rem; color: var(--gold-soft); }
+    .modal-desc { margin: 0; color: var(--text-champagne); }
+
+    .brand-gallery-5 { display: none; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
+    .brand-gallery-5.visible { display: grid; }
+    .brand-gallery-tile { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-subtle); background: #090804; cursor: zoom-in; min-height: 170px; display: flex; align-items: center; justify-content: center; }
+    .brand-gallery-tile.is-palette { grid-column: span 4; min-height: 300px; max-height: 440px; border-color: var(--border-active); padding: 10px; }
+    .brand-gallery-tile.is-palette img { width: 100%; height: 100%; max-height: 410px; object-fit: contain; border-radius: 10px; }
+    .brand-gallery-tile:not(.is-palette) img { width: 100%; height: 175px; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .brand-gallery-tile:hover img { transform: scale(1.03); }
+    .brand-gallery-badge { position: absolute; bottom: 8px; right: 8px; background: rgba(7, 6, 3, 0.88); color: var(--gold-soft); border: 1px solid var(--border-subtle); font-family: 'Cairo', sans-serif; font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+
+    .brand-scope-pills { display: none; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+    .brand-scope-pills.visible { display: flex; }
+    .brand-scope-pill {
+      background: rgba(75, 69, 13, 0.36); border: 1px solid var(--border-active);
+      color: var(--gold-soft); font-family: 'Cairo', sans-serif; font-size: 0.84rem; font-weight: 800;
+      padding: 5px 14px; border-radius: 999px;
     }
 
-    .ringed-circle-icon:hover {
-      transform: translateY(-3px) scale(1.05);
-      background: linear-gradient(145deg, #4b450d 0%, #242008 100%);
-      color: #fff3c4;
-      border-color: var(--gold-soft);
-      box-shadow: 0 0 0 3px rgba(230, 198, 107, 0.28), 0 10px 24px rgba(202, 162, 58, 0.32);
+    .identities-grid-modal { display: none; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 14px 0; }
+    .identities-grid-modal.visible { display: grid; }
+    .identity-brand-card { background: rgba(16, 14, 5, 0.94); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .identity-brand-card img { width: 100%; height: 170px; object-fit: contain; background: #090804; padding: 6px; border-radius: 10px; cursor: zoom-in; }
+
+    .modal-story-box { margin: 14px 0 8px; background: rgba(11, 10, 4, 0.88); padding: 18px 20px; border-radius: 16px; border: 1px solid var(--border-subtle); color: var(--text-ivory); white-space: pre-line; line-height: 1.9; }
+    .modal-sub-list { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-direction: column; gap: 10px; }
+    .modal-sub-list li { background: rgba(75, 69, 13, 0.34); border: 1px solid var(--border-subtle); padding: 12px 16px; border-radius: 12px; font-weight: 700; color: var(--gold-soft); }
+    .modal-actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .modal-link-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%); color: var(--text-ivory); border: 1px solid var(--border-active); text-decoration: none; padding: 10px 18px; border-radius: 12px; font-weight: 800; font-size: 0.93rem; }
+    .modal-link-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* عارض الصور الكامل بدون قص عند التكبير */
+    .lightbox-modal {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.94);
+      display: none; align-items: center; justify-content: center; padding: 24px; z-index: 1500;
+    }
+    .lightbox-modal.open { display: flex; }
+    .lightbox-modal img { max-width: 94vw; max-height: 86vh; object-fit: contain; border-radius: 14px; border: 1.5px solid var(--border-active); }
+    .lightbox-close {
+      position: fixed; top: 20px; left: 20px; width: 44px; height: 44px; border-radius: 50%;
+      background: #1a1708; color: var(--gold-soft); border: 1px solid var(--border-active);
+      font-size: 1.2rem; cursor: pointer;
     }
 
-    .ringed-circle-icon svg {
-      width: 26px;
-      height: 26px;
-      fill: currentColor;
-    }
-
-    .whatsapp-float-ringed {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #3b350b 0%, #161305 100%);
-      color: var(--gold-soft);
-      border: 2px solid var(--gold-soft);
-      box-shadow: 0 0 0 3px rgba(75, 69, 13, 0.45), 0 10px 24px rgba(0, 0, 0, 0.6);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      z-index: 1050;
-      transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .whatsapp-float-ringed:hover {
-      transform: scale(1.07);
-      background: linear-gradient(145deg, #544c10 0%, #242008 100%);
-      color: #fff3c4;
-      box-shadow: 0 0 0 3px rgba(230, 198, 107, 0.35), 0 12px 26px rgba(202, 162, 58, 0.35);
-    }
-
-    .whatsapp-float-ringed svg {
-      width: 28px;
-      height: 28px;
-      fill: currentColor;
-    }
-
+    footer.site-footer { width: 100%; background: #0a0905; color: var(--text-ivory); padding: 36px 20px 30px; margin-top: 32px; border-top: 1px solid var(--border-subtle); text-align: center; }
+    .ringed-social-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-bottom: 18px; }
+    .ringed-circle-icon { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(145deg, #2b2609 0%, #141205 100%); color: var(--gold-soft); border: 2px solid var(--gold-royal); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .ringed-circle-icon svg { width: 26px; height: 26px; fill: currentColor; }
+    .whatsapp-float-ringed { position: fixed; bottom: 20px; left: 20px; width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(145deg, #3b350b 0%, #161305 100%); color: var(--gold-soft); border: 2px solid var(--gold-soft); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; z-index: 1050; }
+    .whatsapp-float-ringed svg { width: 28px; height: 28px; fill: currentColor; }
     .copyright-text { margin: 0; font-size: 0.94rem; color: var(--text-muted-gold); }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .presentation-slide,
-      .scroll-stack-card {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-      .presentation-slide::before {
-        transform: scaleX(1) !important;
-        transition: none !important;
-      }
-      .hero-full-bg-img,
-      .hero-copy-col {
-        transform: none !important;
-      }
-      .click-ripple-ring {
-        animation: none !important;
-        display: none;
-      }
-    }
-
     @media (max-width: 1080px) {
-      .center-nav-links { gap: 10px; }
-      .hero-banner-card {
-        padding: 36px 24px;
-        justify-content: center;
-        text-align: center;
-      }
-      .hero-full-bg-img {
-        width: 100%;
-        opacity: 0.38;
-      }
-      .hero-banner-card::after {
-        background: rgba(7, 6, 3, 0.56);
-      }
-      .hero-copy-col {
-        text-align: center;
-        margin-left: 0;
-      }
+      .hero-banner-card { padding: 36px 24px; justify-content: center; text-align: center; }
+      .hero-full-bg-img { width: 100%; opacity: 0.38; }
+      .hero-banner-card::after { background: rgba(7, 6, 3, 0.56); }
+      .hero-copy-col { text-align: center; margin-left: 0; }
       .hero-actions-wrap { justify-content: center; }
+      .seo-card-preview, .book-open-spread { grid-template-columns: 1fr; }
+      .books-shelf-grid { grid-template-columns: repeat(2, 1fr); }
+      .brand-gallery-5 { grid-template-columns: repeat(2, 1fr); }
+      .brand-gallery-tile.is-palette { grid-column: span 2; }
     }
-
     @media (max-width: 768px) {
       .center-nav-links { display: none; }
-      .top-navbar { padding: 12px 16px; }
-      .brand-circle-badge { width: 52px; height: 52px; }
-      .brand-text-col strong { font-size: 1.08rem; }
-      .ringed-circle-icon { width: 54px; height: 54px; }
-      .presentation-slide { padding: 26px 16px; }
-
-      .agency-tracks-row {
-        grid-template-columns: 1fr;
-      }
-
-      .client-vertical-card,
-      .service-vertical-row,
-      .article-vertical-card {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 20px 18px;
-      }
-
-      .client-card-main,
-      .service-row-right,
-      .article-card-right {
-        flex-direction: column;
-        align-items: flex-start;
-        width: 100%;
-      }
-
-      .article-vertical-card img {
-        width: 100%;
-        height: 185px;
-      }
-
-      .item-open-tag { align-self: flex-end; }
+      .clients-marquee-wrap, .websites-circle-wrap { padding: 6px 8px 14px; }
+      .agency-tracks-row, .books-shelf-grid, .service-gallery-modal { grid-template-columns: 1fr; }
+      .service-vertical-row { flex-direction: column; align-items: flex-start; }
+      .service-row-right { flex-direction: column; align-items: flex-start; width: 100%; }
+      .brand-gallery-5 { grid-template-columns: 1fr; }
+      .brand-gallery-tile.is-palette { grid-column: span 1; min-height: 240px; }
     }
   </style>
 </head>
@@ -1541,44 +517,30 @@
   <div class="click-ripple-layer" id="clickRippleLayer" aria-hidden="true"></div>
   <div class="presentation-progress" id="presentationProgress"></div>
 
-  <!-- الهيدر العلوي -->
   <div class="top-navbar-wrap">
     <header class="top-navbar">
       <a href="#heroSection" class="brand-mark-box">
-        <span class="brand-circle-badge">
-          <img src="images/sf-logo.jpeg" alt="S&F" onerror="this.onerror=null; this.src='https://i.imgur.com/cUrzJJq.jpeg';">
-        </span>
-        <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-text-col">
-          <strong>S&amp;F</strong>
-          <span>SMART ADVERTISING</span>
-        </span>
+        <img src="images/sf gold logo.png" alt="شعار S&F Smart Advertising" class="brand-cutout-logo" onerror="this.onerror=null; this.src='images/sf-logo.jpeg';">
+        <span class="brand-stacked-logo"><strong>S&amp;F</strong><span>SMART ADVERTISING</span></span>
       </a>
-
-      <nav class="center-nav-links" aria-label="التنقل الرئيسي">
+      <nav class="center-nav-links">
         <a href="#heroSection" class="active">البداية</a>
         <a href="#clients-section">عملاؤنا</a>
-        <a href="#showcase-section">أعمالنا</a>
+        <a href="#showcase-section">معرض الأعمال</a>
         <a href="#why-us-section">لماذا نحن</a>
         <a href="#services-section">حلولنا</a>
         <a href="#methodology-section">آلية العمل</a>
-        <a href="#articles-section">رؤى ومقالات</a>
+        <a href="#articles-section">المكتبة</a>
         <a href="#contact-cta-section">طلب استشارة</a>
       </nav>
-
       <div class="nav-left-actions">
-        <button type="button" class="lang-switcher-btn" id="langSwitcherBtn" title="تبديل اللغة">AR ⌄</button>
-        <button class="menu-toggle" aria-label="فتح وإغلاق القائمة الجانبية" aria-expanded="false" aria-controls="sideNav" id="menuToggle" type="button">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+        <button type="button" class="lang-switcher-btn" id="langSwitcherBtn">AR ⌄</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="القائمة"><span></span><span></span><span></span></button>
       </div>
     </header>
   </div>
 
-  <!-- قائمة الـ 3 شخطات -->
-  <nav class="side-nav" id="sideNav" role="navigation" aria-label="القائمة الجانبية" aria-hidden="true">
+  <nav class="side-nav" id="sideNav" aria-hidden="true">
     <div class="side-nav-group-title">القائمة الرئيسية</div>
     <ul>
       <li><a href="index.html">الرئيسية</a></li>
@@ -1593,113 +555,158 @@
   </nav>
   <div class="overlay" id="overlay"></div>
 
-  <!-- بانر الهيدر الرئيسي -->
   <section class="hero-banner-section" id="heroSection">
     <div class="hero-banner-card">
-      <img src="images/hdr.jpg" alt="S&F Smart Advertising Header" class="hero-full-bg-img" onerror="this.onerror=null; this.src='212339.jpg';">
-
+      <img src="images/hdr.jpg" alt="S&F Smart Advertising" class="hero-full-bg-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80';">
       <div class="hero-copy-col">
         <span class="hero-eyebrow">S&amp;F Smart Advertising • رؤية متكاملة للنمو</span>
-        <h1>نحن حلول وتطوير علامات تجارية</h1>
-        <p>نصنع لعلامتك التجارية حضوراً يفرض قيمته في السوق؛ بدءاً من بناء الهوية الاستراتيجية والمنصات الرقمية، وصولاً إلى الحملات التي تحوّل الطموح إلى نمو حقيقي ومستدام.</p>
+        <h1>متخصصون في حلول وتطوير الأعمال والشركات</h1>
+        <p>نطوّر العلامات التجارية من الجذور: بناء الهوية، إدارة حسابات التواصل، صناعة المحتوى التسويقي، وإطلاق الإعلانات الممولة التي تحوّل الحضور إلى نمو ومبيعات فعلية.</p>
         <div class="hero-actions-wrap">
-          <button type="button" class="hero-cta-btn" data-agency-modal="start_project">
-            <span>←</span>
-            <span>ابدأ مشروعك الآن</span>
-          </button>
-          <a href="#clients-section" class="hero-secondary-btn">استعرض شركاء النجاح</a>
+          <button type="button" class="hero-cta-btn" data-agency-modal="start_project"><span>←</span><span>ابدأ مشروعك الآن</span></button>
+          <a href="#clients-section" class="hero-secondary-btn">استعرض عملاءنا ومشاريعنا</a>
         </div>
       </div>
     </div>
   </section>
 
   <main class="main-wrapper">
-    <!-- 1. قسم شركاء النجاح -->
+    <!-- 1. عملاؤنا -->
     <section id="clients-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
         <span class="section-kicker">ثقة العلامات التجارية والصناعية</span>
-        <h2>شركاء النجاح</h2>
-        <p>نماذج من الشركات والعلامات التي تولّينا تطوير حضورها الرقمي، وإدارة حساباتها، وبناء منصاتها الإلكترونية. اضغط على أي علامة لعرض تفاصيل المشروع وروابطه الرسمية.</p>
+        <h2>عملاؤنا ومشاريعنا</h2>
+        <p>في كل علامة عملنا كفريق متكامل: تطوير العلامة، إدارة الحسابات، المحتوى التسويقي، الهوية، والإعلانات.</p>
       </div>
 
-      <div class="clients-vertical-stack">
-        <button type="button" class="client-vertical-card scroll-stack-card" data-client="power_icon">
-          <span class="client-card-main">
-            <span class="client-logo-circle-badge">PI</span>
-            <span class="client-text-block">
-              <span class="client-sector-pill">قطاع الطاقة والأنظمة الكهربائية</span>
-              <span class="client-card-title">Power Icon</span>
-              <span class="client-focus-line">توريد وصيانة المولدات وحلول الطاقة — تنظيم الحضور الرقمي وصياغة المحتوى الفني والتعريفي.</span>
-            </span>
-          </span>
-          <span class="item-open-tag">ملف الشريك والروابط ←</span>
-        </button>
-
-        <button type="button" class="client-vertical-card scroll-stack-card" data-client="studio_originals">
-          <span class="client-card-main">
-            <span class="client-logo-circle-badge">SO</span>
-            <span class="client-text-block">
-              <span class="client-sector-pill">التصميم الداخلي والعمارة</span>
-              <span class="client-card-title">Studio Originals</span>
-              <span class="client-focus-line">التصميم الداخلي والديكور المعماري — توحيد الهوية البصرية وإبراز المشاريع السكنية والتجارية.</span>
-            </span>
-          </span>
-          <span class="item-open-tag">ملف الشريك والروابط ←</span>
-        </button>
-
-        <button type="button" class="client-vertical-card scroll-stack-card" data-client="muhlers_mach">
-          <span class="client-card-main">
-            <span class="client-logo-circle-badge">MM</span>
-            <span class="client-text-block">
-              <span class="client-sector-pill">القطاع الصناعي وخطوط الإنتاج</span>
-              <span class="client-card-title">MUHLERS MACH</span>
-              <span class="client-focus-line">ماكينات التعبئة والتغليف والصناعات الغذائية — تصميم وتطوير الموقع الإلكتروني وإدارة الحسابات الرقمية.</span>
-            </span>
-          </span>
-          <span class="item-open-tag">ملف الشريك والروابط ←</span>
-        </button>
+      <div class="clients-marquee-wrap scroll-stack-card">
+        <div class="swiper clients-marquee-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="client-carousel-card">
+                <div class="client-logo-circle-badge" data-logo="images/power-logo.jpeg">PI</div>
+                <h3 class="client-card-title">Power Icon</h3>
+                <p class="client-focus-line">توريد وصيانة المولدات وحلول الطاقة الكهربائية.</p>
+                <div class="client-pillars-mini"><span>تطوير علامة</span><span>إدارة حسابات</span><span>محتوى</span><span>هوية</span><span>إعلانات</span></div>
+                <button type="button" class="client-work-btn" data-client="power_icon">استعراض دراسة الحالة ←</button>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="client-carousel-card">
+                <div class="client-logo-circle-badge" data-logo="images/studio-logo.jpeg">SO</div>
+                <h3 class="client-card-title">Studio Originals</h3>
+                <p class="client-focus-line">التصميم الداخلي والديكور وتنفيذ المساحات.</p>
+                <div class="client-pillars-mini"><span>تطوير علامة</span><span>إدارة حسابات</span><span>محتوى</span><span>هوية</span><span>إعلانات</span></div>
+                <button type="button" class="client-work-btn" data-client="studio_originals">عرض ملف المشروع ←</button>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="client-carousel-card">
+                <div class="client-logo-circle-badge" data-logo="images/muhlers-logo.jpeg">MM</div>
+                <h3 class="client-card-title">MUHLERS MACH</h3>
+                <p class="client-focus-line">ماكينات التعبئة والتغليف والصناعات الغذائية.</p>
+                <div class="client-pillars-mini"><span>تطوير علامة</span><span>إدارة حسابات</span><span>محتوى</span><span>هوية</span><span>إعلانات</span></div>
+                <button type="button" class="client-work-btn" data-client="muhlers_mach">نتائج القطاع الصناعي ←</button>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="client-carousel-card">
+                <div class="client-logo-circle-badge" data-logo="images/WhatsApp Image 2026-12-26 at 8.12.14 PM.jpeg">IB</div>
+                <h3 class="client-card-title">Icon Beauty &amp; Aesthetics</h3>
+                <p class="client-focus-line">عيادة تجميل وعناية فاخرة وهوية بصرية متكاملة.</p>
+                <div class="client-pillars-mini"><span>تطوير علامة</span><span>إدارة حسابات</span><span>محتوى</span><span>هوية</span><span>إعلانات</span></div>
+                <button type="button" class="client-work-btn" data-client="icon_beauty">تفاصيل الهوية والعيادة ←</button>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="client-carousel-card">
+                <div class="client-logo-circle-badge" data-logo="images/WhatsApp Image 2026-12-26 at 8.12.13 PM (1).jpeg">AD</div>
+                <h3 class="client-card-title">ATAŞEHİR DİŞ HASTANESİ</h3>
+                <p class="client-focus-line">مشفى ومركز طب الأسنان وهوية طبية متكاملة.</p>
+                <div class="client-pillars-mini"><span>تطوير علامة</span><span>إدارة حسابات</span><span>محتوى</span><span>هوية</span><span>إعلانات</span></div>
+                <button type="button" class="client-work-btn" data-client="atasehir_dis">تقرير الهوية الطبية ←</button>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="client-carousel-card">
+                <div class="client-logo-circle-badge" data-logo="images/WhatsApp Image 2026-12-26 at 8.12.12 PM.jpeg">BB</div>
+                <h3 class="client-card-title">BITE &amp; BUN</h3>
+                <p class="client-focus-line">علامة مطاعم وبرغر وهوية تغليف وتقديم متكاملة.</p>
+                <div class="client-pillars-mini"><span>تطوير علامة</span><span>إدارة حسابات</span><span>محتوى</span><span>هوية</span><span>إعلانات</span></div>
+                <button type="button" class="client-work-btn" data-client="bite_and_bun">تجربة العلامة الغذائية ←</button>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="client-carousel-card">
+                <div class="client-logo-circle-badge" data-logo="images/WhatsApp Image 2026-12-26 at 8.12.11 PM (1).jpeg">TB</div>
+                <h3 class="client-card-title">TERRA BOTANICA</h3>
+                <p class="client-focus-line">منتجات عناية عضوية وهوية بصرية وتغليف طبيعي.</p>
+                <div class="client-pillars-mini"><span>تطوير علامة</span><span>إدارة حسابات</span><span>محتوى</span><span>هوية</span><span>إعلانات</span></div>
+                <button type="button" class="client-work-btn" data-client="terra_botanica">إنجازات العناية العضوية ←</button>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="client-carousel-card">
+                <div class="client-logo-circle-badge" data-logo="images/WhatsApp Image 2026-12-26 at 8.12.13 PM.jpeg">OP</div>
+                <h3 class="client-card-title">ODAX Premium</h3>
+                <p class="client-focus-line">أثاث فاخر وتصميم منزلي وهوية مؤسسية متكاملة.</p>
+                <div class="client-pillars-mini"><span>تطوير علامة</span><span>إدارة حسابات</span><span>محتوى</span><span>هوية</span><span>إعلانات</span></div>
+                <button type="button" class="client-work-btn" data-client="odax_premium">معرض الأثاث الفاخر ←</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-button-next clients-next"></div>
+        <div class="swiper-button-prev clients-prev"></div>
       </div>
     </section>
 
-    <!-- 2. مقتطفات بصرية -->
+    <!-- 2. معرض الأعمال + سلايد 7 مواقع دائرية -->
     <section id="showcase-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
-        <span class="section-kicker">مقتطفات من التنفيذ</span>
-        <h2>مقتطفات بصرية</h2>
-        <p>لقطات مختارة من التصاميم والحملات والهويات البصرية التي ننفذها في مختلف القطاعات.</p>
+        <h2>معرض الأعمال</h2>
       </div>
 
-      <div class="swiper showcase-swiper scroll-stack-card">
-        <div class="swiper-wrapper">
-          <div class="swiper-slide"><img src="139265.jpg" loading="lazy" onerror="this.onerror=null; this.src='https://i.imgur.com/DAkdEbF.jpeg'" alt="عرض مرئي 1"></div>
-          <div class="swiper-slide"><img src="208369.jpg" loading="lazy" onerror="this.onerror=null; this.src='https://i.imgur.com/6w2gyv5.jpeg'" alt="عرض مرئي 2"></div>
-          <div class="swiper-slide"><img src="209333.jpg" loading="lazy" onerror="this.onerror=null; this.src='https://i.imgur.com/jTApt2A.jpeg'" alt="عرض مرئي 3"></div>
-          <div class="swiper-slide"><img src="139270.jpg" loading="lazy" onerror="this.onerror=null; this.src='https://i.imgur.com/Dt4s9TS.jpeg'" alt="عرض مرئي 4"></div>
-          <div class="swiper-slide"><img src="208468.jpg" loading="lazy" onerror="this.onerror=null; this.src='https://i.imgur.com/8z2RgVo.jpeg'" alt="عرض مرئي 5"></div>
-          <div class="swiper-slide"><img src="139271.jpg" loading="lazy" onerror="this.onerror=null; this.src='https://i.imgur.com/8vDUooz.jpeg'" alt="عرض مرئي 6"></div>
+      <button type="button" class="portfolio-single-cover scroll-stack-card" data-agency-modal="brand_identity_gallery">
+        <img src="images/WhatsApp Image 2026-12-26 at 8.11.46 PM.jpeg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=80'" alt="معرض الهويات">
+        <div class="portfolio-cover-overlay">
+          <span class="cta-pill">فتح الهويات والباليتات ←</span>
         </div>
-        <div class="swiper-button-next showcase-next"></div>
-        <div class="swiper-button-prev showcase-prev"></div>
+      </button>
+
+      <div class="button-group scroll-stack-card">
+        <button type="button" class="profile-button" data-agency-modal="brand_identity_gallery">الهويات</button>
+        <button type="button" class="profile-button" id="togglePortfolioWebsitesBtn">المواقع (7)</button>
+        <button type="button" class="profile-button" data-agency-modal="agency_profile">الملف التعريفي</button>
+        <button type="button" class="profile-button" data-agency-modal="start_project">ابدأ مشروعك</button>
+      </div>
+
+      <div id="portfolioWebsitesPanel" class="portfolio-websites-panel">
+        <div class="portfolio-websites-panel-head">
+          <h3>مواقع مرجعية (7) — تحريك يدوي</h3>
+          <button type="button" class="profile-button" style="padding:6px 16px;font-size:0.86rem;" id="closePortfolioWebsitesBtn">إغلاق</button>
+        </div>
+        <div class="websites-circle-wrap">
+          <div class="swiper websites-circle-swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><button type="button" class="website-circle-orb" data-website="aman" style="background-image:url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=600&q=80')"><span class="website-orb-name">Aman Resorts</span><span class="website-orb-tag">ضيافة فاخرة</span></button></div>
+              <div class="swiper-slide"><button type="button" class="website-circle-orb" data-website="rimowa" style="background-image:url('https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?auto=format&fit=crop&w=600&q=80')"><span class="website-orb-name">RIMOWA</span><span class="website-orb-tag">هندسة سفر</span></button></div>
+              <div class="swiper-slide"><button type="button" class="website-circle-orb" data-website="bang_olufsen" style="background-image:url('https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80')"><span class="website-orb-name">Bang &amp; Olufsen</span><span class="website-orb-tag">صوتيات فاخرة</span></button></div>
+              <div class="swiper-slide"><button type="button" class="website-circle-orb" data-website="porsche" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80')"><span class="website-orb-name">Porsche</span><span class="website-orb-tag">فخامة وهندسة</span></button></div>
+              <div class="swiper-slide"><button type="button" class="website-circle-orb" data-website="cartier" style="background-image:url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80')"><span class="website-orb-name">Cartier</span><span class="website-orb-tag">مجوهرات راقية</span></button></div>
+              <div class="swiper-slide"><button type="button" class="website-circle-orb" data-website="b_and_b_italia" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80')"><span class="website-orb-name">B&amp;B Italia</span><span class="website-orb-tag">أثاث معماري</span></button></div>
+              <div class="swiper-slide"><button type="button" class="website-circle-orb" data-website="loro_piana" style="background-image:url('https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=600&q=80')"><span class="website-orb-name">Loro Piana</span><span class="website-orb-tag">أقمشة وخامات</span></button></div>
+            </div>
+          </div>
+          <div class="swiper-button-next websites-next"></div>
+          <div class="swiper-button-prev websites-prev"></div>
+        </div>
       </div>
 
       <div class="agency-tracks-row scroll-stack-card">
-        <div class="agency-track-box">
-          <strong>+360°</strong>
-          <span>تغطية تسويقية وبصرية متكاملة من التأسيس حتى الإطلاق والقياس</span>
-        </div>
-        <div class="agency-track-box">
-          <strong>9 مسارات</strong>
-          <span>تخصصات مترابطة لبناء العلامات التجارية وتطوير المشاريع</span>
-        </div>
-        <div class="agency-track-box">
-          <strong>B2B &amp; B2C</strong>
-          <span>خبرة عملية في تسويق الشركات الصناعية والتجارية والخدمية</span>
-        </div>
-      </div>
-
-      <div class="button-group scroll-stack-card">
-        <button type="button" class="profile-button" data-agency-modal="agency_profile">الملف التعريفي</button>
-        <button type="button" class="profile-button" data-agency-modal="start_project">إطلاق الهوية الرقمية</button>
+        <div class="agency-track-box"><strong>+360°</strong><span>تغطية تسويقية وبصرية</span></div>
+        <div class="agency-track-box"><strong>11 مساراً</strong><span>أعمال وAI وهوية</span></div>
+        <div class="agency-track-box"><strong>B2B &amp; B2C</strong><span>شركات وصناعة</span></div>
       </div>
     </section>
 
@@ -1708,298 +715,111 @@
       <div class="section-header">
         <span class="section-kicker">شريكك الاستراتيجي للنمو</span>
         <h2>القيمة المضافة</h2>
-        <p>نحن لا نكتفي بنشر المحتوى أو تصميم الإعلانات، بل نعمل كذراع تسويقي وتطويري يبني للمشروع مكانة تنافسية مستدامة.</p>
+        <p>نعمل كذراع تسويقي وتطويري يبني للمشروع مكانة تنافسية مستدامة.</p>
       </div>
-
       <div class="why-vertical-stack">
         <div class="why-lead-card scroll-stack-card">
           <h3>نربط بين قوة الهوية البصرية وانضباط التخطيط التجاري</h3>
-          <p>تواجه الكثير من المشاريع والشركات تحدياً حقيقياً في تحويل جودة منتجاتها أو خدماتها إلى حضور رقمي مقنع يجذب العملاء المناسبين. في S&amp;F Smart Advertising نبدأ بفهم نموذج عملك، وجمهورك المستهدف، ونقاط قوتك التنافسية قبل صياغة أي رسالة إعلانية.</p>
-          <p>سواء كنت تدير منشأة صناعية، أو مكتباً معمارياً، أو علامة تجارية ناشئة، نصمم لك منظومة مترابطة تجمع بين الموقع الإلكتروني، والهوية البصرية، وإدارة الحسابات، والحملات الممولة لتحقيق نمو متوازن وقابل للقياس.</p>
-          <div class="why-us-quote">
-            «النجاح التسويقي الحقيقي يبدأ عندما تتحدث كل تفاصيل علامتك التجارية بلغة واحدة واضحة ومقنعة.»
-          </div>
+          <p>في S&amp;F Smart Advertising نبدأ بفهم نموذج عملك، وجمهورك المستهدف، ونقاط قوتك التنافسية قبل صياغة أي رسالة مؤسسية.</p>
+          <div class="why-us-quote">«النجاح المؤسسي الحقيقي يبدأ عندما تتحدث كل تفاصيل العلامة التجارية بلغة واحدة واضحة ومقنعة.»</div>
         </div>
-
-        <div class="why-pillar-item scroll-stack-card">
-          <span class="pillar-badge">01</span>
-          <div class="pillar-text">
-            <h4>تشخيص دقيق قبل التنفيذ</h4>
-            <p>نحلل وضع حساباتك الحالية، والمنافسين في قطاعك، وسلوك عملائك المحتملين لنبني خطة عمل مبنية على معطيات واقعية لا اجتهادات عشوائية.</p>
-          </div>
-        </div>
-
-        <div class="why-pillar-item scroll-stack-card">
-          <span class="pillar-badge">02</span>
-          <div class="pillar-text">
-            <h4>هوية بصرية وتحريرية متسقة</h4>
-            <p>نوحّد أسلوب التصميم وصياغة المحتوى عبر جميع منصاتك الرقمية وموقعك الإلكتروني بما يعزز ثقة العميل ويرسخ صورتك المؤسسية.</p>
-          </div>
-        </div>
-
-        <div class="why-pillar-item scroll-stack-card">
-          <span class="pillar-badge">03</span>
-          <div class="pillar-text">
-            <h4>تطوير مستمر وتقارير شفافة</h4>
-            <p>نتابع مؤشرات الأداء والاستفسارات والمبيعات بشكل دوري، ونحسّن الحملات والمحتوى باستمرار لضمان أعلى كفاءة لكل ميزانية تُستثمر.</p>
-          </div>
-        </div>
+        <div class="why-pillar-item scroll-stack-card"><span class="pillar-badge">01</span><div class="pillar-text"><h4>تشخيص دقيق قبل التنفيذ</h4><p>تحليل وضع الحسابات الحالية والمنافسين وسلوك العملاء لبناء خطة عمل مبنية على معطيات واقعية.</p></div></div>
+        <div class="why-pillar-item scroll-stack-card"><span class="pillar-badge">02</span><div class="pillar-text"><h4>هوية بصرية وتحريرية متسقة</h4><p>توحيد أسلوب التصميم وصياغة المحتوى عبر جميع المنصات الرقمية والموقع الإلكتروني.</p></div></div>
+        <div class="why-pillar-item scroll-stack-card"><span class="pillar-badge">03</span><div class="pillar-text"><h4>تطوير مستمر وتقارير شفافة</h4><p>متابعة مؤشرات الأداء والاستفسارات بشكل دوري لضمان أعلى كفاءة لكل ميزانية تُستثمر.</p></div></div>
       </div>
     </section>
 
-    <!-- 4. نطاق التخصصات — كفرات الأيقونات مطابقة للصورة المرفقة -->
+    <!-- 4. نطاق التخصصات — كل خدمة تعرض صورها مباشرة -->
     <section id="services-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
         <span class="section-kicker">منظومة متكاملة للأعمال</span>
         <h2>نطاق التخصصات</h2>
-        <p>اضغط على أي تخصص للاطلاع على تفاصيل التنفيذ والمخرجات المعتمدة.</p>
+        <p>كل خدمة مدعومة بصور مرجعية ومخرجات عملية — اضغط على أي خدمة لفتح معرضها الكامل وطلب عرضها.</p>
       </div>
-
-      <div class="services-vertical-stack">
-        <!-- 01: تطوير العلامات التجارية -->
-        <button type="button" class="service-vertical-row featured-service-row scroll-stack-card" data-service="brand_dev">
-          <span class="service-row-right">
-            <span class="service-creative-icon-box" aria-hidden="true">
-              <i data-lucide="compass"></i>
-            </span>
-            <span class="service-row-info">
-              <span class="service-featured-pill">المسار الاستراتيجي الشامل</span>
-              <span class="service-row-title">حلول وتطوير العلامات التجارية</span>
-              <span class="service-row-summary">نصنع لعلامتك هوية تتفوّق على المنافسة وتترك أثراً لا يُنسى؛ من صياغة الرؤية والتموضع السوقي إلى بناء منظومة نمو متكاملة تُرسّخ حضورك وتضاعف قيمتك.</span>
-            </span>
-          </span>
-          <span class="item-open-tag">تفاصيل المسار ←</span>
-        </button>
-
-        <!-- 02: تصميم الهوية البصرية والجرافيك -->
-        <button type="button" class="service-vertical-row scroll-stack-card" data-service="graphic">
-          <span class="service-row-right">
-            <span class="service-creative-icon-box" aria-hidden="true">
-              <i data-lucide="palette"></i>
-            </span>
-            <span class="service-row-info">
-              <span class="service-row-title">تصميم الهوية البصرية والجرافيك</span>
-              <span class="service-row-summary">بناء الشعارات والأنظمة البصرية وتصاميم المنصات الرقمية والمطبوعات وفق دليل هوية متكامل.</span>
-            </span>
-          </span>
-          <span class="item-open-tag">تفاصيل المسار ←</span>
-        </button>
-
-        <!-- 03: تصميم وتطوير المواقع الإلكترونية -->
-        <button type="button" class="service-vertical-row scroll-stack-card" data-service="web">
-          <span class="service-row-right">
-            <span class="service-creative-icon-box" aria-hidden="true">
-              <i data-lucide="globe"></i>
-            </span>
-            <span class="service-row-info">
-              <span class="service-row-title">تصميم وتطوير المواقع الإلكترونية</span>
-              <span class="service-row-summary">تطوير مواقع شركات ومنصات تعريفية سريعة ومتجاوبة تبرز منتجاتك وتسهّل تواصل العملاء.</span>
-            </span>
-          </span>
-          <span class="item-open-tag">تفاصيل المسار ←</span>
-        </button>
-
-        <!-- 04: إدارة حسابات التواصل الاجتماعي -->
-        <button type="button" class="service-vertical-row scroll-stack-card" data-service="social">
-          <span class="service-row-right">
-            <span class="service-creative-icon-box" aria-hidden="true">
-              <i data-lucide="share-2"></i>
-            </span>
-            <span class="service-row-info">
-              <span class="service-row-title">إدارة حسابات التواصل الاجتماعي</span>
-              <span class="service-row-summary">إعداد خطط المحتوى الشهرية، التصميم والنشر المنتظم، وإدارة التفاعل وبناء مجتمع العلامة.</span>
-            </span>
-          </span>
-          <span class="item-open-tag">تفاصيل المسار ←</span>
-        </button>
-
-        <!-- 05: تصوير وإنتاج الفيديو الاحترافي -->
-        <button type="button" class="service-vertical-row scroll-stack-card" data-service="video">
-          <span class="service-row-right">
-            <span class="service-creative-icon-box" aria-hidden="true">
-              <i data-lucide="video"></i>
-            </span>
-            <span class="service-row-info">
-              <span class="service-row-title">تصوير وإنتاج الفيديو الاحترافي</span>
-              <span class="service-row-summary">إنتاج فيديوهات تعريفية وترويجية ومقاطع قصيرة تسلّط الضوء على تفاصيل خدماتك ومنتجاتك.</span>
-            </span>
-          </span>
-          <span class="item-open-tag">تفاصيل المسار ←</span>
-        </button>
-
-        <!-- 06: إدارة الحملات الإعلانية الممولة -->
-        <button type="button" class="service-vertical-row scroll-stack-card" data-service="ads">
-          <span class="service-row-right">
-            <span class="service-creative-icon-box" aria-hidden="true">
-              <i data-lucide="megaphone"></i>
-            </span>
-            <span class="service-row-info">
-              <span class="service-row-title">إدارة الحملات الإعلانية الممولة</span>
-              <span class="service-row-summary">تخطيط وإطلاق حملات استهداف دقيقة على منصات التواصل ومحركات البحث لزيادة الطلبات والمبيعات.</span>
-            </span>
-          </span>
-          <span class="item-open-tag">تفاصيل المسار ←</span>
-        </button>
-
-        <!-- 07: كتابة المحتوى التحريري والتسويقي -->
-        <button type="button" class="service-vertical-row scroll-stack-card" data-service="content">
-          <span class="service-row-right">
-            <span class="service-creative-icon-box" aria-hidden="true">
-              <i data-lucide="pen-tool"></i>
-            </span>
-            <span class="service-row-info">
-              <span class="service-row-title">كتابة المحتوى التحريري والتسويقي</span>
-              <span class="service-row-summary">صياغة النصوص الإعلانية، والمقالات المتخصصة، والملفات التعريفية بأسلوب مقنع يلائم جمهورك.</span>
-            </span>
-          </span>
-          <span class="item-open-tag">تفاصيل المسار ←</span>
-        </button>
-
-        <!-- 08: الاستشارات والتخطيط التسويقي -->
-        <button type="button" class="service-vertical-row scroll-stack-card" data-service="consulting">
-          <span class="service-row-right">
-            <span class="service-creative-icon-box" aria-hidden="true">
-              <i data-lucide="lightbulb"></i>
-            </span>
-            <span class="service-row-info">
-              <span class="service-row-title">الاستشارات والتخطيط التسويقي</span>
-              <span class="service-row-summary">جلسات تحليل وتوجيه استراتيجي لرسم خارطة طريق واضحة لنمو المشروع وتوسيع حصته السوقية.</span>
-            </span>
-          </span>
-          <span class="item-open-tag">تفاصيل المسار ←</span>
-        </button>
-
-        <!-- 09: تحسين محركات البحث (SEO) -->
-        <button type="button" class="service-vertical-row scroll-stack-card" data-service="seo">
-          <span class="service-row-right">
-            <span class="service-creative-icon-box" aria-hidden="true">
-              <i data-lucide="trending-up"></i>
-            </span>
-            <span class="service-row-info">
-              <span class="service-row-title">تحسين محركات البحث (SEO)</span>
-              <span class="service-row-summary">تهيئة المواقع والمحتوى لتصدر نتائج البحث العضوية واستقطاب زيارات مستدامة عالية الجودة.</span>
-            </span>
-          </span>
-          <span class="item-open-tag">تفاصيل المسار ←</span>
-        </button>
-      </div>
+      <div class="services-vertical-stack" id="servicesStack"></div>
     </section>
 
     <!-- 5. مراحل التنفيذ -->
     <section id="methodology-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
-        <span class="section-kicker">كيف نعمل معك</span>
+        <span class="section-kicker">منهجية العمل</span>
         <h2>مراحل التنفيذ</h2>
-        <p>نعتمد مساراً عملياً واضحاً يضمن انتقال مشروعك من الفكرة والتقييم إلى التنفيذ الاحترافي والنتائج القابلة للقياس.</p>
+        <p>مسار عملي واضح يضمن انتقال المشروع من التقييم إلى التنفيذ المؤسسي والنتائج القابلة للقياس.</p>
       </div>
-
       <div class="methodology-vertical-timeline">
-        <div class="method-timeline-card scroll-stack-card">
-          <span class="method-step-tag">المرحلة 01</span>
-          <h3>الدراسة والتحليل</h3>
-          <p>مراجعة شاملة لنشاط الشركة، وهويتها الحالية، والجمهور المستهدف، وتحديد الفرص التسويقية ذات الأولوية.</p>
-        </div>
-
-        <div class="method-timeline-card scroll-stack-card">
-          <span class="method-step-tag">المرحلة 02</span>
-          <h3>بناء الاستراتيجية</h3>
-          <p>وضع خطة العمل المتكاملة، وتحديد الرسائل الأساسية، وتوزيع المهام والقنوات الرقمية وفق جدول زمني دقيق.</p>
-        </div>
-
-        <div class="method-timeline-card scroll-stack-card">
-          <span class="method-step-tag">المرحلة 03</span>
-          <h3>الإنتاج والتنفيذ</h3>
-          <p>تصميم الهوية، وتطوير المنصات، وإنتاج المحتوى المرئي والتحريري وإطلاق الحملات بأعلى معايير الجودة.</p>
-        </div>
-
-        <div class="method-timeline-card scroll-stack-card">
-          <span class="method-step-tag">المرحلة 04</span>
-          <h3>القياس والتطوير</h3>
-          <p>متابعة الأداء وتحليل النتائج دورياً لتحسين معدلات التفاعل والتحويل ومضاعفة العائد الاستثماري للمشروع.</p>
-        </div>
+        <div class="method-timeline-card scroll-stack-card"><span class="method-step-tag">المرحلة 01</span><h3>الدراسة والتحليل</h3><p>مراجعة شاملة لنشاط الشركة، وهويتها الحالية، والجمهور المستهدف، وتحديد الفرص ذات الأولوية.</p></div>
+        <div class="method-timeline-card scroll-stack-card"><span class="method-step-tag">المرحلة 02</span><h3>بناء الاستراتيجية</h3><p>وضع خطة العمل المتكاملة، وتحديد الرسائل الأساسية، وتوزيع المهام والقنوات الرقمية وفق جدول زمني دقيق.</p></div>
+        <div class="method-timeline-card scroll-stack-card"><span class="method-step-tag">المرحلة 03</span><h3>الإنتاج والتنفيذ</h3><p>تصميم الهوية، وتطوير المنصات، وإنتاج المحتوى المرئي والتحريري بأعلى معايير الجودة.</p></div>
+        <div class="method-timeline-card scroll-stack-card"><span class="method-step-tag">المرحلة 04</span><h3>القياس والتطوير</h3><p>متابعة الأداء وتحليل النتائج دورياً لتحسين معدلات التفاعل والتحويل ومضاعفة العائد الاستثماري.</p></div>
       </div>
     </section>
 
-    <!-- 6. المركز المعرفي -->
+    <!-- 6. مكتبة الكتب — 4 كتب بأغلفتها الكاملة بدون قص -->
     <section id="articles-section" class="presentation-slide" data-slide-section>
       <div class="section-header">
         <span class="section-kicker">المعرفة والتطوير</span>
-        <h2>المركز المعرفي</h2>
-        <p>مواد معرفية متخصصة تستعرض أسس الهوية البصرية، وإدارة الحسابات، وتحسين محركات البحث، وحوكمة المشاريع.</p>
+        <h2>المكتبة</h2>
+        <p>اضغط على أي كتاب لفتحه من الغلاف الخارجي الكامل إلى الصفحات الداخلية.</p>
       </div>
 
-      <div class="articles-vertical-stack">
-        <button type="button" class="article-vertical-card scroll-stack-card" data-article="strategy_article">
-          <span class="article-card-right">
-            <img src="images/1.png" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=640&q=80'" alt="مفهوم الهوية البصرية وأهميتها">
-            <span class="article-vertical-info">
-              <span class="article-tag">الهوية البصرية</span>
-              <h3>مفهوم الهوية البصرية وأهميتها في بناء الثقة المؤسسية</h3>
-              <p>تعرّف على العناصر البصرية واللفظية التي تمنح العلامة التجارية شخصية مميزة وانطباعاً ثابتاً في أذهان العملاء عبر كافة القنوات.</p>
-            </span>
-          </span>
-          <span class="item-open-tag">قراءة المقال ←</span>
+      <div class="books-shelf-grid">
+        <button type="button" class="book-cover-card scroll-stack-card" data-article="strategy_article">
+          <div class="book-cover-frame">
+            <img src="images/1.png" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=640&q=80'" alt="كتاب الهوية البصرية">
+          </div>
+          <div class="book-cover-caption">
+            <strong>مفهوم الهوية البصرية وأهميتها</strong>
+            <span>فتح الكتاب ←</span>
+          </div>
         </button>
 
-        <button type="button" class="article-vertical-card scroll-stack-card" data-article="seo_article">
-          <span class="article-card-right">
-            <img src="images/2.png" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=640&q=80'" alt="ما هو تحسين محركات البحث (SEO)؟">
-            <span class="article-vertical-info">
-              <span class="article-tag">SEO</span>
-              <h3>ما هو تحسين محركات البحث (SEO)؟</h3>
-              <p>منهجية عملية لرفع ظهور المواقع في نتائج البحث العضوية واستقطاب الزوار ذوي الاهتمام الفعلي دون الاعتماد الدائم على الإعلانات.</p>
-            </span>
-          </span>
-          <span class="item-open-tag">قراءة المقال ←</span>
+        <button type="button" class="book-cover-card scroll-stack-card" data-article="seo_article">
+          <div class="book-cover-frame">
+            <img src="images/2.png" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=640&q=80'" alt="كتاب SEO">
+          </div>
+          <div class="book-cover-caption">
+            <strong>تحسين محركات البحث (SEO)</strong>
+            <span>فتح الكتاب ←</span>
+          </div>
         </button>
 
-        <button type="button" class="article-vertical-card scroll-stack-card" data-article="social_article">
-          <span class="article-card-right">
-            <img src="images/4.png" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=640&q=80'" alt="أسس إدارة حسابات التواصل الاجتماعي">
-            <span class="article-vertical-info">
-              <span class="article-tag">إدارة الحسابات</span>
-              <h3>أسس إدارة حسابات التواصل الاجتماعي</h3>
-              <p>تخطيط المحتوى وجدولته وتحليل الأداء لتحويل المنصات الرقمية إلى قنوات تواصل فعالة تبني الثقة وتدعم المبيعات.</p>
-            </span>
-          </span>
-          <span class="item-open-tag">قراءة المقال ←</span>
+        <button type="button" class="book-cover-card scroll-stack-card" data-article="social_article">
+          <div class="book-cover-frame">
+            <img src="images/4.png" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=640&q=80'" alt="كتاب إدارة الحسابات">
+          </div>
+          <div class="book-cover-caption">
+            <strong>إدارة حسابات التواصل الاجتماعي</strong>
+            <span>فتح الكتاب ←</span>
+          </div>
         </button>
 
-        <button type="button" class="article-vertical-card scroll-stack-card" data-article="brand_pm_article">
-          <span class="article-card-right">
-            <img src="images/3.png" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=640&q=80'" alt="التكامل بين إدارة العلامة وإدارة المشاريع">
-            <span class="article-vertical-info">
-              <span class="article-tag">العلامة التجارية والمشاريع</span>
-              <h3>التكامل بين إدارة العلامة وإدارة المشاريع</h3>
-              <p>كيف يضمن الربط بين وضوح الهوية وانضباط التنفيذ جودة المخرجات والالتزام بالجداول الزمنية في كافة مراحل العمل.</p>
-            </span>
-          </span>
-          <span class="item-open-tag">قراءة المقال ←</span>
+        <button type="button" class="book-cover-card scroll-stack-card" data-article="brand_pm_article">
+          <div class="book-cover-frame">
+            <img src="images/3.png" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=640&q=80'" alt="كتاب إدارة العلامة والمشاريع">
+          </div>
+          <div class="book-cover-caption">
+            <strong>التكامل بين العلامة والمشاريع</strong>
+            <span>فتح الكتاب ←</span>
+          </div>
         </button>
       </div>
     </section>
 
-    <!-- 7. خطوتك القادمة -->
     <section id="contact-cta-section" class="agency-cta-banner presentation-slide" data-slide-section>
       <div class="cta-banner-copy">
-        <h2>هل أنت مستعد لنقل مشروعك إلى مستوى أكثر احترافية؟</h2>
-        <p>تواصل مع فريق S&amp;F Smart Advertising للحصول على تقييم أولي لحضورك الرقمي وخطة عمل مصممة خصيصاً لأهداف علامتك التجارية.</p>
+        <h2>هل ترغبون في الارتقاء بحضور مؤسستكم إلى مستوى أكثر احترافية؟</h2>
+        <p>يسعد فريق S&amp;F Smart Advertising بتقديم تقييم أولي للحضور الرقمي وإعداد خطة عمل مخصصة لأهداف شركتكم.</p>
       </div>
       <div class="hero-actions-wrap">
-        <button type="button" class="hero-cta-btn" data-agency-modal="start_project">
-          <span>←</span>
-          <span>بناء المشروع فوراً</span>
-        </button>
+        <button type="button" class="hero-cta-btn" data-agency-modal="start_project"><span>←</span><span>بناء المشروع فوراً</span></button>
         <button type="button" class="hero-secondary-btn" data-agency-modal="consulting_session">تنسيق موعد استشاري</button>
       </div>
     </section>
   </main>
 
-  <!-- النافذة التفاعلية للعملاء والخدمات والمقالات والملف التعريفي -->
   <div class="detail-modal" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="detail-modal-box">
       <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="إغلاق النافذة">✕</button>
-
       <div class="modal-header-row">
         <div id="modalClientLogoBox" class="modal-client-logo-box"></div>
         <div id="modalServiceBadgePreview" class="modal-service-badge-preview" aria-hidden="true"></div>
@@ -2010,34 +830,58 @@
       </div>
 
       <div class="modal-actions-row" id="modalLinks"></div>
+
+      <!-- ركائز العمل الخمس للعلامة التجارية -->
+      <div id="brandScopePills" class="brand-scope-pills"></div>
+
+      <!-- معرض 5 صور لكل علامة مع إظهار الباليت كاملاً -->
+      <div id="brandGallery5" class="brand-gallery-5"></div>
+
+      <!-- معرض صور داخل مودال الخدمة -->
+      <div id="serviceGalleryModal" class="service-gallery-modal"></div>
+
+      <!-- بطاقة SEO -->
+      <div id="seoCardPreview" class="seo-card-preview" style="display:none;">
+        <img id="seoPreviewImg" src="images/2.png" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80'" alt="SEO">
+        <div class="seo-card-meta">
+          <strong>بنية الظهور العضوي والأرشفة (SEO)</strong>
+          <p>تنظيم الكلمات المفتاحية، وسرعة التحميل، والربط الداخلي، والمحتوى المتخصص لبناء زيارات مستدامة.</p>
+        </div>
+      </div>
+
+      <div id="modalPalettesGrid" class="identities-grid-modal"></div>
       <div id="modalClientStory" class="modal-story-box" style="display:none;"></div>
       <ul class="modal-sub-list" id="modalFeatures"></ul>
-      <div id="modalArticleContent" class="modal-article-full" style="display:none;"></div>
+
+      <!-- عرض الكتاب من الخارج والداخل -->
+      <div id="bookOpenSpread" class="book-open-spread">
+        <div class="book-outside-cover">
+          <img id="bookCoverImg" src="images/1.png" alt="غلاف الكتاب">
+          <div class="book-outside-overlay">
+            <span class="book-outside-badge">الغلاف الخارجي</span>
+            <div id="bookCoverCaption" style="font-family:'Cairo',sans-serif;font-weight:800;color:var(--gold-soft);"></div>
+          </div>
+        </div>
+        <div id="bookInsidePages" class="book-inside-pages"></div>
+      </div>
     </div>
   </div>
 
-  <!-- فوتر متناسق مع ألوان الموقع الذهبية الزيتونية والفحمية -->
+  <!-- عارض صور مكبّر بدون قص -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="إغلاق الصورة">✕</button>
+    <img id="lightboxImg" src="" alt="عرض مكبّر">
+  </div>
+
   <footer class="site-footer">
     <div class="ringed-social-row">
-      <!-- فيسبوك -->
-      <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener noreferrer" class="ringed-circle-icon" aria-label="فيسبوك">
-        <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-      </a>
-
-      <!-- إنستغرام -->
-      <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener noreferrer" class="ringed-circle-icon" aria-label="إنستغرام">
-        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-      </a>
-
-      <!-- تيك توك -->
-      <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener noreferrer" class="ringed-circle-icon" aria-label="تيك توك">
-        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-      </a>
+      <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener noreferrer" class="ringed-circle-icon" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+      <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener noreferrer" class="ringed-circle-icon" aria-label="إنستغرام"><svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg></a>
+      <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener noreferrer" class="ringed-circle-icon" aria-label="تيك توك"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
     </div>
     <p class="copyright-text">© 2026 جميع الحقوق محفوظة لـ S&amp;F Smart Advertising</p>
   </footer>
 
-  <!-- زر واتساب عائم -->
   <a href="https://wa.me/+905340389162" target="_blank" rel="noopener noreferrer" class="whatsapp-float-ringed" aria-label="تواصل عبر واتساب">
     <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.21c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.235 8.235 0 0 1-1.26-4.4c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.188 8.188 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.2 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>
   </a>
@@ -2047,19 +891,31 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
   <script>
-    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-      window.lucide.createIcons();
-    }
-
     const SOCIAL_ICONS = {
-      facebook: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>`,
-      instagram: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`,
-      website: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm6.93 6h-3.2a15.65 15.65 0 0 0-1.38-3.56A8.026 8.026 0 0 1 18.93 8zM12 4.06A13.68 13.68 0 0 1 13.65 8h-3.3A13.68 13.68 0 0 1 12 4.06zM4.26 14a7.89 7.89 0 0 1 0-4h3.38a16.7 16.7 0 0 0 0 4zm.81 2h3.2a15.65 15.65 0 0 0 1.38 3.56A8.026 8.026 0 0 1 5.07 16zm3.2-8h-3.2a8.026 8.026 0 0 1 4.58-3.56A15.65 15.65 0 0 0 8.27 8zM12 19.94A13.68 13.68 0 0 1 10.35 16h3.3A13.68 13.68 0 0 1 12 19.94zm2.35-5.94H9.65a14.66 14.66 0 0 1 0-4h4.7a14.66 14.66 0 0 1 0 4zm0 5.56A15.65 15.65 0 0 0 15.73 16h3.2a8.026 8.026 0 0 1-4.58 3.56zM16.36 14a16.7 16.7 0 0 0 0-4h3.38a7.89 7.89 0 0 1 0 4z"/></svg>`,
-      whatsapp: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.21c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.235 8.235 0 0 1-1.26-4.4c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.188 8.188 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.2 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>`
+      facebook: `<svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>`,
+      instagram: `<svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`,
+      website: `<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm6.93 6h-3.2a15.65 15.65 0 0 0-1.38-3.56A8.026 8.026 0 0 1 18.93 8zM12 4.06A13.68 13.68 0 0 1 13.65 8h-3.3A13.68 13.68 0 0 1 12 4.06zM4.26 14a7.89 7.89 0 0 1 0-4h3.38a16.7 16.7 0 0 0 0 4zm.81 2h3.2a15.65 15.65 0 0 0 1.38 3.56A8.026 8.026 0 0 1 5.07 16zm3.2-8h-3.2a8.026 8.026 0 0 1 4.58-3.56A15.65 15.65 0 0 0 8.27 8zM12 19.94A13.68 13.68 0 0 1 10.35 16h3.3A13.68 13.68 0 0 1 12 19.94zm2.35-5.94H9.65a14.66 14.66 0 0 1 0-4h4.7a14.66 14.66 0 0 1 0 4zm0 5.56A15.65 15.65 0 0 0 15.73 16h3.2a8.026 8.026 0 0 1-4.58 3.56zM16.36 14a16.7 16.7 0 0 0 0-4h3.38a7.89 7.89 0 0 1 0 4z"/></svg>`,
+      whatsapp: `<svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.21c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.235 8.235 0 0 1-1.26-4.4c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.188 8.188 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.2 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>`
     };
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+    function openLightbox(src) {
+      if (!src) return;
+      lightboxImg.src = src;
+      lightboxModal.classList.add('open');
+      lightboxModal.setAttribute('aria-hidden', 'false');
+    }
+    function closeLightbox() {
+      lightboxModal.classList.remove('open');
+      lightboxModal.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    }
+    lightboxCloseBtn.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', e => { if (e.target === lightboxModal) closeLightbox(); });
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clickRippleLayer = document.getElementById('clickRippleLayer');
     document.addEventListener('pointerdown', e => {
       if (prefersReducedMotion || !clickRippleLayer) return;
@@ -2073,57 +929,40 @@
 
     if (window.particlesJS) {
       particlesJS('particles-js', {
-        particles: {
-          number: { value: 65, density: { enable: true, value_area: 800 } },
-          color: { value: '#caa23a' },
-          shape: { type: 'circle' },
-          opacity: { value: 0.45 },
-          size: { value: 3.5, random: true },
-          line_linked: { enable: true, distance: 145, color: '#caa23a', opacity: 0.28, width: 1 },
-          move: { enable: true, speed: 1.8, out_mode: 'out' }
-        },
-        interactivity: {
-          events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' } },
-          modes: { repulse: { distance: 90 }, push: { particles_nb: 3 } }
-        },
+        particles: { number: { value: 65, density: { enable: true, value_area: 800 } }, color: { value: '#caa23a' }, shape: { type: 'circle' }, opacity: { value: 0.45 }, size: { value: 3.5, random: true }, line_linked: { enable: true, distance: 145, color: '#caa23a', opacity: 0.28, width: 1 }, move: { enable: true, speed: 1.8, out_mode: 'out' } },
+        interactivity: { events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' } }, modes: { repulse: { distance: 90 }, push: { particles_nb: 3 } } },
         retina_detect: true
       });
     }
 
+    let websitesSwiperInstance = null;
     if (window.Swiper) {
-      new Swiper('.showcase-swiper', {
-        loop: true,
-        spaceBetween: 14,
-        slidesPerView: 1,
-        speed: 550,
-        autoplay: {
-          delay: 2800,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true
-        },
-        navigation: {
-          nextEl: '.showcase-next',
-          prevEl: '.showcase-prev'
-        },
-        breakpoints: {
-          640: { slidesPerView: 2 },
-          992: { slidesPerView: 3 }
-        }
+      new Swiper('.clients-marquee-swiper', {
+        loop: false, spaceBetween: 18, slidesPerView: 1,
+        navigation: { nextEl: '.clients-next', prevEl: '.clients-prev' },
+        breakpoints: { 640: { slidesPerView: 2 }, 992: { slidesPerView: 3 } }
+      });
+      websitesSwiperInstance = new Swiper('.websites-circle-swiper', {
+        loop: false, spaceBetween: 22, slidesPerView: 2,
+        navigation: { nextEl: '.websites-next', prevEl: '.websites-prev' },
+        breakpoints: { 640: { slidesPerView: 3 }, 992: { slidesPerView: 4 } }
       });
     }
+
+    const portfolioWebsitesPanel = document.getElementById('portfolioWebsitesPanel');
+    document.getElementById('togglePortfolioWebsitesBtn').addEventListener('click', () => {
+      portfolioWebsitesPanel.classList.toggle('open');
+      if (portfolioWebsitesPanel.classList.contains('open')) {
+        portfolioWebsitesPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (websitesSwiperInstance) websitesSwiperInstance.update();
+      }
+    });
+    document.getElementById('closePortfolioWebsitesBtn').addEventListener('click', () => portfolioWebsitesPanel.classList.remove('open'));
 
     const menuToggle = document.getElementById('menuToggle');
     const sideNav = document.getElementById('sideNav');
     const overlay = document.getElementById('overlay');
-
-    function setNavState(open) {
-      sideNav.classList.toggle('open', open);
-      menuToggle.classList.toggle('open', open);
-      overlay.classList.toggle('active', open);
-      menuToggle.setAttribute('aria-expanded', String(open));
-      sideNav.setAttribute('aria-hidden', String(!open));
-    }
-
+    function setNavState(open) { sideNav.classList.toggle('open', open); menuToggle.classList.toggle('open', open); overlay.classList.toggle('active', open); }
     menuToggle.addEventListener('click', () => setNavState(!sideNav.classList.contains('open')));
     overlay.addEventListener('click', () => setNavState(false));
     document.querySelectorAll('.side-nav a').forEach(a => a.addEventListener('click', () => setNavState(false)));
@@ -2131,393 +970,395 @@
     const langSwitcherBtn = document.getElementById('langSwitcherBtn');
     const langs = ['AR ⌄', 'TR ⌄', 'EN ⌄'];
     let langIdx = 0;
-    langSwitcherBtn.addEventListener('click', () => {
-      langIdx = (langIdx + 1) % langs.length;
-      langSwitcherBtn.textContent = langs[langIdx];
-    });
+    langSwitcherBtn.addEventListener('click', () => { langIdx = (langIdx + 1) % langs.length; langSwitcherBtn.textContent = langs[langIdx]; });
 
     const slideSections = Array.from(document.querySelectorAll('[data-slide-section]'));
-    const stackCards = Array.from(document.querySelectorAll('.scroll-stack-card'));
     const progressBar = document.getElementById('presentationProgress');
     const heroSection = document.getElementById('heroSection');
     const navLinks = Array.from(document.querySelectorAll('.center-nav-links a'));
 
-    if (prefersReducedMotion) {
-      slideSections.forEach(sec => sec.classList.add('is-revealed'));
-      stackCards.forEach(card => card.classList.add('card-visible'));
-    } else {
-      const sectionObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-          }
-        });
-      }, { threshold: 0.08 });
-
-      slideSections.forEach(sec => sectionObserver.observe(sec));
-
-      const cardObserver = new IntersectionObserver(entries => {
-        entries.forEach((entry, idx) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => {
-              entry.target.classList.add('card-visible');
-            }, Math.min(idx * 55, 220));
-            cardObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-
-      stackCards.forEach(card => cardObserver.observe(card));
-    }
-
-    const trackedTargets = [heroSection, ...slideSections].filter(Boolean);
-
-    function updateActiveNavLink(scrollTop) {
-      if (scrollTop < 140) {
-        navLinks.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === '#heroSection');
-        });
+    function observeScrollElements() {
+      const stackCards = Array.from(document.querySelectorAll('.scroll-stack-card'));
+      if (prefersReducedMotion) {
+        slideSections.forEach(s => s.classList.add('is-revealed'));
+        stackCards.forEach(c => c.classList.add('card-visible'));
         return;
       }
-
-      const probeLine = scrollTop + 180;
-      let currentId = 'heroSection';
-
-      trackedTargets.forEach(el => {
-        if (el.offsetTop <= probeLine) {
-          currentId = el.getAttribute('id') || currentId;
-        }
-      });
-
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
-      });
+      const sObs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-revealed'); }), { threshold: 0.08 });
+      slideSections.forEach(s => sObs.observe(s));
+      const cObs = new IntersectionObserver(entries => entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('card-visible'), Math.min(i * 55, 220)); cObs.unobserve(e.target); } }), { threshold: 0.1 });
+      stackCards.forEach(c => cObs.observe(c));
     }
 
     function updateScrollEffects() {
       const scrollTop = window.scrollY;
       const vh = window.innerHeight || 1;
       const docHeight = document.documentElement.scrollHeight - vh;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      progressBar.style.width = pct + '%';
-
-      if (heroSection && !prefersReducedMotion) {
-        const heroOffset = Math.min(54, Math.max(-20, scrollTop * 0.15));
-        heroSection.style.setProperty('--hero-parallax', `${heroOffset.toFixed(1)}px`);
-      }
-
-      updateActiveNavLink(scrollTop);
+      progressBar.style.width = (docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0) + '%';
+      if (heroSection && !prefersReducedMotion) heroSection.style.setProperty('--hero-parallax', `${Math.min(54, Math.max(-20, scrollTop * 0.15)).toFixed(1)}px`);
+      const probe = scrollTop + 180;
+      let currentId = 'heroSection';
+      [heroSection, ...slideSections].filter(Boolean).forEach(el => { if (el.offsetTop <= probe) currentId = el.getAttribute('id') || currentId; });
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${currentId}`));
     }
-
     window.addEventListener('scroll', updateScrollEffects, { passive: true });
     window.addEventListener('resize', updateScrollEffects, { passive: true });
     updateScrollEffects();
 
+    function setBadgeLogoSafe(el, imgPath) {
+      if (!el || !imgPath) return;
+      const probe = new Image();
+      probe.onload = () => { el.style.backgroundImage = `url("${encodeURI(imgPath)}")`; el.classList.add('has-bg'); };
+      probe.onerror = () => { el.style.backgroundImage = ''; el.classList.remove('has-bg'); };
+      probe.src = encodeURI(imgPath);
+    }
+    document.querySelectorAll('.client-logo-circle-badge[data-logo]').forEach(b => setBadgeLogoSafe(b, b.getAttribute('data-logo')));
+
+    /* العلامات التجارية مع إبراز: تطوير العلامة، إدارة الحسابات، المحتوى التسويقي، الهوية، والإعلانات */
     const clientsData = {
       power_icon: {
-        title: 'Power Icon',
-        shortCode: 'PI',
-        logoImg: 'images/power-logo.jpeg',
-        desc: 'توريد وصيانة وحلول الطاقة',
+        title: 'Power Icon', shortCode: 'PI', logoImg: 'images/power-logo.jpeg',
+        desc: 'تطوير العلامة • إدارة الحسابات • المحتوى التسويقي • الهوية • الإعلانات',
+        scope: ['تطوير العلامة التجارية', 'إدارة حسابات التواصل', 'المحتوى التسويقي', 'الهوية البصرية', 'الإعلانات الممولة'],
         links: [
           { icon: 'facebook', label: 'فيسبوك: Power Icon', url: 'https://www.facebook.com/share/18ii3HyDK6/' },
           { icon: 'instagram', label: 'إنستغرام: powericon.ps', url: 'https://www.instagram.com/powericon.ps?fqnt=aHNuODAzMTQzNjRz' }
         ],
-        story: `طبيعة النشاط:
-تعمل شركة Power Icon في مجال توريد المولدات والأنظمة الكهربائية وحلول الطاقة وصيانتها وتقديم الدعم الفني المتخصص.
-
-ما تم تنفيذه داخل الحسابات:
-تولينا تنظيم الحضور الرقمي للعلامة وصياغة محتوى تعريفي دقيق يبرز كفاءة الصيانة والموثوقية الفنية، مع تنسيق المنشورات وتوضيح المواصفات والخدمات لتسهيل تواصل العملاء واتخاذ قراراتهم بثقة.`
+        gallery5: [
+          { isPalette: true, label: 'الباليت والهوية الكاملة', src: 'images/WhatsApp Image 2026-12-26 at 8.12.15 PM (2).jpeg', fallback: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80' },
+          { label: 'مولدات ديزل', src: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80' },
+          { label: 'طاقة احتياطية', src: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80' },
+          { label: 'صيانة ميدانية', src: 'https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=800&q=80' },
+          { label: 'لوحات تحكم', src: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80' }
+        ],
+        story: 'ماذا نفّذنا في Power Icon:\n• تطوير العلامة: إعادة تموضع العلامة لتخاطب المقاولين والمصانع بوضوح تقني.\n• إدارة الحسابات: جدولة ونشر منتظم مع متابعة مباشرة للاستفسارات.\n• المحتوى التسويقي: عروض فنية وتقارير تسليم مولدات (مثل Beta Power) بلغة مقنعة.\n• الهوية البصرية: تثبيت الباليت (#000000، #073066، #F58F39) وتطبيقاته الميدانية.\n• الإعلانات الممولة: حملات استهداف لقطاعات الإنشاءات والطاقة لرفع طلبات التسعير.'
       },
       studio_originals: {
-        title: 'Studio Originals',
-        shortCode: 'SO',
-        logoImg: 'images/studio-logo.jpeg',
-        desc: 'التصميم الداخلي والديكور المعماري',
+        title: 'Studio Originals', shortCode: 'SO', logoImg: 'images/studio-logo.jpeg',
+        desc: 'تطوير العلامة • إدارة الحسابات • المحتوى التسويقي • الهوية • الإعلانات',
+        scope: ['تطوير العلامة التجارية', 'إدارة حسابات التواصل', 'المحتوى التسويقي', 'الهوية البصرية', 'الإعلانات الممولة'],
         links: [
           { icon: 'facebook', label: 'فيسبوك: Studio Originals', url: 'https://www.facebook.com/share/1QHiFrEpC7/' },
           { icon: 'instagram', label: 'إنستغرام: m_studio_originals', url: 'https://www.instagram.com/m_studio_originals?gwpx=MXN5c3Fjbnl4bTZ4eg==' }
         ],
-        story: `طبيعة النشاط:
-تتخصص Studio Originals في التصميم الداخلي والديكور وتنفيذ المساحات السكنية والتجارية وفق رؤية معمارية حديثة.
-
-ما تم تنفيذه داخل الحسابات:
-عملنا على ترتيب عرض المشاريع وتوحيد الأسلوب البصري والمحتوى التسويقي، بما يبرز جودة التفاصيل المعمارية واللمسات التصميمية ويعكس هوية العلامة بصورة احترافية متكاملة.`
+        gallery5: [
+          { isPalette: true, label: 'الباليت والهوية الكاملة', src: 'images/WhatsApp Image 2026-12-26 at 8.12.09 PM.jpeg', fallback: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80' },
+          { label: 'صالون داخلي', src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80' },
+          { label: 'معيشة ومواد', src: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80' },
+          { label: 'إضاءة وتشطيبات', src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80' },
+          { label: 'تفاصيل التنفيذ', src: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80' }
+        ],
+        story: 'ماذا نفّذنا في Studio Originals:\n• تطوير العلامة: صياغة تجربة معمارية متكاملة تربط الفخامة بالوظيفة.\n• إدارة الحسابات: تنظيم المعرض الرقمي والرد على طلبات التصميم الداخلي.\n• المحتوى التسويقي: قصص مشاريع وسرد تفصيلي للخامات والإضاءة.\n• الهوية البصرية: نظام لوني زمردي وذهبي وغرافيتي مع بانرات رسمية.\n• الإعلانات الممولة: استهداف أصحاب الفلل والمشاريع السكنية والتجارية.'
       },
       muhlers_mach: {
-        title: 'MUHLERS MACH',
-        shortCode: 'MM',
-        logoImg: 'images/muhlers-logo.jpeg',
-        desc: 'ماكينات التعبئة والتغليف والصناعات الغذائية والمنصة الإلكترونية',
+        title: 'MUHLERS MACH', shortCode: 'MM', logoImg: 'images/muhlers-logo.jpeg',
+        desc: 'تطوير العلامة • إدارة الحسابات • المحتوى التسويقي • الهوية • الإعلانات',
+        scope: ['تطوير العلامة التجارية', 'إدارة حسابات التواصل', 'المحتوى التسويقي', 'الهوية البصرية', 'الإعلانات الممولة'],
         links: [
           { icon: 'facebook', label: 'فيسبوك: MUHLERS MACH', url: 'https://www.facebook.com/share/1EzHMFkPpq/' },
           { icon: 'instagram', label: 'إنستغرام: muhlers_mach', url: 'https://www.instagram.com/muhlers_mach?bqrl=ZzN4bmU4MGhnY3d1' },
-          { icon: 'website', label: 'الموقع الإلكتروني: muhlersmach.com', url: 'https://muhlersmach.com/?fbclid=IwdGRjcAWGZ65jbGNrBYZno2V4dG4DYWVtAjExAHBkb2YBc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEfeqCPf0o3gLHkfijNSBbhMWOrYI82hxP9tWrgKzLTKxgPWPM8e6mIS29AUdc_aem_F1G7fapG_ify_MiZFAV3dA' }
+          { icon: 'website', label: 'الموقع الإلكتروني: muhlersmach.com', url: 'https://muhlersmach.com/' }
         ],
-        story: `طبيعة النشاط:
-تختص MUHLERS MACH في توفير وتصنيع ماكينات التعبئة والتغليف وماكينات الصناعات الغذائية والحلول الهندسية للمنشآت الإنتاجية.
-
-ما تم تنفيذه داخل الحسابات والموقع:
-عملنا على تطوير الحضور الرقمي للعلامة التجارية وتنظيم عرض الماكينات والخدمات بصورة واضحة ومهنية، إضافة إلى تصميم وتطوير الموقع الإلكتروني ليكون واجهة تعريفية متكاملة تبرز قدرات العلامة ومنتجاتها.`
+        gallery5: [
+          { isPalette: true, label: 'الباليت والهوية الكاملة', src: 'images/WhatsApp Image 2026-12-26 at 8.11.48 PM.jpeg', fallback: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=900&q=80' },
+          { label: 'خطوط تعبئة', src: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80' },
+          { label: 'معدات صناعية', src: 'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=800&q=80' },
+          { label: 'تجهيز المصانع', src: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80' },
+          { label: 'هندسة الإنتاج', src: 'https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=800&q=80' }
+        ],
+        story: 'ماذا نفّذنا في MUHLERS MACH:\n• تطوير العلامة: بناء حضور B2B صناعي يبرز دقة خطوط التعبئة والتغليف.\n• إدارة الحسابات: متابعة الحضور الرقمي وربطه بصفحات المواصفات.\n• المحتوى التسويقي: شروحات عملية للطاقة الإنتاجية والتطبيقات الغذائية.\n• الهوية البصرية: توحيد الشعار والباليت مع الموقع الإلكتروني.\n• الإعلانات الممولة: حملات موجهة للمصانع لتوليد طلبات تسعير (RFQ).'
+      },
+      icon_beauty: {
+        title: 'Icon Beauty & Aesthetics', shortCode: 'IB', logoImg: 'images/WhatsApp Image 2026-12-26 at 8.12.14 PM.jpeg',
+        desc: 'تطوير العلامة • إدارة الحسابات • المحتوى التسويقي • الهوية • الإعلانات',
+        scope: ['تطوير العلامة التجارية', 'إدارة حسابات التواصل', 'المحتوى التسويقي', 'الهوية البصرية', 'الإعلانات الممولة'],
+        links: [],
+        gallery5: [
+          { isPalette: true, label: 'الباليت والهوية الكاملة', src: 'images/WhatsApp Image 2026-12-26 at 8.12.15 PM.jpeg', fallback: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80' },
+          { label: 'استقبال العيادة', src: 'https://images.unsplash.com/photo-1629909615957-be38d48fbbe6?auto=format&fit=crop&w=800&q=80' },
+          { label: 'جلسات العناية', src: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80' },
+          { label: 'منتجات التجميل', src: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80' },
+          { label: 'تغليف العيادة', src: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80' }
+        ],
+        story: 'ماذا نفّذنا في Icon Beauty & Aesthetics:\n• تطوير العلامة: رفع مكانة العيادة نحو تجربة تجميل فاخرة وموثوقة.\n• إدارة الحسابات: تنظيم المنشورات والستوري والتفاعل مع استفسارات المراجعات.\n• المحتوى التسويقي: توعية بالبروتوكولات العلاجية والعناية المنزلية.\n• الهوية البصرية: باليت ذهبي ولؤلؤي وترابي على البطاقات والعبوات.\n• الإعلانات الممولة: حملات حجز مواعيد واستشارات تجميلية.'
+      },
+      atasehir_dis: {
+        title: 'ATAŞEHİR DİŞ HASTANESİ', shortCode: 'AD', logoImg: 'images/WhatsApp Image 2026-12-26 at 8.12.13 PM (1).jpeg',
+        desc: 'تطوير العلامة • إدارة الحسابات • المحتوى التسويقي • الهوية • الإعلانات',
+        scope: ['تطوير العلامة التجارية', 'إدارة حسابات التواصل', 'المحتوى التسويقي', 'الهوية البصرية', 'الإعلانات الممولة'],
+        links: [],
+        gallery5: [
+          { isPalette: true, label: 'الباليت والهوية الكاملة', src: 'images/WhatsApp Image 2026-12-26 at 8.12.15 PM (1).jpeg', fallback: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80' },
+          { label: 'عيادة الأسنان', src: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80' },
+          { label: 'معايير التعقيم', src: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80' },
+          { label: 'استشارة طبية', src: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80' },
+          { label: 'مطبوعات المراجعين', src: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80' }
+        ],
+        story: 'ماذا نفّذنا في ATAŞEHİR DİŞ HASTANESİ:\n• تطوير العلامة: ترسيخ الثقة والاطمئنان في خدمات طب الأسنان التخصصية.\n• إدارة الحسابات: تنظيم الحضور الطبي والرد السريع على الاستفسارات.\n• المحتوى التسويقي: مواد تثقيفية حول الزراعة والتقويم والتجميل السني.\n• الهوية البصرية: باليت طبي متوازن على اللافتات وملفات المراجعين.\n• الإعلانات الممولة: استهداف جغرافي لحجوزات الكشف والاستشارة.'
+      },
+      bite_and_bun: {
+        title: 'BITE & BUN', shortCode: 'BB', logoImg: 'images/WhatsApp Image 2026-12-26 at 8.12.12 PM.jpeg',
+        desc: 'تطوير العلامة • إدارة الحسابات • المحتوى التسويقي • الهوية • الإعلانات',
+        scope: ['تطوير العلامة التجارية', 'إدارة حسابات التواصل', 'المحتوى التسويقي', 'الهوية البصرية', 'الإعلانات الممولة'],
+        links: [],
+        gallery5: [
+          { isPalette: true, label: 'الباليت والهوية الكاملة', src: 'images/WhatsApp Image 2026-12-26 at 8.12.10 PM.jpeg', fallback: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80' },
+          { label: 'سماش برغر', src: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80' },
+          { label: 'بطاطس وتقديم', src: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=800&q=80' },
+          { label: 'تغليف الطلبات', src: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80' },
+          { label: 'أجواء المطعم', src: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80' }
+        ],
+        story: 'ماذا نفّذنا في BITE & BUN:\n• تطوير العلامة: بناء شخصية مطعم عصرية قابلة للتوسع والفروع.\n• إدارة الحسابات: متابعة التفاعل اليومي والعروض الموسمية.\n• المحتوى التسويقي: إبراز الوصفات والوجبات المجمعة بصياغة مشوقة.\n• الهوية البصرية: نظام تغليف كامل (أكياس، صناديق، ورق تغليف).\n• الإعلانات الممولة: حملات محلية لزيادة الطلبات المباشرة والتوصيل.'
+      },
+      terra_botanica: {
+        title: 'TERRA BOTANICA', shortCode: 'TB', logoImg: 'images/WhatsApp Image 2026-12-26 at 8.12.11 PM (1).jpeg',
+        desc: 'تطوير العلامة • إدارة الحسابات • المحتوى التسويقي • الهوية • الإعلانات',
+        scope: ['تطوير العلامة التجارية', 'إدارة حسابات التواصل', 'المحتوى التسويقي', 'الهوية البصرية', 'الإعلانات الممولة'],
+        links: [],
+        gallery5: [
+          { isPalette: true, label: 'الباليت والهوية الكاملة', src: 'images/WhatsApp Image 2026-12-26 at 8.12.11 PM.jpeg', fallback: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=900&q=80' },
+          { label: 'زيوت وسيروم', src: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80' },
+          { label: 'عبوات عضوية', src: 'https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=800&q=80' },
+          { label: 'مكونات نباتية', src: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80' },
+          { label: 'تفاصيل التغليف', src: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80' }
+        ],
+        story: 'ماذا نفّذنا في TERRA BOTANICA:\n• تطوير العلامة: تموضع عضوي نقي يركز على الاستدامة والشفافية.\n• إدارة الحسابات: بناء مجتمع مهتم بالعناية الطبيعية.\n• المحتوى التسويقي: شرح المكونات الفعالة وطرق الاستخدام.\n• الهوية البصرية: أختام وعبوات وملصقات باليت نباتي متناسق.\n• الإعلانات الممولة: حملات تعريفية وإعادة استهداف لرفع المبيعات.'
+      },
+      odax_premium: {
+        title: 'ODAX Premium', shortCode: 'OP', logoImg: 'images/WhatsApp Image 2026-12-26 at 8.12.13 PM.jpeg',
+        desc: 'تطوير العلامة • إدارة الحسابات • المحتوى التسويقي • الهوية • الإعلانات',
+        scope: ['تطوير العلامة التجارية', 'إدارة حسابات التواصل', 'المحتوى التسويقي', 'الهوية البصرية', 'الإعلانات الممولة'],
+        links: [],
+        gallery5: [
+          { isPalette: true, label: 'الباليت والهوية الكاملة', src: 'images/WhatsApp Image 2026-12-26 at 8.12.14 PM (2).jpeg', fallback: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80' },
+          { label: 'غرفة معيشة', src: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80' },
+          { label: 'معرض الأثاث', src: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=800&q=80' },
+          { label: 'خامات وتنجيد', src: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=800&q=80' },
+          { label: 'واجهة العرض', src: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80' }
+        ],
+        story: 'ماذا نفّذنا في ODAX Premium:\n• تطوير العلامة: تقديم الأثاث المنزلي بصورة مؤسسية راقية.\n• إدارة الحسابات: عرض المجموعات وتنسيق الاستفسارات.\n• المحتوى التسويقي: دليل تنسيق المساحات والاختيارات اللونية.\n• الهوية البصرية: قرطاسية وواجهات عرض وعبوات متكاملة.\n• الإعلانات الممولة: حملات موجهة لزيارة المعرض وطلب التجهيز.'
       }
+    };
+
+    const BRAND_IDENTITIES = Object.entries(clientsData).map(([key, c]) => ({
+      key, title: c.title, img: c.gallery5[0].src, fallback: c.gallery5[0].fallback
+    }));
+
+    const websitesData = {
+      aman: { title: 'Aman Resorts', shortCode: 'AMAN', desc: 'https://www.aman.com/', links: [{ icon: 'website', label: 'aman.com', url: 'https://www.aman.com/' }], gallery5: [
+        { isPalette: true, label: 'غلاف الموقع', src: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80' },
+        { label: 'أجنحة الإقامة', src: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80' },
+        { label: 'المساحات', src: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80' },
+        { label: 'الاسترخاء', src: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80' },
+        { label: 'السكينة', src: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80' }
+      ], story: 'ضيافة فاخرة تعتمد الهدوء المعماري وتجربة حجز راقية.' },
+      rimowa: { title: 'RIMOWA', shortCode: 'RM', desc: 'https://www.rimowa.com/', links: [{ icon: 'website', label: 'rimowa.com', url: 'https://www.rimowa.com/' }], gallery5: [
+        { isPalette: true, label: 'غلاف الموقع', src: 'https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?auto=format&fit=crop&w=900&q=80' },
+        { label: 'حقائب السفر', src: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80' },
+        { label: 'تفاصيل القفل', src: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80' },
+        { label: 'رحلات الأعمال', src: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80' },
+        { label: 'المنتجات', src: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80' }
+      ], story: 'هندسة سفر متينة وتجربة استكشاف دقيقة.' },
+      bang_olufsen: { title: 'Bang & Olufsen', shortCode: 'BO', desc: 'https://www.bang-olufsen.com/', links: [{ icon: 'website', label: 'bang-olufsen.com', url: 'https://www.bang-olufsen.com/' }], gallery5: [
+        { isPalette: true, label: 'غلاف الموقع', src: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=900&q=80' },
+        { label: 'أنظمة الصوت', src: 'https://images.unsplash.com/photo-1507874457470-277b37d8b46b?auto=format&fit=crop&w=800&q=80' },
+        { label: 'التصميم الداخلي', src: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80' },
+        { label: 'سماعات راقية', src: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80' },
+        { label: 'المعادن', src: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=800&q=80' }
+      ], story: 'صوتيات فاخرة بتباين إضاءة مدروس.' },
+      porsche: { title: 'Porsche', shortCode: 'P', desc: 'https://www.porsche.com/', links: [{ icon: 'website', label: 'porsche.com', url: 'https://www.porsche.com/' }], gallery5: [
+        { isPalette: true, label: 'غلاف الموقع', src: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80' },
+        { label: 'التصميم الخارجي', src: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80' },
+        { label: 'المقصورة', src: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800&q=80' },
+        { label: 'الديناميكية', src: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80' },
+        { label: 'التخصيص', src: 'https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=80' }
+      ], story: 'هندسة دقيقة وتخصيص تفاعلي سلس.' },
+      cartier: { title: 'Cartier', shortCode: 'C', desc: 'https://www.cartier.com/', links: [{ icon: 'website', label: 'cartier.com', url: 'https://www.cartier.com/' }], gallery5: [
+        { isPalette: true, label: 'غلاف الموقع', src: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=80' },
+        { label: 'مجوهرات', src: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80' },
+        { label: 'ساعات', src: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80' },
+        { label: 'تقديم', src: 'https://images.unsplash.com/photo-1584302179802-34d34ae8f2c2?auto=format&fit=crop&w=800&q=80' },
+        { label: 'كلاسيكية', src: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80' }
+      ], story: 'إرث بصري كلاسيكي وتقديم متحفي للمجموعات.' },
+      b_and_b_italia: { title: 'B&B Italia', shortCode: 'BB', desc: 'https://www.bebitalia.com/', links: [{ icon: 'website', label: 'bebitalia.com', url: 'https://www.bebitalia.com/' }], gallery5: [
+        { isPalette: true, label: 'غلاف الموقع', src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80' },
+        { label: 'مجموعات الجلوس', src: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80' },
+        { label: 'مساحات مفتوحة', src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80' },
+        { label: 'خامات', src: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80' },
+        { label: 'تنسيق', src: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80' }
+      ], story: 'منصة معمارية للأثاث الحديث والكتالوجات.' },
+      loro_piana: { title: 'Loro Piana', shortCode: 'LP', desc: 'https://www.loropiana.com/', links: [{ icon: 'website', label: 'loropiana.com', url: 'https://www.loropiana.com/' }], gallery5: [
+        { isPalette: true, label: 'غلاف الموقع', src: 'https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=900&q=80' },
+        { label: 'أقمشة فاخرة', src: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80' },
+        { label: 'نسيج طبيعي', src: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80' },
+        { label: 'حرفية', src: 'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80' },
+        { label: 'إطلالة', src: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80' }
+      ], story: 'تركيز هادئ على جودة الخامات والنسيج والتفاصيل.' }
     };
 
     const agencyPagesData = {
-      start_project: {
-        title: 'ابدأ مشروعك مع S&F Smart Advertising',
-        desc: 'خطوات واضحة لبدء التعاون وتقييم حضورك الرقمي وبناء خطة نمو مخصصة لعلامتك التجارية.',
-        links: [
-          { icon: 'whatsapp', label: 'تواصل مباشر عبر واتساب: +90 534 038 91 62', url: 'https://wa.me/+905340389162' },
-          { icon: 'instagram', label: 'راسلنا على إنستغرام', url: 'https://www.instagram.com/sf.smart.advertising' },
-          { icon: 'facebook', label: 'صفحتنا على فيسبوك', url: 'https://www.facebook.com/share/1HyuhikZRh/' }
-        ],
-        story: `كيف نبدأ العمل معك؟
-1. مراجعة وتشخيص أولي: نراجع روابط حساباتك الحالية وموقعك الإلكتروني ونفهم طبيعة منتجاتك أو خدماتك والأسواق التي تستهدفها.
-2. تحديد نطاق العمل المناسب: نوصي بالباقة أو المسارات الأنسب لمشروعك سواء كانت بناء وتطوير العلامة التجارية، أو تطوير موقع إلكتروني، أو إدارة حسابات وحملات ممولة.
-3. عرض فني ومالي واضح: نقدم لك خطة عمل مفصلة بالجدول الزمني والمخرجات المتوقعة قبل البدء بالتنفيذ.
-
-لبدء تقييم مشروعك فوراً، يمكنك مراسلتنا مباشرة عبر زر الواتساب أعلاه أو عبر حسابات الوكالة الرسمية.`
-      },
-      consulting_session: {
-        title: 'احجز موعداً استشارياً مع S&F Smart Advertising',
-        desc: 'لقاء تشخيصي وتوجيهي لمناقشة وضع علامتك التجارية وفرص النمو والتطوير الأنسب لها.',
-        links: [
-          { icon: 'whatsapp', label: 'تنسيق الموعد عبر واتساب: +90 534 038 91 62', url: 'https://wa.me/+905340389162' },
-          { icon: 'instagram', label: 'تواصل عبر إنستغرام', url: 'https://www.instagram.com/sf.smart.advertising' }
-        ],
-        story: `ماذا تتضمن الجلسة الاستشارية؟
-- قراءة سريعة للحضور الرقمي والهوية البصرية الحالية للعلامة التجارية.
-- تحديد أبرز الفجوات أو الفرص في المحتوى، والموقع الإلكتروني، والحملات الإعلانية.
-- رسم توصيات عملية واضحة للخطوة التالية دون تعقيد.
-
-يمكنك تنسيق موعد الجلسة مباشرة عبر زر الواتساب المتاح في هذه النافذة.`
-      },
+      brand_identity_gallery: { title: 'الهويات', desc: 'اضغط على أي علامة لفتح معرضها والباليت الكامل', showIdentityGrid: true, links: [{ icon: 'whatsapp', label: 'واتساب', url: 'https://wa.me/+905340389162' }] },
+      start_project: { title: 'ابدأ مشروعك', desc: 'S&F Smart Advertising', links: [{ icon: 'whatsapp', label: 'واتساب: +90 534 038 91 62', url: 'https://wa.me/+905340389162' }], story: '1. تدقيق الحضور الرقمي الحالي.\n2. تحديد نطاق العمل (تطوير علامة، هوية، حسابات، محتوى، إعلانات، أو AI).\n3. التنفيذ وفق جدول زمني ومخرجات واضحة.' },
+      consulting_session: { title: 'موعد استشاري', desc: 'جلسة تحليل وتوجيه', links: [{ icon: 'whatsapp', label: 'واتساب', url: 'https://wa.me/+905340389162' }], story: 'نراجع معك الفجوات الحالية في الرسالة التجارية، وتجربة العميل، وقنوات التحويل.' },
       agency_profile: {
-        title: 'الملف التعريفي لوكالة S&F Smart Advertising',
-        desc: 'نحن حلول وتطوير علامات تجارية — نبني الهويات الراسخة والمنصات الرقمية ونقود نمو الشركات.',
-        links: [
-          { icon: 'whatsapp', label: 'اطلب نسخة PDF أو استشارة عبر واتساب', url: 'https://wa.me/+905340389162' },
-          { icon: 'instagram', label: 'إنستغرام الوكالة', url: 'https://www.instagram.com/sf.smart.advertising' }
-        ],
-        story: `من نحن:
-S&F Smart Advertising وكالة متخصصة في حلول وتطوير العلامات التجارية والتسويق الاستراتيجي، نُمكّن الشركات الصناعية والتجارية والخدمية من بناء حضور رقمي متماسك يعكس جودة أعمالها ويحقق نمواً مستداماً.
-
-رؤيتنا ورسالتنا:
-نؤمن بأن العلامة التجارية الناجحة تُبنى بالتكامل بين وضوح الهوية، وجمال التصميم، ودقة الرسالة، وانضباط الإدارة؛ لذلك نعمل كشريك استراتيجي يربط كل عناصر نمو علامتك في منظومة واحدة.`
+        title: 'الملف التعريفي', desc: 'S&F Smart Advertising',
+        links: [{ icon: 'whatsapp', label: 'واتساب', url: 'https://wa.me/+905340389162' }],
+        story: `S&F Smart Advertising وكالة متكاملة تعمل كشريك تشغيلي واستراتيجي للشركات والمصانع والعيادات والعلامات التجارية.\n\nنطاق عملنا:\n- تطوير العلامات التجارية من الفكرة والتموضع إلى الهوية البصرية والتحريرية.\n- إدارة حسابات التواصل الاجتماعي وبناء المحتوى التسويقي والرييلز.\n- إطلاق وإدارة الحملات الإعلانية الممولة وربطها بالمبيعات.\n- تطوير مواقع إلكترونية سريعة متوافقة مع الهواتف ومحركات البحث.\n- دمج حلول الذكاء الاصطناعي (وكلاء رد، أتمتة سير العمل، وتحليل البيانات).`
       }
     };
 
-    function setBadgeLogoSafe(element, imgPath) {
-      if (!element || !imgPath) return;
-      const safePath = encodeURI(imgPath);
-      const probe = new Image();
-      probe.onload = () => {
-        element.style.backgroundImage = `url("${safePath}")`;
-        element.classList.add('has-bg');
-      };
-      probe.onerror = () => {
-        element.style.backgroundImage = '';
-        element.classList.remove('has-bg');
-      };
-      probe.src = safePath;
-    }
-
-    function applyClientBadgesBackground() {
-      document.querySelectorAll('.client-vertical-card').forEach(btn => {
-        const key = btn.getAttribute('data-client');
-        const badge = btn.querySelector('.client-logo-circle-badge');
-        const client = clientsData[key];
-        if (badge && client && client.logoImg) {
-          setBadgeLogoSafe(badge, client.logoImg);
-        }
-      });
-    }
-    applyClientBadgesBackground();
-
+    /* 11 خدمة — كل خدمة مزودة بـ 3 صور مرجعية من الإنترنت */
     const servicesData = {
+      business_dev: {
+        title: 'حلول وتطوير الأعمال والشركات', iconName: 'building-2', featured: true, badge: 'المسار الأساسي للأعمال',
+        summary: 'إعادة هيكلة الحضور التجاري، وتطوير نماذج العرض والبيع، وبناء منظومة نمو مؤسسية قابلة للتوسع.',
+        desc: 'هيكلة الحضور التجاري وبناء منظومة نمو قابلة للتوسع.',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80', caption: 'اجتماعات التخطيط المؤسسي' },
+          { src: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80', caption: 'تحليل مؤشرات النمو' },
+          { src: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80', caption: 'مواءمة فرق المبيعات' }
+        ],
+        features: ['ملف شركات وعروض أسعار احترافية', 'مواءمة الهوية مع قنوات B2B وB2C', 'متابعة معدلات التحويل']
+      },
+      ai_solutions: {
+        title: 'حلول الذكاء الاصطناعي والأتمتة (AI)', iconName: 'bot', featured: true, badge: 'خدمة ذكية متقدمة • AI',
+        summary: 'بناء وكلاء محادثة وأتمتة سير العمل وإنتاج محتوى ذكي وتحليل بيانات لرفع كفاءة المبيعات والتشغيل.',
+        desc: 'وكلاء محادثة وأتمتة سير العمل وإنتاج محتوى ذكي.',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80', caption: 'وكلاء ذكاء اصطناعي' },
+          { src: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=800&q=80', caption: 'أتمتة التدفقات والبيانات' },
+          { src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80', caption: 'بنية ذكية متكاملة' }
+        ],
+        features: ['رد فوري وتأهيل العملاء عبر واتساب', 'أتمتة ربط الاستفسارات والبيانات', 'تقارير وتحليلات ذكية']
+      },
       brand_dev: {
-        title: 'حلول وتطوير العلامات التجارية',
-        iconName: 'compass',
-        desc: 'نصنع لعلامتك هوية تتفوّق على المنافسة وتترك أثراً لا يُنسى؛ من صياغة الرؤية والتموضع السوقي إلى بناء منظومة نمو متكاملة تُرسّخ حضورك وتضاعف قيمتك.',
-        features: [
-          'تحليل السوق والمنافسين وتحديد التموضع التنافسي للعلامة (Brand Positioning)',
-          'صياغة قصة العلامة ورسالتها ونبرة تواصلها عبر جميع نقاط التماس',
-          'إعادة بناء وتحديث العلامات القائمة لرفع جاذبيتها وثقة العملاء بها',
-          'ربط الهوية البصرية بالمنصات الرقمية والحملات الإعلانية في خطة نمو موحدة'
-        ]
+        title: 'حلول وتطوير العلامات التجارية', iconName: 'compass',
+        summary: 'صياغة الرؤية والتموضع السوقي وبناء هوية تترك أثراً واضحاً في السوق.',
+        desc: 'صياغة الرؤية والتموضع السوقي.',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80', caption: 'استراتيجية التموضع' },
+          { src: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80', caption: 'هندسة العلامة' },
+          { src: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80', caption: 'ورش عمل العلامة' }
+        ],
+        features: ['تحليل المنافسين ونقطة التمايز', 'نبرة خطاب مؤسسية موحدة', 'إعادة تموضع العلامات']
       },
       graphic: {
-        title: 'تصميم الهوية البصرية والجرافيك',
-        iconName: 'palette',
-        desc: 'نطور هويات بصرية متكاملة وتصاميم إعلانية تعبر عن مكانة العلامة التجارية وتمنحها حضوراً واضحاً ومميزاً.',
-        features: [
-          'تصميم الشعارات والأنظمة البصرية',
-          'تصاميم الحملات والمنصات الرقمية',
-          'المطبوعات والمواد التسويقية',
-          'إعداد أدلة الهوية البصرية'
-        ]
+        title: 'تصميم الهوية البصرية والجرافيك', iconName: 'palette',
+        summary: 'بناء الشعارات والأنظمة البصرية وتصاميم المنصات الرقمية والمطبوعات وفق دليل هوية متكامل.',
+        desc: 'شعارات وأنظمة ألوان وأدلة هوية متكاملة.',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80', caption: 'أدلة الهوية والباليتات' },
+          { src: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80', caption: 'تصاميم المنصات' },
+          { src: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=800&q=80', caption: 'تطبيقات المطبوعات' }
+        ],
+        features: ['ملفات شعار متعددة الصيغ', 'دليل ألوان وخطوط', 'تجهيز الطباعة والتغليف']
       },
       web: {
-        title: 'تصميم وتطوير المواقع الإلكترونية',
-        iconName: 'globe',
-        desc: 'نصمم ونطور مواقع إلكترونية حديثة وسريعة الاستجابة تعرض الخدمات والمنتجات بوضوح وتدعم التحويل الفعلي.',
-        features: [
-          'واجهات متجاوبة مع مختلف الأجهزة',
-          'أداء سريع وبنية برمجية مستقرة',
-          'صفحات تعريفية وهبوط متخصصة',
-          'تكامل سلس مع قنوات التواصل'
-        ]
+        title: 'تصميم وتطوير المواقع الإلكترونية', iconName: 'globe',
+        summary: 'تطوير مواقع شركات ومنصات تعريفية سريعة ومتجاوبة تبرز منتجاتك وتسهّل تواصل العملاء.',
+        desc: 'مواقع شركات سريعة ومتجاوبة.',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=800&q=80', caption: 'واجهات متجاوبة' },
+          { src: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=800&q=80', caption: 'تجربة تصفح سريعة' },
+          { src: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80', caption: 'صفحات هبوط وطلبات' }
+        ],
+        features: ['تصميم RTL/LTR متجاوب', 'صفحات هبوط وطلبات RFQ', 'تكامل واتساب والتحليلات']
       },
       social: {
-        title: 'إدارة حسابات التواصل الاجتماعي',
-        iconName: 'share-2',
-        desc: 'ندير الحسابات الرقمية بمنهجية تحريرية وبصرية منتظمة تشمل التخطيط والنشر ومتابعة التفاعل وتحليل الأداء.',
-        features: [
-          'إعداد خطط محتوى دورية',
-          'تصميم المنشورات والقصص المرئية',
-          'متابعة التفاعل والرد على الجمهور',
-          'إعداد تقارير الأداء والنتائج'
-        ]
+        title: 'إدارة حسابات التواصل الاجتماعي', iconName: 'share-2',
+        summary: 'إعداد خطط المحتوى الشهرية، التصميم والنشر المنتظم، وإدارة التفاعل وبناء مجتمع العلامة.',
+        desc: 'خطط محتوى ونشر منتظم وإدارة تفاعل.',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80', caption: 'إدارة المنصات' },
+          { src: 'https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=800&q=80', caption: 'رزنامة النشر الشهرية' },
+          { src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80', caption: 'متابعة التفاعل والنمو' }
+        ],
+        features: ['رزنامة شهرية متوازنة', 'إخراج ريلز ومنشورات', 'تقارير أداء شهرية']
       },
       video: {
-        title: 'تصوير وإنتاج الفيديو الاحترافي',
-        iconName: 'video',
-        desc: 'ننتج مواد مرئية وفيديوهات تعريفية وترويجية تبرز تفاصيل المنتجات والخدمات بأسلوب عصري منضبط.',
-        features: [
-          'محتوى مرئي قصير للمنصات الاجتماعية',
-          'أفلام تعريفية وترويجية للعلامات',
-          'مونتاج وإخراج بصري متكامل',
-          'ملاءمة الصيغ لكل منصة نشر'
-        ]
+        title: 'تصوير وإنتاج الفيديو الاحترافي', iconName: 'video',
+        summary: 'إنتاج فيديوهات تعريفية وترويجية ومقاطع قصيرة تسلّط الضوء على تفاصيل خدماتك ومنتجاتك.',
+        desc: 'فيديوهات تعريفية وترويجية عالية الجودة.',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1574717024653-61fd311305da?auto=format&fit=crop&w=800&q=80', caption: 'مونتاج وإخراج بصري' },
+          { src: 'https://images.unsplash.com/photo-1536240478799-395687090740?auto=format&fit=crop&w=800&q=80', caption: 'تصوير احترافي' },
+          { src: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80', caption: 'إنتاج حملات مصورة' }
+        ],
+        features: ['سكربت وتقسيم مشاهد', 'تصوير واقعي للمنتجات', 'مونتاج مناسب للمنصات']
       },
       ads: {
-        title: 'إدارة الحملات الإعلانية الممولة',
-        iconName: 'megaphone',
-        desc: 'نخطط وننفذ حملات إعلانية ممولة قائمة على البيانات والاستهداف الدقيق لتحقيق أفضل عائد ممكن على الإنفاق.',
-        features: [
-          'تحديد الشرائح والاهتمامات بدقة',
-          'اختبار الإعلانات وتحسين كفاءتها',
-          'تعزيز الاستفسارات والمبيعات',
-          'مراجعة المؤشرات وتطوير الحملات'
-        ]
+        title: 'إدارة الترويج الرقمي الممول', iconName: 'megaphone',
+        summary: 'تخطيط وإطلاق استهداف دقيق على المنصات الرقمية ومحركات البحث لزيادة الطلبات والمبيعات.',
+        desc: 'حملات استهداف دقيقة لزيادة الطلبات.',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=800&q=80', caption: 'استهداف الحملات' },
+          { src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80', caption: 'تحسين العائد ROAS' },
+          { src: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80', caption: 'اختبارات A/B والتحويل' }
+        ],
+        features: ['هيكلة حسب مرحلة العميل', 'اختبار A/B للعناوين والصور', 'إعادة استهداف وتحسين العائد']
       },
       content: {
-        title: 'كتابة المحتوى التحريري والتسويقي',
-        iconName: 'pen-tool',
-        desc: 'نعد نصوصاً تسويقية ومقالات متخصصة بلغة دقيقة وواضحة تخدم أهداف العلامة التجارية وتخاطب جمهورها بفعالية.',
-        features: [
-          'مقالات ومواد معرفية متخصصة',
-          'كتابة النصوص الإعلانية (Copywriting)',
-          'وصف الخدمات والمنتجات باحترافية',
-          'التدقيق اللغوي وتحرير النصوص'
-        ]
+        title: 'كتابة المحتوى التحريري والتسويقي', iconName: 'pen-tool',
+        summary: 'صياغة النصوص التعريفية، والمقالات المتخصصة، والملفات التجارية بأسلوب مقنع يلائم جمهورك.',
+        desc: 'نصوص تعريفية ومقالات وملفات تجارية.',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80', caption: 'صياغة الرسائل التسويقية' },
+          { src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80', caption: 'ملفات وعروض الشركات' },
+          { src: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80', caption: 'تدقيق وتحرير احترافي' }
+        ],
+        features: ['صفحات هبوط مركزة على القيمة', 'رسائل متابعة B2B وB2C', 'تدقيق لغوي وتحريري']
       },
       consulting: {
-        title: 'الاستشارات والتخطيط التسويقي',
-        iconName: 'lightbulb',
-        desc: 'نقدم استشارات عملية وخطط عمل واضحة لتنظيم الحضور الرقمي وتوجيه الموارد نحو فرص النمو الأكثر تأثيراً.',
-        features: [
-          'تقييم الوضع التسويقي الراهن',
-          'صياغة خارطة طريق للنمو الرقمي',
-          'جلسات إرشاد وتوجيه عملي',
-          'ترتيب الأولويات وتحديد الفرص'
-        ]
+        title: 'الاستشارات والتخطيط التسويقي', iconName: 'lightbulb',
+        summary: 'جلسات تحليل وتوجيه استراتيجي لرسم خارطة طريق واضحة لنمو المشروع وتوسيع حصته السوقية.',
+        desc: 'تدقيق شامل وخارطة طريق للنمو.',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80', caption: 'جلسات التدقيق والتوجيه' },
+          { src: 'https://images.unsplash.com/photo-1542626991-cbc4e32524cc?auto=format&fit=crop&w=800&q=80', caption: 'خارطة طريق النمو' },
+          { src: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80', caption: 'مراجعة الميزانيات' }
+        ],
+        features: ['فحص الحسابات والموقع', 'ترتيب الأولويات والميزانيات', 'مراجعات دورية مع الإدارة']
       },
       seo: {
-        title: 'تحسين محركات البحث (SEO)',
-        iconName: 'trending-up',
-        desc: 'نعمل على تحسين ظهور المواقع والصفحات في نتائج البحث العضوية لضمان وصول مستدام للباحثين عن خدماتكم.',
-        features: [
-          'تحسين الكلمات المفتاحية والعناوين',
-          'تهيئة بنية الصفحات وسرعة التصفح',
-          'تحسين تجربة القراءة والوصول',
-          'متابعة مؤشرات الظهور والتحسن'
-        ]
+        title: 'تحسين محركات البحث (SEO)', iconName: 'trending-up',
+        summary: 'تهيئة المواقع والمحتوى لتصدر نتائج البحث العضوية واستقطاب زيارات مستدامة عالية الجودة.',
+        desc: 'تهيئة المواقع والمحتوى لتصدر نتائج البحث العضوية.',
+        isSeo: true,
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80', caption: 'تحليل الكلمات المفتاحية' },
+          { src: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80', caption: 'الأرشفة والسرعة' },
+          { src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80', caption: 'الزيارات العضوية' }
+        ],
+        features: ['بحث كلمات مفتاحية حسب نية الشراء', 'تحسين العناوين والسرعة والربط الداخلي', 'محتوى يجيب عن أسئلة السوق']
       }
     };
 
+    const servicesStack = document.getElementById('servicesStack');
+    servicesStack.innerHTML = Object.entries(servicesData).map(([key, srv]) => `
+      <button type="button" class="service-vertical-row ${srv.featured ? 'featured-service-row' : ''} scroll-stack-card" data-service="${key}">
+        <span class="service-row-right">
+          <span class="service-creative-icon-box"><i data-lucide="${srv.iconName}"></i></span>
+          <span class="service-row-info">
+            ${srv.badge ? `<span class="service-featured-pill">${srv.badge}</span>` : ''}
+            <span class="service-row-title">${srv.title}</span>
+            <span class="service-row-summary">${srv.summary}</span>
+            <span class="service-inline-thumbs">
+              ${(srv.photos || []).map(p => `<img src="${p.src}" alt="${p.caption}" loading="lazy">`).join('')}
+            </span>
+          </span>
+        </span>
+        <span class="item-open-tag">${key === 'ai_solutions' ? 'استكشف AI ←' : 'تفاصيل وصور ←'}</span>
+      </button>
+    `).join('');
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    observeScrollElements();
+
     const articlesData = {
-      seo_article: {
-        title: 'ما هو تحسين محركات البحث (SEO)؟',
-        desc: 'منهجية عملية لرفع ظهور المواقع في نتائج البحث العضوية واستقطاب الزوار ذوي الاهتمام الفعلي',
-        fullText: `هو مجموعة من الممارسات التحريرية والتقنية التي تهدف إلى تحسين ظهور الموقع الإلكتروني في نتائج البحث الطبيعية لمحركات البحث دون الاعتماد على الإعلانات المدفوعة، مما يرفع جودة الزيارات وفرص التحويل.
-
-سبع خطوات أساسية لبداية منهجية:
-- اختيار الكلمات المفتاحية بدقة وفق ما يبحث عنه الجمهور المستهدف فعلياً.
-- فهم نية الباحث وتحديد ما إذا كان يبحث عن معلومة أو مقارنة أو خدمة محددة.
-- تقديم محتوى وافٍ يجيب عن استفسارات المستخدم بوضوح وموثوقية.
-- تنظيم هيكلة النص عبر عنوان رئيسي واضح وعناوين فرعية وفقرات متوازنة.
-- تحسين العناوين والوصف التعريفي (Meta Description) بما يعبّر عن مضمون الصفحة.
-- الاهتمام بسرعة التحميل وتوافق التصميم مع الهواتف الذكية.
-- بناء روابط داخلية تربط الصفحات والمقالات ذات الصلة وتدعم تجربة التصفح.
-
-المدة المتوقعة للنتائج:
-تظهر النتائج عادة خلال فترة تتراوح بين ثلاثة وستة أشهر تبعاً لحجم المنافسة وانتظام العمل والتحسين المستمر.
-
-الخلاصة:
-يمثل تحسين محركات البحث استثماراً تراكمياً طويل الأمد يقوم على التخطيط والالتزام والمتابعة المستمرة عبر أدوات التحليل المعتمدة.`
-      },
-      strategy_article: {
-        title: 'مفهوم الهوية البصرية وأهميتها',
-        desc: 'العناصر البصرية واللفظية التي تمنح العلامة التجارية شخصية مميزة وانطباعاً مؤسسياً ثابتاً',
-        fullText: `تُعرّف الهوية البصرية بأنها المنظومة المرئية التي تمثّل العلامة التجارية أمام الجمهور، وتشمل الشعار والألوان والخطوط والصور والأنماط التصميمية التي تصنع انطباعاً واضحاً ومتسقاً.
-
-المكونات الأساسية للهوية البصرية:
-- الشعار (Logo) بصوره الرئيسية والثانوية المناسبة لمختلف الاستخدامات.
-- لوحة الألوان المعتمدة وتدرجاتها التي تعكس طابع العلامة.
-- الخطوط العربية واللاتينية المعتمدة للعناوين والنصوص.
-- الأسلوب البصري للصور والبطاقات والمنشورات والمطبوعات.
-- دليل الهوية البصرية (Brand Guidelines) لضمان الالتزام بالمعايير نفسها في جميع القنوات.
-
-أهمية الهوية البصرية للمؤسسات:
-- ترسيخ حضور العلامة التجارية وسهولة تمييزها في السوق.
-- تعزيز الثقة والمصداقية في مختلف نقاط التواصل مع العملاء.
-- تحقيق الاتساق البصري بين المنصات الرقمية والمواد المطبوعة.
-
-الخلاصة:
-تُسهم الهوية البصرية المدروسة في بناء صورة مؤسسية متماسكة تدعم استمرارية العلامة ونموها على المدى الطويل.`
-      },
-      social_article: {
-        title: 'أسس إدارة حسابات التواصل الاجتماعي',
-        desc: 'تخطيط المحتوى وجدولته وتحليل الأداء لتحويل المنصات الرقمية إلى قنوات تواصل فعالة مع العملاء',
-        fullText: `تتمثل إدارة حسابات التواصل الاجتماعي في التخطيط الاستراتيجي للمحتوى، وإنتاجه ونشره وفق جدول زمني منظم، ومتابعة التفاعل وتحليل البيانات لتحويل الحسابات إلى قنوات فعالة للتواصل وبناء العلاقة مع الجمهور.
-
-أهمية الإدارة الاحترافية للحسابات:
-- الوصول المباشر إلى الجمهور المستهدف في المنصات التي يتواجد فيها.
-- بناء الثقة المؤسسية من خلال حضور منتظم ومحتوى منظم.
-- دعم أهداف المبيعات والتعريف بالخدمات عبر رسائل واضحة.
-- توفير وقت إدارة المشروع وإسناد التنفيذ إلى مختصين.
-
-خطوات الإدارة الفعالة:
-- تحديد الأهداف بوضوح سواء كانت تعزيز الوعي أو زيادة التفاعل أو توليد الطلبات.
-- دراسة خصائص الجمهور المستهدف وسلوك التصفح لديه.
-- إعداد خطة محتوى شهرية متوازنة بين التعريف والتوعية والتفاعل.
-- الالتزام بهوية بصرية ونبرة خطاب موحدة.
-- التفاعل المنضبط مع الرسائل والتعليقات.
-- مراجعة التقارير الدورية وتطوير الأداء بناءً على النتائج.
-
-الخلاصة:
-تعتمد إدارة الحسابات الناجحة على التخطيط المسبق والاستمرارية والتحليل المستمر لضمان تحقيق أثر ملموس ومستدام.`
-      },
-      brand_pm_article: {
-        title: 'التكامل بين إدارة العلامة وإدارة المشاريع',
-        desc: 'كيف يضمن الربط بين وضوح الهوية وانضباط التنفيذ جودة المخرجات والالتزام بالجداول الزمنية',
-        fullText: `يحتاج نجاح أي مشروع تسويقي أو رقمي إلى توازن دقيق بين إدارة العلامة التجارية وإدارة المشاريع؛ فالهوية الواضحة دون تنظيم تنفيذي قد تؤدي إلى التأخير وتباين الجودة، والانضباط الإداري دون هوية راسخة قد يفتقر إلى التميز والرسوخ.
-
-إدارة العلامة التجارية:
-تُعنى بصياغة وتوجيه الصورة الذهنية للعلامة التجارية من خلال قيمها وشخصيتها وهويتها البصرية ونبرة تواصلها وتجربة العميل في مختلف المراحل.
-
-إدارة المشاريع:
-تُعنى بتخطيط المهام وتنظيم الموارد وتنفيذ الأعمال ومتابعتها ضمن نطاق زمني وميزانية محددين لضمان إنجاز المخرجات وفق المعايير المطلوبة.
-
-أوجه التكامل بينهما:
-- تحدد العلامة التجارية التوجه العام، وتضمن إدارة المشاريع دقة التنفيذ والالتزام بالمواعيد.
-- يحمي التنظيم التشغيلي صورة العلامة من الأخطاء والتأخير.
-- يدعم القياس المستمر كلاً من جودة التنفيذ واتساق الهوية.
-
-الخلاصة:
-عندما تعمل إدارة العلامة التجارية وإدارة المشاريع بتناغم، تتحقق جودة تنفيذ عالية وحضور مؤسسي مستقر يعزز ثقة العملاء ويدعم النمو المستدام.`
-      }
+      seo_article: { cover: 'images/2.png', title: 'ما هو تحسين محركات البحث (SEO)؟', desc: 'منهجية عملية لرفع ظهور المواقع في نتائج البحث العضوية', fullText: `هو مجموعة من الممارسات التحريرية والتقنية التي تهدف إلى تحسين ظهور الموقع الإلكتروني في نتائج البحث الطبيعية لمحركات البحث دون الاعتماد على الإعلانات المدفوعة، مما يرفع جودة الزيارات وفرص التحويل.\n\nسبع خطوات أساسية لبداية منهجية:\n- اختيار الكلمات المفتاحية بدقة وفق ما يبحث عنه الجمهور المستهدف فعلياً.\n- فهم نية الباحث وتحديد ما إذا كان يبحث عن معلومة أو مقارنة أو خدمة محددة.\n- تقديم محتوى وافٍ يجيب عن استفسارات المستخدم بوضوح وموثوقية.\n- تنظيم هيكلة النص عبر عنوان رئيسي واضح وعناوين فرعية وفقرات متوازنة.\n- تحسين العناوين والوصف التعريفي (Meta Description) بما يعبّر عن مضمون الصفحة.\n- الاهتمام بسرعة التحميل وتوافق التصميم مع الهواتف الذكية.\n- بناء روابط داخلية تربط الصفحات والمقالات ذات الصلة وتدعم تجربة التصفح.\n\nالمدة المتوقعة للنتائج:\nتظهر النتائج عادة خلال فترة تتراوح بين ثلاثة وستة أشهر تبعاً لحجم المنافسة وانتظام العمل والتحسين المستمر.\n\nالخلاصة:\nيمثل تحسين محركات البحث استثماراً تراكمياً طويل الأمد يقوم على التخطيط والالتزام والمتابعة المستمرة عبر أدوات التحليل المعتمدة.` },
+      strategy_article: { cover: 'images/1.png', title: 'مفهوم الهوية البصرية وأهميتها', desc: 'العناصر البصرية واللفظية التي تمنح العلامة التجارية شخصية مميزة', fullText: `تُعرّف الهوية البصرية بأنها المنظومة المرئية التي تمثّل العلامة التجارية أمام الجمهور، وتشمل الشعار والألوان والخطوط والصور والأنماط التصميمية التي تصنع انطباعاً واضحاً ومتسقاً.\n\nالمكونات الأساسية للهوية البصرية:\n- الشعار (Logo) بصوره الرئيسية والثانوية المناسبة لمختلف الاستخدامات.\n- لوحة الألوان المعتمدة وتدرجاتها التي تعكس طابع العلامة.\n- الخطوط العربية واللاتينية المعتمدة للعناوين والنصوص.\n- الأسلوب البصري للصور والبطاقات والمنشورات والمطبوعات.\n- دليل الهوية البصرية (Brand Guidelines) لضمان الالتزام بالمعايير نفسها في جميع القنوات.\n\nأهمية الهوية البصرية للمؤسسات:\n- ترسيخ حضور العلامة التجارية وسهولة تمييزها في السوق.\n- تعزيز الثقة والمصداقية في مختلف نقاط التواصل مع العملاء.\n- تحقيق الاتساق البصري بين المنصات الرقمية والمواد المطبوعة.\n\nالخلاصة:\nتُسهم الهوية البصرية المدروسة في بناء صورة مؤسسية متماسكة تدعم استمرارية العلامة ونموها على المدى الطويل.` },
+      social_article: { cover: 'images/4.png', title: 'أسس إدارة حسابات التواصل الاجتماعي', desc: 'تخطيط المحتوى وجدولته وتحليل الأداء', fullText: `تتمثل إدارة حسابات التواصل الاجتماعي في التخطيط الاستراتيجي للمحتوى، وإنتاجه ونشره وفق جدول زمني منظم، ومتابعة التفاعل وتحليل البيانات لتحويل الحسابات إلى قنوات فعالة للتواصل وبناء العلاقة مع الجمهور.\n\nأهمية الإدارة الاحترافية للحسابات:\n- الوصول المباشر إلى الجمهور المستهدف في المنصات التي يتواجد فيها.\n- بناء الثقة المؤسسية من خلال حضور منتظم ومحتوى منظم.\n- دعم أهداف المبيعات والتعريف بالخدمات عبر رسائل واضحة.\n- توفير وقت إدارة المشروع وإسناد التنفيذ إلى مختصين.\n\nخطوات الإدارة الفعالة:\n- تحديد الأهداف بوضوح سواء كانت تعزيز الوعي أو زيادة التفاعل أو توليد الطلبات.\n- دراسة خصائص الجمهور المستهدف وسلوك التصفح لديه.\n- إعداد خطة محتوى شهرية متوازنة بين التعريف والتوعية والتفاعل.\n- الالتزام بهوية بصرية ونبرة خطاب موحدة.\n- التفاعل المنضبط مع الرسائل والتعليقات.\n- مراجعة التقارير الدورية وتطوير الأداء بناءً على النتائج.\n\nالخلاصة:\nتعتمد إدارة الحسابات الناجحة على التخطيط المسبق والاستمرارية والتحليل المستمر لضمان تحقيق أثر ملموس ومستدام.` },
+      brand_pm_article: { cover: 'images/3.png', title: 'التكامل بين إدارة العلامة وإدارة المشاريع', desc: 'كيف يضمن الربط بين وضوح الهوية وانضباط التنفيذ جودة المخرجات', fullText: `يحتاج نجاح أي مشروع تسويقي أو رقمي إلى توازن دقيق بين إدارة العلامة التجارية وإدارة المشاريع؛ فالهوية الواضحة دون تنظيم تنفيذي قد تؤدي إلى التأخير وتباين الجودة، والانضباط الإداري دون هوية راسخة قد يفتقر إلى التميز والرسوخ.\n\nإدارة العلامة التجارية:\nتُعنى بصياغة وتوجيه الصورة الذهنية للعلامة التجارية من خلال قيمها وشخصيتها وهويتها البصرية ونبرة تواصلها وتجربة العميل في مختلف المراحل.\n\nإدارة المشاريع:\nتُعنى بتخطيط المهام وتنظيم الموارد وتنفيذ الأعمال ومتابعتها ضمن نطاق زمني وميزانية محددين لضمان إنجاز المخرجات وفق المعايير المطلوبة.\n\nأوجه التكامل بينهما:\n- تحدد العلامة التجارية التوجه العام، وتضمن إدارة المشاريع دقة التنفيذ والالتزام بالمواعيد.\n- يحمي التنظيم التشغيلي صورة العلامة من الأخطاء والتأخير.\n- يدعم القياس المستمر كلاً من جودة التنفيذ واتساق الهوية.\n\nالخلاصة:\nعندما تعمل إدارة العلامة التجارية وإدارة المشاريع بتناغم، تتحقق جودة تنفيذ عالية وحضور مؤسسي مستقر يعزز ثقة العملاء ويدعم النمو المستدام.` }
     };
 
     const detailModal = document.getElementById('detailModal');
@@ -2528,9 +1369,17 @@ S&F Smart Advertising وكالة متخصصة في حلول وتطوير الع�
     const modalTitle = document.getElementById('modalTitle');
     const modalDesc = document.getElementById('modalDesc');
     const modalLinks = document.getElementById('modalLinks');
+    const brandScopePills = document.getElementById('brandScopePills');
+    const brandGallery5 = document.getElementById('brandGallery5');
+    const serviceGalleryModal = document.getElementById('serviceGalleryModal');
+    const seoCardPreview = document.getElementById('seoCardPreview');
+    const modalPalettesGrid = document.getElementById('modalPalettesGrid');
     const modalClientStory = document.getElementById('modalClientStory');
     const modalFeatures = document.getElementById('modalFeatures');
-    const modalArticleContent = document.getElementById('modalArticleContent');
+    const bookOpenSpread = document.getElementById('bookOpenSpread');
+    const bookCoverImg = document.getElementById('bookCoverImg');
+    const bookCoverCaption = document.getElementById('bookCoverCaption');
+    const bookInsidePages = document.getElementById('bookInsidePages');
     let lastFocusedElement = null;
 
     function openDetailModal(item, mode) {
@@ -2538,52 +1387,85 @@ S&F Smart Advertising وكالة متخصصة في حلول وتطوير الع�
       modalTitle.textContent = item.title;
       modalDesc.textContent = item.desc;
 
-      if (mode === 'client' || mode === 'agency') {
-        modalServiceBadgePreview.classList.remove('visible');
-        modalServiceBadgePreview.innerHTML = '';
-        modalClientLogoBox.textContent = item.shortCode || '';
-        modalClientLogoBox.style.backgroundImage = '';
-        modalClientLogoBox.classList.remove('has-bg');
-        modalClientLogoBox.classList.toggle('visible', Boolean(item.shortCode || item.logoImg));
-        if (item.logoImg) {
-          setBadgeLogoSafe(modalClientLogoBox, item.logoImg);
-        }
+      modalClientLogoBox.classList.remove('visible', 'has-bg');
+      modalClientLogoBox.innerHTML = '';
+      modalServiceBadgePreview.classList.remove('visible');
+      modalServiceBadgePreview.innerHTML = '';
+      brandScopePills.classList.remove('visible');
+      brandScopePills.innerHTML = '';
+      brandGallery5.classList.remove('visible');
+      brandGallery5.innerHTML = '';
+      serviceGalleryModal.classList.remove('visible');
+      serviceGalleryModal.innerHTML = '';
+      seoCardPreview.style.display = 'none';
+      modalPalettesGrid.classList.remove('visible');
+      modalPalettesGrid.innerHTML = '';
+      modalLinks.innerHTML = '';
+      bookOpenSpread.classList.remove('visible');
+      modalClientStory.style.display = 'none';
+      modalFeatures.style.display = 'none';
 
-        modalLinks.innerHTML = (item.links || []).map(l => `
-          <a class="modal-link-btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.icon && SOCIAL_ICONS[l.icon] ? SOCIAL_ICONS[l.icon] : ''}<span>${l.label}</span></a>
+      if (Array.isArray(item.scope) && item.scope.length) {
+        brandScopePills.innerHTML = item.scope.map(s => `<span class="brand-scope-pill">✓ ${s}</span>`).join('');
+        brandScopePills.classList.add('visible');
+      }
+
+      if (Array.isArray(item.gallery5) && item.gallery5.length) {
+        brandGallery5.innerHTML = item.gallery5.map(tile => `
+          <div class="brand-gallery-tile ${tile.isPalette ? 'is-palette' : ''}" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="${encodeURI(tile.src)}" alt="${tile.label}" onerror="this.onerror=null; this.src='${tile.fallback || 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80'}';">
+            <span class="brand-gallery-badge">${tile.label}</span>
+          </div>
         `).join('');
+        brandGallery5.classList.add('visible');
+      }
+
+      if (mode === 'client' || mode === 'agency' || mode === 'website') {
+        modalClientLogoBox.innerHTML = item.shortCode || '';
+        modalClientLogoBox.classList.toggle('visible', Boolean(item.shortCode || item.logoImg));
+        if (item.logoImg) setBadgeLogoSafe(modalClientLogoBox, item.logoImg);
+
+        modalLinks.innerHTML = (item.links || []).map(l => `<a class="modal-link-btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.icon && SOCIAL_ICONS[l.icon] ? SOCIAL_ICONS[l.icon] : ''}<span>${l.label}</span></a>`).join('');
+
+        if (item.showIdentityGrid) {
+          modalPalettesGrid.innerHTML = BRAND_IDENTITIES.map(p => `
+            <div class="identity-brand-card" style="cursor:pointer;" onclick="openDetailModal(clientsData['${p.key}'], 'client')">
+              <img src="${encodeURI(p.img)}" alt="${p.title}" onerror="this.onerror=null; this.src='${p.fallback}';">
+              <strong style="font-family:'Cairo',sans-serif;color:var(--gold-soft);">${p.title}</strong>
+            </div>
+          `).join('');
+          modalPalettesGrid.classList.add('visible');
+        }
 
         if (item.story) {
           modalClientStory.style.display = 'block';
           modalClientStory.textContent = item.story;
-        } else {
-          modalClientStory.style.display = 'none';
         }
-
-        modalFeatures.style.display = 'none';
-        modalArticleContent.style.display = 'none';
       } else if (mode === 'service') {
-        modalClientLogoBox.classList.remove('visible');
         modalServiceBadgePreview.classList.add('visible');
         modalServiceBadgePreview.innerHTML = `<i data-lucide="${item.iconName || 'sparkles'}"></i>`;
-        if (window.lucide && typeof window.lucide.createIcons === 'function') {
-          window.lucide.createIcons({ root: modalServiceBadgePreview });
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons({ root: modalServiceBadgePreview });
+
+        if (Array.isArray(item.photos) && item.photos.length) {
+          serviceGalleryModal.innerHTML = item.photos.map(p => `
+            <div class="service-gallery-tile" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="${encodeURI(p.src)}" alt="${p.caption}">
+              <span class="service-gallery-caption">${p.caption}</span>
+            </div>
+          `).join('');
+          serviceGalleryModal.classList.add('visible');
         }
 
-        modalClientStory.style.display = 'none';
-        modalLinks.innerHTML = '';
+        if (item.isSeo) seoCardPreview.style.display = 'grid';
+        const waText = encodeURIComponent(`مرحباً S&F Smart Advertising، أرغب في طلب عرض وخطة عملية لخدمة: ${item.title}`);
+        modalLinks.innerHTML = `<a class="modal-link-btn" href="https://wa.me/+905340389162?text=${waText}" target="_blank" rel="noopener noreferrer">${SOCIAL_ICONS.whatsapp}<span>طلب خطة ومثال عملي</span></a>`;
         modalFeatures.style.display = 'flex';
         modalFeatures.innerHTML = (item.features || []).map(f => `<li>• ${f}</li>`).join('');
-        modalArticleContent.style.display = 'none';
       } else if (mode === 'article') {
-        modalClientLogoBox.classList.remove('visible');
-        modalServiceBadgePreview.classList.remove('visible');
-        modalServiceBadgePreview.innerHTML = '';
-        modalClientStory.style.display = 'none';
-        modalLinks.innerHTML = '';
-        modalFeatures.style.display = 'none';
-        modalArticleContent.style.display = 'block';
-        modalArticleContent.textContent = item.fullText;
+        bookCoverImg.src = encodeURI(item.cover || 'images/1.png');
+        bookCoverCaption.textContent = item.title;
+        bookInsidePages.textContent = item.fullText;
+        bookOpenSpread.classList.add('visible');
       }
 
       detailModalBox.scrollTop = 0;
@@ -2593,55 +1475,22 @@ S&F Smart Advertising وكالة متخصصة في حلول وتطوير الع�
       closeModalBtn.focus();
     }
 
-    document.querySelectorAll('.client-vertical-card').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-client');
-        if (clientsData[key]) openDetailModal(clientsData[key], 'client');
-      });
-    });
-
-    document.querySelectorAll('.service-vertical-row').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-service');
-        if (servicesData[key]) openDetailModal(servicesData[key], 'service');
-      });
-    });
-
-    document.querySelectorAll('[data-article]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-article');
-        if (articlesData[key]) openDetailModal(articlesData[key], 'article');
-      });
-    });
-
-    document.querySelectorAll('[data-agency-modal]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-agency-modal');
-        if (agencyPagesData[key]) openDetailModal(agencyPagesData[key], 'agency');
-      });
-    });
+    document.querySelectorAll('[data-client]').forEach(b => b.addEventListener('click', () => { if (clientsData[b.dataset.client]) openDetailModal(clientsData[b.dataset.client], 'client'); }));
+    document.querySelectorAll('[data-website]').forEach(b => b.addEventListener('click', () => { if (websitesData[b.dataset.website]) openDetailModal(websitesData[b.dataset.website], 'website'); }));
+    document.querySelectorAll('[data-service]').forEach(b => b.addEventListener('click', () => { if (servicesData[b.dataset.service]) openDetailModal(servicesData[b.dataset.service], 'service'); }));
+    document.querySelectorAll('[data-article]').forEach(b => b.addEventListener('click', () => { if (articlesData[b.dataset.article]) openDetailModal(articlesData[b.dataset.article], 'article'); }));
+    document.querySelectorAll('[data-agency-modal]').forEach(b => b.addEventListener('click', () => { if (agencyPagesData[b.dataset.agencyModal]) openDetailModal(agencyPagesData[b.dataset.agencyModal], 'agency'); }));
 
     function closeDetailModal() {
       if (!detailModal.classList.contains('open')) return;
       detailModal.classList.remove('open');
       detailModal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
-      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-        lastFocusedElement.focus();
-      }
-      lastFocusedElement = null;
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
     }
-
     closeModalBtn.addEventListener('click', closeDetailModal);
-    detailModal.addEventListener('click', e => {
-      if (e.target === detailModal) closeDetailModal();
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        if (detailModal.classList.contains('open')) closeDetailModal();
-        if (sideNav.classList.contains('open')) setNavState(false);
-      }
-    });
+    detailModal.addEventListener('click', e => { if (e.target === detailModal) closeDetailModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeDetailModal(); setNavState(false); } });
   </script>
 </body>
 </html>
