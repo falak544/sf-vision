@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خدماتنا — S&amp;F Smart Advertising</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="images/sf-logo.jpeg" type="image/jpeg">
+
+  <style>
+    :root {
+      --gold-royal: #caa23a;
+      --gold-soft: #e6c66b;
+      --olive-gold: #4b450d;
+      --olive-mid: #2f2b08;
+      --bg-obsidian: #070602;
+      --surface-panel: linear-gradient(155deg, #1b1806 0%, #100e04 55%, #090803 100%);
+      --surface-card: linear-gradient(160deg, #242008 0%, #131105 100%);
+      --surface-card-hover: linear-gradient(160deg, #332d0c 0%, #1a1706 100%);
+      --text-ivory: #f8f5ec;
+      --text-champagne: #ddd3b6;
+      --text-muted-gold: #b7aa83;
+      --border-subtle: rgba(202, 162, 58, 0.28);
+      --border-active: rgba(230, 198, 107, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: 17px;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-obsidian);
+      background-image: radial-gradient(circle at 20% 12%, rgba(75, 69, 13, 0.34) 0%, rgba(10, 9, 4, 0.94) 58%, #050402 100%);
+      color: var(--text-ivory);
+      line-height: 1.8;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .click-ripple-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2500;
+      overflow: hidden;
+    }
+
+    .click-ripple-ring {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-soft);
+      background: radial-gradient(circle, rgba(202, 162, 58, 0.4) 0%, rgba(75, 69, 13, 0.1) 65%, transparent 100%);
+      box-shadow: 0 0 18px rgba(202, 162, 58, 0.45);
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0.95;
+      animation: cornerRippleExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cornerRippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(5.4); opacity: 0; }
+    }
+
+    /* الهيدر العلوي المتناسق مع الرئيسية */
+    .top-navbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 1080;
+      width: 100%;
+      background: rgba(10, 9, 4, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .top-navbar {
+      width: 100%;
+      padding: 13px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-mark-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-circle-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-royal);
+      background: #171508;
+      color: var(--gold-soft);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 16px rgba(202, 162, 58, 0.22);
+    }
+
+    .brand-circle-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 34px;
+      background: rgba(248, 245, 236, 0.18);
+    }
+
+    .brand-text-col {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text-col strong {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text-ivory);
+    }
+
+    .brand-text-col span {
+      font-size: 0.76rem;
+      color: var(--text-champagne);
+      letter-spacing: 1px;
+    }
+
+    /* روابط ربط سريعة بعناوين الصفحة الرئيسية */
+    .quick-home-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .quick-home-links a {
+      color: #efeada;
+      text-decoration: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .quick-home-links a:hover {
+      color: var(--gold-soft);
+      background: rgba(202, 162, 58, 0.14);
+      border-color: var(--border-subtle);
+    }
+
+    .home-return-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%);
+      color: var(--text-ivory);
+      border: 1px solid var(--border-active);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 10px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .home-return-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    /* الحاوية الرئيسية */
+    .services-wrapper {
+      max-width: 1120px;
+      margin: 38px auto 52px;
+      padding: 0 18px;
+    }
+
+    .services-panel {
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(75, 69, 13, 0.44) 0%, rgba(36, 33, 7, 0.18) 46%, transparent 74%),
+        var(--surface-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      padding: 42px 30px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(230, 198, 107, 0.14);
+      overflow: hidden;
+    }
+
+    .services-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 12%;
+      left: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .page-kicker {
+      display: inline-block;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold-royal);
+      margin-bottom: 6px;
+    }
+
+    .page-header h1 {
+      margin: 0 auto 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+      font-weight: 900;
+      color: var(--gold-soft);
+      width: fit-content;
+    }
+
+    .page-header h1::after {
+      content: "";
+      display: block;
+      width: 72px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--olive-gold), var(--gold-soft), var(--olive-gold));
+      margin: 10px auto 0;
+      border-radius: 999px;
+    }
+
+    .page-header p {
+      margin: 0 auto;
+      max-width: 720px;
+      font-size: 1.04rem;
+      color: var(--text-champagne);
+      line-height: 1.85;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: right;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-active);
+      background: var(--surface-card-hover);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.56);
+    }
+
+    .service-icon-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 19px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(230, 198, 107, 0.26) 0%, transparent 65%),
+        linear-gradient(150deg, #2c270a 0%, #151205 100%);
+      border: 1.5px solid rgba(230, 198, 107, 0.56);
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48);
+    }
+
+    .service-icon-badge svg {
+      width: 30px;
+      height: 30px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      fill: none;
+    }
+
+    .service-title {
+      margin: 0 0 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+    }
+
+    .service-desc {
+      margin: 0;
+      font-size: 0.97rem;
+      color: var(--text-champagne);
+      line-height: 1.75;
+    }
+
+    .service-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(202, 162, 58, 0.18);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+    }
+
+    /* نافذة تفاصيل الخدمة */
+    .service-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 2, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1200;
+    }
+
+    .service-modal.open { display: flex; }
+
+    .service-modal-box {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(75, 69, 13, 0.56) 0%, transparent 65%),
+        linear-gradient(155deg, #1d1a08 0%, #090804 100%);
+      color: var(--text-ivory);
+      width: 100%;
+      max-width: 650px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 26px 24px;
+      border: 1.5px solid var(--border-active);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      position: relative;
+      text-align: right;
+    }
+
+    .modal-close-btn {
+      position: sticky;
+      top: 0;
+      float: left;
+      background: #191607;
+      color: var(--gold-soft);
+      border: 1px solid rgba(202, 162, 58, 0.55);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .modal-service-title {
+      margin: 0 0 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+    }
+
+    .modal-service-details {
+      background: rgba(11, 10, 4, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+      color: var(--text-ivory);
+      font-size: 0.98rem;
+      line-height: 1.88;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .gold-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%);
+      color: var(--text-ivory);
+      border: 1px solid var(--border-active);
+      padding: 11px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-action-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .bottom-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .dark-outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(23, 21, 8, 0.9);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 20px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .dark-outline-btn:hover {
+      border-color: var(--border-active);
+      background: rgba(47, 43, 8, 0.65);
+    }
+
+    footer.site-footer {
+      width: 100%;
+      background: #0a0905;
+      color: var(--text-ivory);
+      padding: 28px 20px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .copyright-text {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted-gold);
+    }
+
+    @media (max-width: 960px) {
+      .quick-home-links { display: none; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .top-navbar { padding: 12px 16px; }
+      .services-panel { padding: 28px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="click-ripple-layer" id="clickRippleLayer" aria-hidden="true"></div>
+
+  <div class="top-navbar-wrap">
+    <header class="top-navbar">
+      <a href="index.html" class="brand-mark-box">
+        <span class="brand-circle-badge">
+          <img src="images/sf-logo.jpeg" alt="S&F" onerror="this.onerror=null; this.src='https://i.imgur.com/cUrzJJq.jpeg';">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text-col">
+          <strong>S&amp;F</strong>
+          <span>SMART ADVERTISING</span>
+        </span>
+      </a>
+
+      <!-- ارتباط مباشر بأقسام وعناوين الصفحة الرئيسية -->
+      <nav class="quick-home-links" aria-label="روابط الصفحة الرئيسية">
+        <a href="index.html#clients-section">شركاء النجاح</a>
+        <a href="index.html#showcase-section">مقتطفات بصرية</a>
+        <a href="index.html#why-us-section">القيمة المضافة</a>
+        <a href="index.html#services-section">نطاق التخصصات</a>
+        <a href="index.html#methodology-section">مراحل التنفيذ</a>
+        <a href="index.html#articles-section">المركز المعرفي</a>
+        <a href="index.html#contact-cta-section">خطوتك القادمة</a>
+      </nav>
+
+      <a href="index.html" class="home-return-btn">الرئيسية ←</a>
+    </header>
+  </div>
+
+  <main class="services-wrapper">
+    <section class="services-panel" id="services">
+      <div class="page-header">
+        <span class="page-kicker">S&amp;F Smart Advertising</span>
+        <h1>خدماتنا</h1>
+        <p>منظومة خدمات متكاملة لبناء الهوية البصرية، وإدارة الحضور الرقمي، وتطوير المواقع، وإطلاق الحملات الإعلانية بدقة ووضوح.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card" data-service-id="graphic">
+          <div>
+            <div class="service-icon-badge" aria-hidden="true"><i data-lucide="palette"></i></div>
+            <h2 class="service-title">تصميم الجرافيك</h2>
+            <p class="service-desc">تصميم هويات بصرية، شعارات، ومواد دعائية تعبر عن شخصية علامتك التجارية بوضوح واتساق.</p>
+          </div>
+          <div class="service-card-footer">
+            <span>تفاصيل الخدمة</span>
+            <span>←</span>
+          </div>
+        </article>
+
+        <article class="service-card" data-service-id="social">
+          <div>
+            <div class="service-icon-badge" aria-hidden="true"><i data-lucide="share-2"></i></div>
+            <h2 class="service-title">إدارة منصات التواصل</h2>
+            <p class="service-desc">تنظيم الحسابات، وبناء خطط النشر والجدولة، ومتابعة التفاعل عبر القنوات الرقمية بانتظام.</p>
+          </div>
+          <div class="service-card-footer">
+            <span>تفاصيل الخدمة</span>
+            <span>←</span>
+          </div>
+        </article>
+
+        <article class="service-card" data-service-id="ads">
+          <div>
+            <div class="service-icon-badge" aria-hidden="true"><i data-lucide="megaphone"></i></div>
+            <h2 class="service-title">الحملات الإعلانية</h2>
+            <p class="service-desc">إطلاق وإدارة حملات ممولة مدروسة الاستهداف للوصول إلى الجمهور المناسب ودعم الاستفسارات والنتائج.</p>
+          </div>
+          <div class="service-card-footer">
+            <span>تفاصيل الخدمة</span>
+            <span>←</span>
+          </div>
+        </article>
+
+        <article class="service-card" data-service-id="content">
+          <div>
+            <div class="service-icon-badge" aria-hidden="true"><i data-lucide="pen-tool"></i></div>
+            <h2 class="service-title">كتابة المحتوى</h2>
+            <p class="service-desc">صياغة رسائل تسويقية ونصوص تعريفية ومواد تحريرية تناسب جمهورك وتبرز قيمة منتجاتك وخدماتك.</p>
+          </div>
+          <div class="service-card-footer">
+            <span>تفاصيل الخدمة</span>
+            <span>←</span>
+          </div>
+        </article>
+
+        <article class="service-card" data-service-id="web">
+          <div>
+            <div class="service-icon-badge" aria-hidden="true"><i data-lucide="globe"></i></div>
+            <h2 class="service-title">تصميم المواقع</h2>
+            <p class="service-desc">بناء مواقع وصفحات تعريفية متجاوبة وسريعة تقدم تجربة تصفح واضحة وسلسة على مختلف الأجهزة.</p>
+          </div>
+          <div class="service-card-footer">
+            <span>تفاصيل الخدمة</span>
+            <span>←</span>
+          </div>
+        </article>
+
+        <article class="service-card" data-service-id="brand">
+          <div>
+            <div class="service-icon-badge" aria-hidden="true"><i data-lucide="compass"></i></div>
+            <h2 class="service-title">تطوير العلامات التجارية</h2>
+            <p class="service-desc">تحديد التموضع السوقي وصياغة الرؤية والرسالة وبناء منظومة متكاملة تدعم نمو العلامة على المدى الطويل.</p>
+          </div>
+          <div class="service-card-footer">
+            <span>تفاصيل الخدمة</span>
+            <span>←</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="bottom-nav-strip">
+        <a href="packages.html" class="gold-action-btn">استعرض العروض التسويقية ←</a>
+        <a href="index.html#clients-section" class="dark-outline-btn">شركاء النجاح</a>
+        <a href="index.html#methodology-section" class="dark-outline-btn">مراحل التنفيذ</a>
+        <a href="index.html#contact-cta-section" class="dark-outline-btn">خطوتك القادمة</a>
+        <button type="button" class="dark-outline-btn" onclick="history.back()">رجوع</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة تفاصيل الخدمة -->
+  <div class="service-modal" id="serviceModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalServiceTitle">
+    <div class="service-modal-box">
+      <button type="button" class="modal-close-btn" id="closeServiceModal" aria-label="إغلاق النافذة">✕</button>
+      <h3 id="modalServiceTitle" class="modal-service-title"></h3>
+      <div id="modalServiceDetails" class="modal-service-details"></div>
+      <div class="modal-actions-row">
+        <a href="https://wa.me/905340389162?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20S%26F%20Smart%20Advertising%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85." target="_blank" rel="noopener noreferrer" class="gold-action-btn">اطلب هذه الخدمة عبر واتساب ←</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p class="copyright-text">© 2026 جميع الحقوق محفوظة لـ S&amp;F Smart Advertising</p>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+
+    const clickRippleLayer = document.getElementById('clickRippleLayer');
+    document.addEventListener('pointerdown', e => {
+      if (!clickRippleLayer) return;
+      const ring = document.createElement('span');
+      ring.className = 'click-ripple-ring';
+      ring.style.left = `${e.clientX}px`;
+      ring.style.top = `${e.clientY}px`;
+      clickRippleLayer.appendChild(ring);
+      ring.addEventListener('animationend', () => ring.remove(), { once: true });
+    }, { passive: true });
+
+    const servicesData = {
+      graphic: {
+        title: 'تصميم الجرافيك والهوية البصرية',
+        details: 'نشمل تصميم الشعارات، وتحديد لوحات الألوان والخطوط، وإعداد النماذج التعريفية والمطبوعات والمنشورات الرقمية بحيث تحافظ علامتك على مظهر موحد وواضح في كل نقطة تواصل.'
+      },
+      social: {
+        title: 'إدارة منصات التواصل الاجتماعي',
+        details: 'نعمل على تهيئة الحسابات، وتنظيم خطط النشر والجدولة، وتنسيق عرض المحتوى والكتالوجات، ومتابعة التفاعل اليومي لتقديم صورة احترافية مستمرة لجمهورك.'
+      },
+      ads: {
+        title: 'إدارة الحملات الإعلانية الممولة',
+        details: 'نخطط ونطلق حملات إعلانية موجهة بناءً على طبيعة المنتج أو الخدمة والجمهور المستهدف، مع ضبط مسارات التحويل والرسائل والزيارات ومتابعة الأداء لتحسين الكفاءة.'
+      },
+      content: {
+        title: 'كتابة المحتوى التحريري والتسويقي',
+        details: 'نصوغ رسائل واضحة ومقنعة للمواقع والمنصات الاجتماعية والكتالوجات التعريفية، مع مراعاة نبرة العلامة التجارية واحتياجات العملاء في مختلف مراحل اتخاذ القرار.'
+      },
+      web: {
+        title: 'تصميم وتطوير المواقع الإلكترونية',
+        details: 'نبني واجهات إلكترونية منسقة ومتجاوبة تبرز خدماتك ومشاريعك بوضوح وتدعم سرعة الوصول إلى معلومات التواصل وطلبات الاستفسار على الهواتف والحواسيب.'
+      },
+      brand: {
+        title: 'تطوير العلامات التجارية',
+        details: 'نساعد المشاريع والشركات على صياغة هويتها الاستراتيجية وتوحيد رسالتها ومخرجاتها البصرية والرقمية بما يعزز التمايز والثقة في السوق.'
+      }
+    };
+
+    const serviceModal = document.getElementById('serviceModal');
+    const closeServiceModalBtn = document.getElementById('closeServiceModal');
+    const modalServiceTitle = document.getElementById('modalServiceTitle');
+    const modalServiceDetails = document.getElementById('modalServiceDetails');
+    let lastFocused = null;
+
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.getAttribute('data-service-id');
+        const info = servicesData[id];
+        if (!info) return;
+        lastFocused = document.activeElement;
+        modalServiceTitle.textContent = info.title;
+        modalServiceDetails.textContent = info.details;
+        serviceModal.classList.add('open');
+        serviceModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeServiceModalBtn.focus();
+      });
+    });
+
+    function closeServiceModal() {
+      serviceModal.classList.remove('open');
+      serviceModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      lastFocused = null;
+    }
+
+    closeServiceModalBtn.addEventListener('click', closeServiceModal);
+    serviceModal.addEventListener('click', e => {
+      if (e.target === serviceModal) closeServiceModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && serviceModal.classList.contains('open')) closeServiceModal();
+    });
+  </script>
+</body>
+</html>

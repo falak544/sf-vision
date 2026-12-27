@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مزايا وكالة S&amp;F Smart Advertising</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="images/sf-logo.jpeg" type="image/jpeg">
+
+  <style>
+    :root {
+      --gold-royal: #caa23a;
+      --gold-soft: #e6c66b;
+      --olive-gold: #4b450d;
+      --olive-mid: #2f2b08;
+      --bg-obsidian: #070602;
+      --surface-panel: linear-gradient(155deg, #1b1806 0%, #100e04 55%, #090803 100%);
+      --surface-card: linear-gradient(160deg, #242008 0%, #131105 100%);
+      --surface-card-hover: linear-gradient(160deg, #332d0c 0%, #1a1706 100%);
+      --text-ivory: #f8f5ec;
+      --text-champagne: #ddd3b6;
+      --text-muted-gold: #b7aa83;
+      --border-subtle: rgba(202, 162, 58, 0.28);
+      --border-active: rgba(230, 198, 107, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: 17px;
+      background-color: var(--bg-obsidian);
+      background-image: radial-gradient(circle at 20% 12%, rgba(75, 69, 13, 0.34) 0%, rgba(10, 9, 4, 0.94) 58%, #050402 100%);
+      color: var(--text-ivory);
+      line-height: 1.8;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .click-ripple-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2500;
+      overflow: hidden;
+    }
+
+    .click-ripple-ring {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-soft);
+      background: radial-gradient(circle, rgba(202, 162, 58, 0.4) 0%, rgba(75, 69, 13, 0.1) 65%, transparent 100%);
+      box-shadow: 0 0 18px rgba(202, 162, 58, 0.45);
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0.95;
+      animation: cornerRippleExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cornerRippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(5.4); opacity: 0; }
+    }
+
+    /* الهيدر العلوي */
+    .top-navbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 1080;
+      width: 100%;
+      background: rgba(10, 9, 4, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .top-navbar {
+      width: 100%;
+      padding: 13px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-mark-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-circle-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-royal);
+      background: #171508;
+      color: var(--gold-soft);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 16px rgba(202, 162, 58, 0.22);
+    }
+
+    .brand-circle-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 34px;
+      background: rgba(248, 245, 236, 0.18);
+    }
+
+    .brand-text-col {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text-col strong {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text-ivory);
+    }
+
+    .brand-text-col span {
+      font-size: 0.76rem;
+      color: var(--text-champagne);
+      letter-spacing: 1px;
+    }
+
+    /* روابط ربط بعناوين الصفحة الرئيسية */
+    .quick-home-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .quick-home-links a {
+      color: #efeada;
+      text-decoration: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .quick-home-links a:hover {
+      color: var(--gold-soft);
+      background: rgba(202, 162, 58, 0.14);
+      border-color: var(--border-subtle);
+    }
+
+    .home-return-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%);
+      color: var(--text-ivory);
+      border: 1px solid var(--border-active);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 10px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .home-return-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    /* الحاوية الرئيسية */
+    .advantages-wrapper {
+      width: 100%;
+      max-width: 1020px;
+      margin: 38px auto 52px;
+      padding: 0 18px;
+      text-align: center;
+    }
+
+    /* مؤشر المراحل العلوية */
+    .steps-indicator {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .step-pill-btn {
+      background: rgba(20, 17, 6, 0.9);
+      color: var(--text-champagne);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .step-pill-btn:hover,
+    .step-pill-btn.active {
+      background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%);
+      color: var(--text-ivory);
+      border-color: var(--border-active);
+      transform: translateY(-1px);
+    }
+
+    .section-slide {
+      display: none;
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(75, 69, 13, 0.44) 0%, rgba(36, 33, 7, 0.18) 46%, transparent 74%),
+        var(--surface-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      padding: 42px 30px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(230, 198, 107, 0.14);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .section-slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 12%;
+      left: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    }
+
+    .section-slide.active {
+      display: block;
+      animation: slideFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideFadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-kicker {
+      display: inline-block;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold-royal);
+      margin-bottom: 6px;
+    }
+
+    .section-slide h1 {
+      margin: 0 auto 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(1.6rem, 3.3vw, 2.25rem);
+      font-weight: 900;
+      color: var(--gold-soft);
+      width: fit-content;
+    }
+
+    .section-slide h1::after {
+      content: "";
+      display: block;
+      width: 68px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--olive-gold), var(--gold-soft), var(--olive-gold));
+      margin: 10px auto 0;
+      border-radius: 999px;
+    }
+
+    .section-slide h2 {
+      margin: 8px 0 6px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-ivory);
+    }
+
+    .section-slide h3 {
+      margin: 0 0 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .section-slide p {
+      font-size: 1.03rem;
+      line-height: 1.88;
+      color: var(--text-champagne);
+      max-width: 780px;
+      margin: 0 auto 24px;
+    }
+
+    .highlights-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .highlight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 20px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--gold-soft);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .highlight-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-active);
+      background: var(--surface-card-hover);
+    }
+
+    .highlight-chip svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+      text-align: right;
+    }
+
+    .reason-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-active);
+      background: var(--surface-card-hover);
+    }
+
+    .reason-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(230, 198, 107, 0.24) 0%, transparent 65%),
+        linear-gradient(150deg, #2c270a 0%, #151205 100%);
+      border: 1.5px solid rgba(230, 198, 107, 0.52);
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .reason-icon-box svg {
+      width: 25px;
+      height: 25px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      fill: none;
+    }
+
+    .reason-card h4 {
+      margin: 0 0 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+    }
+
+    .reason-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: var(--text-champagne);
+    }
+
+    /* أزرار التنقل والارتباط بأقسام الرئيسية */
+    .slide-nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .gold-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%);
+      color: var(--text-ivory);
+      border: 1px solid var(--border-active);
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .dark-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(23, 21, 8, 0.92);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .dark-btn:hover {
+      border-color: var(--border-active);
+      background: rgba(47, 43, 8, 0.65);
+    }
+
+    .home-sections-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .home-sections-strip a {
+      text-decoration: none;
+      color: var(--text-champagne);
+      background: rgba(20, 17, 6, 0.85);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .home-sections-strip a:hover {
+      color: var(--gold-soft);
+      border-color: var(--border-active);
+      background: rgba(75, 69, 13, 0.35);
+    }
+
+    footer.site-footer {
+      width: 100%;
+      background: #0a0905;
+      color: var(--text-ivory);
+      padding: 28px 20px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .copyright-text {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted-gold);
+    }
+
+    @media (max-width: 900px) {
+      .quick-home-links { display: none; }
+      .reasons-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .top-navbar { padding: 12px 16px; }
+      .section-slide { padding: 28px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="click-ripple-layer" id="clickRippleLayer" aria-hidden="true"></div>
+
+  <div class="top-navbar-wrap">
+    <header class="top-navbar">
+      <a href="index.html" class="brand-mark-box">
+        <span class="brand-circle-badge">
+          <img src="images/sf-logo.jpeg" alt="S&F" onerror="this.onerror=null; this.src='https://i.imgur.com/cUrzJJq.jpeg';">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text-col">
+          <strong>S&amp;F</strong>
+          <span>SMART ADVERTISING</span>
+        </span>
+      </a>
+
+      <nav class="quick-home-links" aria-label="روابط الصفحة الرئيسية">
+        <a href="index.html#clients-section">شركاء النجاح</a>
+        <a href="index.html#showcase-section">مقتطفات بصرية</a>
+        <a href="index.html#why-us-section">القيمة المضافة</a>
+        <a href="index.html#services-section">نطاق التخصصات</a>
+        <a href="index.html#methodology-section">مراحل التنفيذ</a>
+        <a href="index.html#articles-section">المركز المعرفي</a>
+        <a href="index.html#contact-cta-section">خطوتك القادمة</a>
+      </nav>
+
+      <a href="index.html" class="home-return-btn">الرئيسية ←</a>
+    </header>
+  </div>
+
+  <main class="advantages-wrapper">
+    <div class="steps-indicator" role="tablist" aria-label="مراحل استعراض المزايا">
+      <button type="button" class="step-pill-btn active" data-step="0">01. التموضع والانطلاقة</button>
+      <button type="button" class="step-pill-btn" data-step="1">02. الخبرة والتقنية</button>
+      <button type="button" class="step-pill-btn" data-step="2">03. الركائز الست</button>
+      <button type="button" class="step-pill-btn" data-step="3">04. قنوات التواصل</button>
+    </div>
+
+    <!-- الشريحة 1 -->
+    <div class="section-slide active" id="section1">
+      <span class="slide-kicker">S&amp;F Smart Advertising</span>
+      <h1>مزايا وكالة S&amp;F Smart Advertising</h1>
+      <h2>منظومة عمل تمنح علامتك حضوراً مؤثراً</h2>
+      <h3>نبني حضوراً رقمياً يميزك في السوق ويعزز ثقة عملائك</h3>
+      <p>
+        نعمل على تحويل هوية مشروعك إلى حضور رقمي متماسك يجمع بين وضوح الرسالة، وجاذبية التصميم، ودقة التنفيذ، ليكون لعلامتك صوتاً واضحاً وأثراً قابلاً للقياس.
+      </p>
+      <div class="highlights-row">
+        <a href="index.html#services-section" class="highlight-chip">
+          <i data-lucide="layers"></i>
+          <span>استعراض نطاق التخصصات</span>
+        </a>
+        <a href="index.html#clients-section" class="highlight-chip">
+          <i data-lucide="award"></i>
+          <span>الاطلاع على شركاء النجاح</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- الشريحة 2 -->
+    <div class="section-slide" id="section2">
+      <span class="slide-kicker">منهجية عملية متراكمة</span>
+      <h1>نقاط القوة والتقنية</h1>
+      <p>
+        نجمع بين الفهم التسويقي والتطوير التقني وإدارة المحتوى لمساعدة الشركات والمشاريع على بناء حضور رقمي منظم يجذب العملاء المناسبين ويدعم استمرارية النمو.
+      </p>
+      <div class="highlights-row">
+        <div class="highlight-chip">
+          <i data-lucide="trending-up"></i>
+          <span>خبرة تراكمية في التسويق الرقمي</span>
+        </div>
+        <div class="highlight-chip">
+          <i data-lucide="cpu"></i>
+          <span>تكامل التطوير التقني والتصميم الإبداعي</span>
+        </div>
+        <div class="highlight-chip">
+          <i data-lucide="globe"></i>
+          <span>حلول رقمية متكاملة وعصرية</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- الشريحة 3 -->
+    <div class="section-slide" id="section3">
+      <span class="slide-kicker">معايير الأداء والتنفيذ</span>
+      <h1>الركائز الست للتميز</h1>
+      <div class="reasons-grid">
+        <div class="reason-card">
+          <div class="reason-icon-box" aria-hidden="true"><i data-lucide="sparkles"></i></div>
+          <h4>أفكار مبتكرة</h4>
+          <p>نقدم حلولاً بصرية وتحريرية مدروسة تبرز شخصية علامتك التجارية وسط المنافسين.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon-box" aria-hidden="true"><i data-lucide="briefcase"></i></div>
+          <h4>خبرة تنفيذية</h4>
+          <p>نعمل بمنهجية احترافية في التخطيط والإنتاج والقياس لتحقيق نتائج واضحة وملموسة.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon-box" aria-hidden="true"><i data-lucide="palette"></i></div>
+          <h4>تصميم متقن</h4>
+          <p>نوازن بين الجمال البصري وسهولة التصفح لتقديم تجربة متسقة عبر جميع المنصات.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon-box" aria-hidden="true"><i data-lucide="sliders"></i></div>
+          <h4>حلول مخصصة</h4>
+          <p>نصمم خطط العمل والتنفيذ بما يناسب طبيعة نشاطك ومرحلة نمو مشروعك الفعلية.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon-box" aria-hidden="true"><i data-lucide="clock"></i></div>
+          <h4>التزام بالجدول الزمني</h4>
+          <p>نحرص على تسليم المخرجات وفق مواعيد واضحة مع الحفاظ على جودة التفاصيل.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon-box" aria-hidden="true"><i data-lucide="headphones"></i></div>
+          <h4>متابعة ودعم مستمر</h4>
+          <p>نرافق عملاءنا بالمتابعة والتحسين المستمر لضمان استقرار الأداء وتطوير النتائج.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- الشريحة 4 -->
+    <div class="section-slide" id="section4">
+      <span class="slide-kicker">تواصل مباشر</span>
+      <h1>قنوات التواصل الرسمية</h1>
+      <p>
+        يمكنك التواصل معنا لمناقشة مشروعك، أو طلب مراجعة لحضورك الرقمي، أو بدء خطوة تطوير جديدة لعلامتك التجارية.
+      </p>
+      <div class="highlights-row">
+        <a href="mailto:info@sf-smart-advertising.com" class="highlight-chip">
+          <i data-lucide="mail"></i>
+          <span>info@sf-smart-advertising.com</span>
+        </a>
+        <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener noreferrer" class="highlight-chip">
+          <i data-lucide="instagram"></i>
+          <span>sf.smart.advertising</span>
+        </a>
+        <a href="https://wa.me/+905340389162" target="_blank" rel="noopener noreferrer" class="highlight-chip">
+          <i data-lucide="message-circle"></i>
+          <span>واتساب: +90 534 038 91 62</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="slide-nav-buttons">
+      <button type="button" class="dark-btn" id="prevStepBtn">السابق</button>
+      <button type="button" class="gold-btn" id="nextStepBtn">التالي</button>
+    </div>
+
+    <!-- ربط مباشر بجميع عناوين وأقسام الصفحة الرئيسية -->
+    <div class="home-sections-strip" aria-label="الانتقال إلى أقسام الصفحة الرئيسية">
+      <a href="index.html#clients-section">شركاء النجاح</a>
+      <a href="index.html#showcase-section">مقتطفات بصرية</a>
+      <a href="index.html#why-us-section">القيمة المضافة</a>
+      <a href="index.html#services-section">نطاق التخصصات</a>
+      <a href="index.html#methodology-section">مراحل التنفيذ</a>
+      <a href="index.html#articles-section">المركز المعرفي</a>
+      <a href="index.html#contact-cta-section">خطوتك القادمة</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="copyright-text">© 2026 جميع الحقوق محفوظة لـ S&amp;F Smart Advertising</p>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+
+    const clickRippleLayer = document.getElementById('clickRippleLayer');
+    document.addEventListener('pointerdown', e => {
+      if (!clickRippleLayer) return;
+      const ring = document.createElement('span');
+      ring.className = 'click-ripple-ring';
+      ring.style.left = `${e.clientX}px`;
+      ring.style.top = `${e.clientY}px`;
+      clickRippleLayer.appendChild(ring);
+      ring.addEventListener('animationend', () => ring.remove(), { once: true });
+    }, { passive: true });
+
+    let currentSection = 0;
+    const slides = Array.from(document.querySelectorAll('.section-slide'));
+    const stepPills = Array.from(document.querySelectorAll('.step-pill-btn'));
+
+    function showSection(index) {
+      currentSection = ((index % slides.length) + slides.length) % slides.length;
+      slides.forEach((sec, i) => sec.classList.toggle('active', i === currentSection));
+      stepPills.forEach((btn, i) => btn.classList.toggle('active', i === currentSection));
+    }
+
+    document.getElementById('nextStepBtn').addEventListener('click', () => showSection(currentSection + 1));
+    document.getElementById('prevStepBtn').addEventListener('click', () => showSection(currentSection - 1));
+    stepPills.forEach(btn => {
+      btn.addEventListener('click', () => showSection(Number(btn.getAttribute('data-step'))));
+    });
+  </script>
+</body>
+</html>

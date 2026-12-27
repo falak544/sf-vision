@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تواصل معنا — S&amp;F Smart Advertising</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="images/sf-logo.jpeg" type="image/jpeg">
+
+  <style>
+    :root {
+      --gold-royal: #caa23a;
+      --gold-soft: #e6c66b;
+      --olive-gold: #4b450d;
+      --olive-mid: #2f2b08;
+      --bg-obsidian: #070602;
+      --surface-panel: linear-gradient(155deg, #1b1806 0%, #100e04 55%, #090803 100%);
+      --surface-card: linear-gradient(160deg, #242008 0%, #131105 100%);
+      --surface-card-hover: linear-gradient(160deg, #332d0c 0%, #1a1706 100%);
+      --text-ivory: #f8f5ec;
+      --text-champagne: #ddd3b6;
+      --text-muted-gold: #b7aa83;
+      --border-subtle: rgba(202, 162, 58, 0.28);
+      --border-active: rgba(230, 198, 107, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: 17px;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-obsidian);
+      background-image: radial-gradient(circle at 20% 12%, rgba(75, 69, 13, 0.34) 0%, rgba(10, 9, 4, 0.94) 58%, #050402 100%);
+      color: var(--text-ivory);
+      line-height: 1.8;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .click-ripple-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2500;
+      overflow: hidden;
+    }
+
+    .click-ripple-ring {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-soft);
+      background: radial-gradient(circle, rgba(202, 162, 58, 0.4) 0%, rgba(75, 69, 13, 0.1) 65%, transparent 100%);
+      box-shadow: 0 0 18px rgba(202, 162, 58, 0.45);
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0.95;
+      animation: cornerRippleExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cornerRippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(5.4); opacity: 0; }
+    }
+
+    /* الهيدر العلوي المتناسق مع الرئيسية */
+    .top-navbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 1080;
+      width: 100%;
+      background: rgba(10, 9, 4, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .top-navbar {
+      width: 100%;
+      padding: 13px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-mark-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-circle-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-royal);
+      background: #171508;
+      color: var(--gold-soft);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 16px rgba(202, 162, 58, 0.22);
+    }
+
+    .brand-circle-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 34px;
+      background: rgba(248, 245, 236, 0.18);
+    }
+
+    .brand-text-col {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text-col strong {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text-ivory);
+    }
+
+    .brand-text-col span {
+      font-size: 0.76rem;
+      color: var(--text-champagne);
+      letter-spacing: 1px;
+    }
+
+    /* روابط ربط سريعة بعناوين الصفحة الرئيسية */
+    .quick-home-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .quick-home-links a {
+      color: #efeada;
+      text-decoration: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .quick-home-links a:hover {
+      color: var(--gold-soft);
+      background: rgba(202, 162, 58, 0.14);
+      border-color: var(--border-subtle);
+    }
+
+    .home-return-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%);
+      color: var(--text-ivory);
+      border: 1px solid var(--border-active);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 10px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .home-return-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    /* الحاوية الرئيسية */
+    .contact-wrapper {
+      max-width: 1040px;
+      margin: 38px auto 52px;
+      padding: 0 18px;
+    }
+
+    .contact-panel {
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(75, 69, 13, 0.44) 0%, rgba(36, 33, 7, 0.18) 46%, transparent 74%),
+        var(--surface-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      padding: 42px 32px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(230, 198, 107, 0.14);
+      overflow: hidden;
+    }
+
+    .contact-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 12%;
+      left: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .page-kicker {
+      display: inline-block;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold-royal);
+      margin-bottom: 6px;
+    }
+
+    .page-header h1 {
+      margin: 0 auto 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+      font-weight: 900;
+      color: var(--gold-soft);
+      width: fit-content;
+    }
+
+    .page-header h1::after {
+      content: "";
+      display: block;
+      width: 72px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--olive-gold), var(--gold-soft), var(--olive-gold));
+      margin: 10px auto 0;
+      border-radius: 999px;
+    }
+
+    .page-header p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: var(--text-champagne);
+      font-size: 1.04rem;
+      line-height: 1.85;
+    }
+
+    /* تقسيم النموذج وبيانات التواصل */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-card,
+    .info-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+    }
+
+    .card-block-title {
+      margin: 0 0 18px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.26rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 16px;
+      text-align: right;
+    }
+
+    .form-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field-group label {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-champagne);
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: 1rem;
+      background-color: rgba(11, 10, 4, 0.92);
+      color: var(--text-ivory);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: rgba(221, 211, 182, 0.5);
+    }
+
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--border-active);
+      background-color: #131105;
+      box-shadow: 0 0 0 3px rgba(202, 162, 58, 0.16);
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 125px;
+    }
+
+    .form-submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .gold-submit-btn {
+      flex: 1;
+      min-width: 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(90deg, #3a3509 0%, #8c6e1e 50%, #3a3509 100%);
+      color: var(--text-ivory);
+      border: 1px solid var(--border-active);
+      padding: 13px 24px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-submit-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .gold-submit-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .form-feedback-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(75, 69, 13, 0.42);
+      border: 1px solid var(--border-active);
+      color: var(--gold-soft);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .form-feedback-banner.visible {
+      display: block;
+    }
+
+    /* بطاقة بيانات التواصل المباشر */
+    .info-items-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-item-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(11, 10, 4, 0.82);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: var(--text-ivory);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    a.info-item-row:hover {
+      border-color: var(--border-active);
+      background: rgba(47, 43, 8, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .info-icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(230, 198, 107, 0.24) 0%, transparent 65%),
+        linear-gradient(150deg, #2c270a 0%, #151205 100%);
+      border: 1.5px solid rgba(230, 198, 107, 0.52);
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-icon-badge svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      fill: none;
+    }
+
+    .info-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .info-text-col span {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted-gold);
+    }
+
+    .info-text-col strong {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .info-text-col strong.rtl-val {
+      direction: rtl;
+    }
+
+    .social-mini-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .social-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 11px;
+      background: rgba(11, 10, 4, 0.88);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-soft);
+      text-decoration: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-pill-link:hover {
+      border-color: var(--border-active);
+      background: rgba(75, 69, 13, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .social-pill-link svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    /* شريط الارتباط بأقسام الصفحة الرئيسية وزر الرجوع */
+    .bottom-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .dark-outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(23, 21, 8, 0.9);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 20px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .dark-outline-btn:hover {
+      border-color: var(--border-active);
+      background: rgba(47, 43, 8, 0.65);
+    }
+
+    footer.site-footer {
+      width: 100%;
+      background: #0a0905;
+      color: var(--text-ivory);
+      padding: 28px 20px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .copyright-text {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted-gold);
+    }
+
+    @media (max-width: 900px) {
+      .quick-home-links { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .top-navbar { padding: 12px 16px; }
+      .contact-panel { padding: 28px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="click-ripple-layer" id="clickRippleLayer" aria-hidden="true"></div>
+
+  <div class="top-navbar-wrap">
+    <header class="top-navbar">
+      <a href="index.html" class="brand-mark-box">
+        <span class="brand-circle-badge">
+          <img src="images/sf-logo.jpeg" alt="S&F" onerror="this.onerror=null; this.src='https://i.imgur.com/cUrzJJq.jpeg';">
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text-col">
+          <strong>S&amp;F</strong>
+          <span>SMART ADVERTISING</span>
+        </span>
+      </a>
+
+      <!-- ارتباط مباشر بأقسام وعناوين الصفحة الرئيسية -->
+      <nav class="quick-home-links" aria-label="روابط الصفحة الرئيسية">
+        <a href="index.html#clients-section">شركاء النجاح</a>
+        <a href="index.html#showcase-section">مقتطفات بصرية</a>
+        <a href="index.html#why-us-section">القيمة المضافة</a>
+        <a href="index.html#services-section">نطاق التخصصات</a>
+        <a href="index.html#methodology-section">مراحل التنفيذ</a>
+        <a href="index.html#articles-section">المركز المعرفي</a>
+      </nav>
+
+      <a href="index.html" class="home-return-btn">الرئيسية ←</a>
+    </header>
+  </div>
+
+  <main class="contact-wrapper">
+    <section class="contact-panel" id="contact">
+      <div class="page-header">
+        <span class="page-kicker">S&amp;F Smart Advertising</span>
+        <h1>تواصل معنا</h1>
+        <p>فريقنا مستعد للإجابة عن استفساراتك وتقديم التوجيه المناسب لمشروعك. أرسل رسالتك عبر النموذج أو تواصل معنا مباشرة عبر القنوات الرسمية.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- نموذج المراسلة -->
+        <div class="form-card">
+          <h2 class="card-block-title">أرسل استفسارك مباشرة</h2>
+          <form class="contact-form" id="contactForm">
+            <div class="form-field-group">
+              <label for="senderName">الاسم الكامل</label>
+              <input type="text" id="senderName" name="senderName" placeholder="أدخل اسمك أو اسم الشركة" required>
+            </div>
+
+            <div class="form-field-group">
+              <label for="senderEmail">البريد الإلكتروني</label>
+              <input type="email" id="senderEmail" name="senderEmail" placeholder="example@domain.com" required>
+            </div>
+
+            <div class="form-field-group">
+              <label for="messageSubject">المسار المطلوب</label>
+              <select id="messageSubject" name="messageSubject" required>
+                <option value="حلول وتطوير العلامات التجارية">حلول وتطوير العلامات التجارية</option>
+                <option value="تصميم الهوية البصرية والجرافيك">تصميم الهوية البصرية والجرافيك</option>
+                <option value="تصميم وتطوير المواقع الإلكترونية">تصميم وتطوير المواقع الإلكترونية</option>
+                <option value="إدارة حسابات التواصل الاجتماعي">إدارة حسابات التواصل الاجتماعي</option>
+                <option value="إدارة الحملات الإعلانية الممولة">إدارة الحملات الإعلانية الممولة</option>
+                <option value="استفسار عام أو طلب عرض سعر">استفسار عام أو طلب عرض سعر</option>
+              </select>
+            </div>
+
+            <div class="form-field-group">
+              <label for="messageBody">تفاصيل الرسالة</label>
+              <textarea id="messageBody" name="messageBody" placeholder="اكتب نبذة مختصرة عن مشروعك أو احتياجك الحالي..." required></textarea>
+            </div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="gold-submit-btn">
+                <i data-lucide="send"></i>
+                <span>إرسال الرسالة عبر واتساب</span>
+              </button>
+            </div>
+
+            <div class="form-feedback-banner" id="formFeedbackBanner" role="status"></div>
+          </form>
+        </div>
+
+        <!-- بيانات التواصل المباشر -->
+        <div class="info-card">
+          <h2 class="card-block-title">بيانات التواصل المباشر</h2>
+
+          <div class="info-items-stack">
+            <a href="mailto:contact@sf-advertising.com" class="info-item-row">
+              <span class="info-icon-badge" aria-hidden="true"><i data-lucide="mail"></i></span>
+              <span class="info-text-col">
+                <span>البريد الإلكتروني</span>
+                <strong>contact@sf-advertising.com</strong>
+              </span>
+            </a>
+
+            <a href="https://wa.me/+905340389162" target="_blank" rel="noopener noreferrer" class="info-item-row">
+              <span class="info-icon-badge" aria-hidden="true"><i data-lucide="phone-call"></i></span>
+              <span class="info-text-col">
+                <span>الهاتف وواتساب</span>
+                <strong>+90 534 038 91 62</strong>
+              </span>
+            </a>
+
+            <div class="info-item-row">
+              <span class="info-icon-badge" aria-hidden="true"><i data-lucide="map-pin"></i></span>
+              <span class="info-text-col">
+                <span>المقر</span>
+                <strong class="rtl-val">إسطنبول، تركيا</strong>
+              </span>
+            </div>
+
+            <div class="info-item-row">
+              <span class="info-icon-badge" aria-hidden="true"><i data-lucide="clock"></i></span>
+              <span class="info-text-col">
+                <span>ساعات العمل</span>
+                <strong class="rtl-val">الإثنين – السبت | 09:00 – 19:00</strong>
+              </span>
+            </div>
+          </div>
+
+          <div class="social-mini-bar" aria-label="حسابات التواصل الاجتماعي">
+            <a href="https://www.facebook.com/share/1HyuhikZRh/" target="_blank" rel="noopener noreferrer" class="social-pill-link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+              <span>فيسبوك</span>
+            </a>
+
+            <a href="https://www.instagram.com/sf.smart.advertising" target="_blank" rel="noopener noreferrer" class="social-pill-link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+              <span>إنستغرام</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@sf.smart.advertising" target="_blank" rel="noopener noreferrer" class="social-pill-link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span>تيك توك</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav-strip">
+        <a href="index.html#services-section" class="dark-outline-btn">نطاق التخصصات</a>
+        <a href="index.html#clients-section" class="dark-outline-btn">شركاء النجاح</a>
+        <a href="index.html#methodology-section" class="dark-outline-btn">مراحل التنفيذ</a>
+        <button type="button" class="dark-outline-btn" onclick="history.back()">رجوع</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="copyright-text">© 2026 جميع الحقوق محفوظة لـ S&amp;F Smart Advertising</p>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+
+    const clickRippleLayer = document.getElementById('clickRippleLayer');
+    document.addEventListener('pointerdown', e => {
+      if (!clickRippleLayer) return;
+      const ring = document.createElement('span');
+      ring.className = 'click-ripple-ring';
+      ring.style.left = `${e.clientX}px`;
+      ring.style.top = `${e.clientY}px`;
+      clickRippleLayer.appendChild(ring);
+      ring.addEventListener('animationend', () => ring.remove(), { once: true });
+    }, { passive: true });
+
+    const contactForm = document.getElementById('contactForm');
+    const formFeedbackBanner = document.getElementById('formFeedbackBanner');
+
+    contactForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const subject = document.getElementById('messageSubject').value;
+      const body = document.getElementById('messageBody').value.trim();
+
+      const composedText =
+        `مرحباً فريق S&F Smart Advertising،\n` +
+        `الاسم: ${name}\n` +
+        `البريد الإلكتروني: ${email}\n` +
+        `المسار المطلوب: ${subject}\n` +
+        `التفاصيل: ${body}`;
+
+      const whatsappUrl = `https://wa.me/905340389162?text=${encodeURIComponent(composedText)}`;
+      formFeedbackBanner.textContent = 'تم تجهيز رسالتك بنجاح، ويتم فتح محادثة واتساب المباشرة مع فريق الوكالة.';
+      formFeedbackBanner.classList.add('visible');
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
